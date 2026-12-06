@@ -226,7 +226,7 @@ export default function PricingPage() {
                 <div className="w-12 h-12 rounded-xl bg-[#CA1421]/20 border border-[#CA1421]/40 flex items-center justify-center mb-4 group-hover:border-[#FFC400] transition-colors">
                   <Icon className="w-6 h-6 text-[#FFC400]" />
                 </div>
-                <h3 className="font-bold text-white uppercase tracking-wide text-base mb-2">{feature.title}</h3>
+                <p className="font-bold text-white uppercase tracking-wide text-base mb-2">{feature.title}</p>
                 <p className="text-white/60 text-xs font-normal leading-relaxed">{feature.desc}</p>
               </FadeInItem>
             );
@@ -308,7 +308,7 @@ export default function PricingPage() {
                 <div className="w-14 h-14 rounded-2xl bg-[#CA1421]/20 border border-[#CA1421]/40 flex items-center justify-center mb-4">
                   <Icon className="w-7 h-7 text-[#FFC400]" />
                 </div>
-                <h3 className="text-base font-bold text-white mb-2 uppercase tracking-wide">{item.title}</h3>
+                <p className="text-base font-bold text-white mb-2 uppercase tracking-wide">{item.title}</p>
                 <p className="text-white/60 text-xs font-normal leading-relaxed">{item.desc}</p>
               </FadeInItem>
             );
@@ -406,7 +406,7 @@ export default function PricingPage() {
                 href="/instalacion"
                 className="w-full sm:w-auto text-center whitespace-nowrap px-8 py-4 rounded-full bg-white/5 text-white font-bold uppercase tracking-wider text-sm transition-transform hover:scale-105 border border-white/10 hover:bg-white/10"
               >
-                Guía de Instalación
+                Cómo Instalarlo
               </Link>
             </div>
           </FadeIn>

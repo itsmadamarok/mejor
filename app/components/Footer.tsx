@@ -159,7 +159,7 @@ export default function Footer() {
             <ul className="space-y-3 text-sm font-bold">
               <li>
                 <Link href="/" className="text-white/60 hover:text-[#FFC400] transition-colors">
-                  Inicio
+                  Página de Inicio
                 </Link>
               </li>
               <li>

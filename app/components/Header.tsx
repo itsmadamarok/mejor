@@ -193,6 +193,9 @@ export default function Header() {
         aria-hidden={!isOpen}
         aria-label="Menú de navegación móvil"
       >
+        {/* Links are rendered only while the drawer is open, so the page HTML
+            does not contain a second copy of the navigation (duplicate anchors). */}
+        {isOpen && (
         <div className="space-y-4 w-full max-w-sm mx-auto pt-12">
           {navLinks.map((link) => (
             <Link
@@ -218,6 +221,7 @@ export default function Header() {
             </Link>
           </div>
         </div>
+        )}
       </div>
     </>
   );

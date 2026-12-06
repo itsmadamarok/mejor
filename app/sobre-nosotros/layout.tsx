@@ -4,7 +4,7 @@ import { ReactNode } from 'react';
 import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
 
 // Optimized SEO Metadata
-const PAGE_TITLE = `Sobre Nosotros - Proveedor Líder de IPTV en España`; // 52 chars
+const PAGE_TITLE = `Sobre Nosotros - Proveedor de IPTV en España`; // 46 chars
 const PAGE_DESCRIPTION = `Conoce nuestra plataforma de IPTV en España. Servidores de alta disponibilidad, emisión en 4K sin cortes y soporte técnico en español.`; // 147 chars
 
 export const viewport: Viewport = {

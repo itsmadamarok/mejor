@@ -382,16 +382,15 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
           
           {/* 1. Related Articles Box */}
           <div className="bg-[#161619] border border-white/10 rounded-3xl p-6 shadow-xl">
-            <h3 className="text-lg font-black text-[#FFFFFF] uppercase tracking-tight mb-4 flex items-center gap-2">
+            <p className="text-lg font-black text-[#FFFFFF] uppercase tracking-tight mb-4 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#FFC400]" /> Artículos relacionados
-            </h3>
+            </p>
             
             <div className="space-y-4">
               {relatedPosts.map((relPost) => (
-                <Link 
-                  key={relPost.slug} 
-                  href={`/soporte/${relPost.slug}`}
-                  className="flex items-center gap-3 group bg-white/5 border border-white/5 p-3 rounded-2xl hover:border-[#FFC400] transition-all"
+                <div
+                  key={relPost.slug}
+                  className="relative flex items-center gap-3 group bg-white/5 border border-white/5 p-3 rounded-2xl hover:border-[#FFC400] transition-all"
                 >
                   <div className="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-black/40 border border-white/10">
                     <Image 
@@ -403,14 +402,18 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-black text-[#FFFFFF] group-hover:text-[#FFC400] transition-colors uppercase line-clamp-2 mb-1">
-                      {relPost.title}
-                    </p>
+                    {/* Short anchor text; the ::after overlay keeps the whole card clickable. */}
+                    <Link
+                      href={`/soporte/${relPost.slug}`}
+                      className="block text-xs font-black text-[#FFFFFF] group-hover:text-[#FFC400] transition-colors uppercase line-clamp-2 mb-1 after:absolute after:inset-0 after:rounded-2xl"
+                    >
+                      {relPost.linkLabel || relPost.title}
+                    </Link>
                     <p className="text-[10px] text-[#F1E8DB]/60 font-medium line-clamp-1">
                       {relPost.description || relPost.excerpt}
                     </p>
                   </div>
-                </Link>
+                </div>
               ))}
             </div>
           </div>
@@ -423,9 +426,9 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
               <Flame className="w-3.5 h-3.5 text-[#FFC400]" /> Ayuda inmediata
             </div>
             
-            <h3 className="text-xl font-black text-[#FFFFFF] uppercase tracking-tight mb-2">
+            <p className="text-xl font-black text-[#FFFFFF] uppercase tracking-tight mb-2">
               Soporte rápido por WhatsApp
-            </h3>
+            </p>
             <p className="text-[#F1E8DB]/80 text-xs font-medium leading-relaxed mb-6">
               ¿Tienes problemas con tu app o necesitas ayuda inmediata para configurar tu lista?
             </p>
@@ -446,9 +449,9 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
             <div className="inline-flex items-center gap-1.5 bg-[#FFC400] text-[#111113] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4">
               <Zap className="w-3.5 h-3.5 fill-current" /> Streaming Premium
             </div>
-            <h3 className="text-xl font-black text-[#FFFFFF] uppercase tracking-tight mb-2">
+            <p className="text-xl font-black text-[#FFFFFF] uppercase tracking-tight mb-2">
               Elige tu suscripción IPTV
-            </h3>
+            </p>
             <p className="text-[#F1E8DB]/80 text-xs font-medium mb-6">
               20.000+ canales y 120.000+ VOD en calidad 4K.
             </p>

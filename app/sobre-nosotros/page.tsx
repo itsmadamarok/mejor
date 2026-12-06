@@ -131,7 +131,7 @@ export default function AboutPage() {
             </h1>
             
             <p className="text-base sm:text-xl text-[#F1E8DB]/90 font-bold max-w-3xl mx-auto leading-relaxed mb-8">
-              En <span className="font-bold text-[#CA1421]">{BRAND_NAME}</span> transformamos la forma en que las familias acceden a su televisión en vivo y estrenos de cine. Eliminamos las cuotas abusivas de las operadoras tradicionales para ofrecer un servicio de <span className="font-bold text-[#FFC400]">IPTV en España</span> ultra rápido, económico y sin interrupciones.
+              En <span className="font-bold text-[#CA1421]">{BRAND_NAME}</span> somos un proveedor que transforma la forma en que las familias acceden a su televisión en vivo y estrenos de cine. Eliminamos las cuotas abusivas de las operadoras tradicionales para ofrecer un servicio de <span className="font-bold text-[#FFC400]">IPTV en España</span> ultra rápido, económico y sin interrupciones.
             </p>
 
             {/* Country Coverage */}
@@ -264,7 +264,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-[#1A1A1D] border-2 border-white/10 p-6 rounded-3xl space-y-3">
               <div className="w-10 h-10 rounded-full bg-[#CA1421] text-white font-black flex items-center justify-center text-lg">1</div>
-              <h3 className="text-lg font-black text-[#FFC400] uppercase">Tu Dispositivo Favorito</h3>
+              <p className="text-lg font-black text-[#FFC400] uppercase">Tu Dispositivo Favorito</p>
               <p className="text-xs text-[#F1E8DB]/80 font-bold leading-relaxed">
                 Puedes utilizar tu Smart TV (Samsung, LG), un Amazon Firestick, TV Box Android, iPhone, iPad, Tablet o PC.
               </p>
@@ -272,7 +272,7 @@ export default function AboutPage() {
 
             <div className="bg-[#1A1A1D] border-2 border-white/10 p-6 rounded-3xl space-y-3">
               <div className="w-10 h-10 rounded-full bg-[#FFC400] text-[#000000] font-black flex items-center justify-center text-lg">2</div>
-              <h3 className="text-lg font-black text-[#FFC400] uppercase">Seleccionar Un Plan</h3>
+              <p className="text-lg font-black text-[#FFC400] uppercase">Seleccionar Un Plan</p>
               <p className="text-xs text-[#F1E8DB]/80 font-bold leading-relaxed">
                 Elige la suscripción que mejor se adapte a tu bolsillo. Todos nuestros planes incluyen la totalidad del contenido sin cargos ocultos.
               </p>
@@ -280,7 +280,7 @@ export default function AboutPage() {
 
             <div className="bg-[#1A1A1D] border-2 border-white/10 p-6 rounded-3xl space-y-3">
               <div className="w-10 h-10 rounded-full bg-[#CA1421] text-white font-black flex items-center justify-center text-lg">3</div>
-              <h3 className="text-lg font-black text-[#FFC400] uppercase">Ingresar Tus Credenciales</h3>
+              <p className="text-lg font-black text-[#FFC400] uppercase">Ingresar Tus Credenciales</p>
               <p className="text-xs text-[#F1E8DB]/80 font-bold leading-relaxed">
                 Una vez confirmado tu pedido, recibirás tus credenciales (Xtream Codes / M3U) para activarlas al instante en tu aplicación preferida.
               </p>
@@ -336,7 +336,7 @@ export default function AboutPage() {
                   <div className="w-10 h-10 rounded-xl bg-[#FFC400] text-[#000000] flex items-center justify-center mb-4 font-black">
                     <item.icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-black text-[#F1E8DB] uppercase mb-2">{item.title}</h3>
+                  <p className="text-lg font-black text-[#F1E8DB] uppercase mb-2">{item.title}</p>
                   <p className="text-xs text-[#F1E8DB]/80 font-bold leading-relaxed">{item.desc}</p>
                 </div>
               </div>

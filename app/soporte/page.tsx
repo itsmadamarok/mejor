@@ -344,9 +344,8 @@ export default function BlogListing() {
                 <span>Artículo destacado</span>
               </div>
 
-              <Link 
-                href={`/soporte/${featuredPost.slug}`}
-                className="group grid grid-cols-1 lg:grid-cols-12 gap-6 bg-[#161619] border border-white/10 hover:border-[#CA1421] rounded-3xl overflow-hidden transition-all duration-500 shadow-2xl hover:shadow-[0_0_40px_rgba(202,20,33,0.25)]"
+              <div
+                className="group relative grid grid-cols-1 lg:grid-cols-12 gap-6 bg-[#161619] border border-white/10 hover:border-[#CA1421] rounded-3xl overflow-hidden transition-all duration-500 shadow-2xl hover:shadow-[0_0_40px_rgba(202,20,33,0.25)]"
               >
                 <div className="lg:col-span-7 relative aspect-[16/9] lg:aspect-auto min-h-[340px] overflow-hidden bg-black/40">
                   <Image
@@ -388,15 +387,19 @@ export default function BlogListing() {
                   </div>
 
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-[#CA1421] font-black text-xs uppercase tracking-widest group-hover:gap-3 transition-all">
-                      Leer artículo completo <ArrowRight className="w-4 h-4" />
-                    </span>
+                    {/* Short anchor text; the ::after overlay keeps the whole card clickable. */}
+                    <Link
+                      href={`/soporte/${featuredPost.slug}`}
+                      className="inline-flex items-center gap-2 text-[#CA1421] font-black text-xs uppercase tracking-widest group-hover:gap-3 transition-all after:absolute after:inset-0 after:z-20 after:rounded-3xl"
+                    >
+                      {featuredPost.linkLabel || 'Leer artículo'} <ArrowRight className="w-4 h-4" />
+                    </Link>
                     <span className="text-xs font-bold text-[#FFC400] bg-white/5 px-3 py-1 rounded-full border border-white/10">
                       Guía 2026
                     </span>
                   </div>
                 </div>
-              </Link>
+              </div>
             </div>
           )}
 
@@ -412,10 +415,9 @@ export default function BlogListing() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {remainingPosts.map((post, index) => (
-              <Link 
-                href={`/soporte/${post.slug}`} 
-                key={post.id} 
-                className="group rounded-2xl overflow-hidden transition-all duration-300 flex flex-col bg-[#161619] border border-white/10 hover:border-[#CA1421] shadow-xl hover:shadow-[0_0_30px_rgba(202,20,33,0.2)]"
+              <div
+                key={post.id}
+                className="group relative rounded-2xl overflow-hidden transition-all duration-300 flex flex-col bg-[#161619] border border-white/10 hover:border-[#CA1421] shadow-xl hover:shadow-[0_0_30px_rgba(202,20,33,0.2)]"
               >
                 {/* Image Header */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-black/40">
@@ -462,9 +464,9 @@ export default function BlogListing() {
                       </span>
                     </div>
                     
-                    <h2 className="text-lg font-black text-[#FFFFFF] group-hover:text-[#CA1421] transition-colors duration-300 leading-snug line-clamp-2 uppercase tracking-tight mb-3">
+                    <p className="text-lg font-black text-[#FFFFFF] group-hover:text-[#CA1421] transition-colors duration-300 leading-snug line-clamp-2 uppercase tracking-tight mb-3">
                       {post.title}
-                    </h2>
+                    </p>
                     
                     <p className="text-[#F1E8DB]/70 text-xs sm:text-sm font-medium leading-relaxed line-clamp-3 mb-4">
                       {post.description || post.excerpt}
@@ -472,13 +474,17 @@ export default function BlogListing() {
                   </div>
 
                   <div className="pt-3 border-t border-white/5 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-[#CA1421] font-black text-xs uppercase tracking-widest group-hover:gap-3 transition-all">
-                      Leer artículo <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                    </span>
+                    {/* Short anchor text; the ::after overlay keeps the whole card clickable. */}
+                    <Link
+                      href={`/soporte/${post.slug}`}
+                      className="inline-flex items-center gap-2 text-[#CA1421] font-black text-xs uppercase tracking-widest group-hover:gap-3 transition-all after:absolute after:inset-0 after:z-20 after:rounded-2xl"
+                    >
+                      {post.linkLabel || 'Leer artículo'} <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                    </Link>
                     <ChevronRight className="w-4 h-4 text-white/20 group-hover:text-[#CA1421] transition-colors" />
                   </div>
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </main>

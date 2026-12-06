@@ -261,7 +261,7 @@ export default function ReviewsPage() {
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-[#F1E8DB]/90 font-medium max-w-3xl mx-auto leading-relaxed mb-8">
-            Descubre por qué miles de usuarios confían en el <strong className="text-[#FFC400]">{FOCUS_KEYWORD}</strong>. Disfruta del mejor <strong className="text-[#CA1421]">{SECOND_FOCUS_KEYWORD}</strong> con estabilidad 4K y soporte inmediato al <strong className="text-white">{THIRD_FOCUS_KEYWORD}</strong>.
+            Descubre por qué miles de usuarios confían en el <strong className="text-[#FFC400]">{FOCUS_KEYWORD}</strong>. Disfruta del mejor <strong className="text-[#CA1421]">{SECOND_FOCUS_KEYWORD}</strong> con estabilidad 4K y soporte inmediato al <strong className="text-white">{THIRD_FOCUS_KEYWORD}</strong>. Aquí encontrarás reseñas y experiencias reales de clientes en España.
           </p>
 
           <div className="w-full flex items-center justify-center">
@@ -403,9 +403,9 @@ export default function ReviewsPage() {
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-sm sm:text-base font-black text-[#FFFFFF] uppercase tracking-tight">
+                          <p className="text-sm sm:text-base font-black text-[#FFFFFF] uppercase tracking-tight">
                             {review.name}
-                          </h3>
+                          </p>
                           {review.country === 'ES' && <FlagES />}
                           {review.country === 'MX' && <FlagMX />}
                           {review.country === 'AR' && <FlagAR />}
@@ -441,9 +441,9 @@ export default function ReviewsPage() {
                     </span>
                   </div>
 
-                  <h4 className="text-base sm:text-lg font-black text-[#FFFFFF] uppercase tracking-tight my-2 leading-snug">
+                  <p className="text-base sm:text-lg font-black text-[#FFFFFF] uppercase tracking-tight my-2 leading-snug">
                     "{review.title}"
-                  </h4>
+                  </p>
 
                   <p className="text-[#F1E8DB]/85 text-xs sm:text-sm font-medium leading-relaxed mb-6">
                     {review.content}

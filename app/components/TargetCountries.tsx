@@ -114,9 +114,9 @@ export default function CountryFlagsBar() {
             </span>
           </div>
           
-          <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-white uppercase tracking-tight leading-tight">
+          <p className="text-2xl sm:text-3xl md:text-4xl font-black text-white uppercase tracking-tight leading-tight">
             Canales y Deportes de <span className="text-[#FFC400]">Todo el Mundo</span>
-          </h3>
+          </p>
           
           <p className="text-white text-xs sm:text-sm md:text-base font-medium mt-3 leading-relaxed max-w-2xl mx-auto">
             Disfruta de la programación local e internacional con la mejor calidad 4K. Audio en castellano, latino e inglés con servidores estables anti-cortes desde cualquier país.

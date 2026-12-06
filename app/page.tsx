@@ -105,10 +105,11 @@ const homeWebPageSchema = {
 };
 
 // Only the fields needed by the teaser cards (the full article HTML stays on the server).
-const latestPosts = blogPosts.slice(0, 3).map(({ id, slug, title, excerpt, image, category }) => ({
+const latestPosts = blogPosts.slice(0, 3).map(({ id, slug, title, linkLabel, excerpt, image, category }) => ({
   id,
   slug,
   title,
+  linkLabel: linkLabel || 'Leer artículo',
   excerpt,
   image,
   category,
@@ -214,7 +215,7 @@ export default function Home() {
                 <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-[#FFC400] text-[#111113] font-black flex items-center justify-center text-xs shadow">1</span>
                 <CreditCard className="w-8 h-8 text-[#FFC400]" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-3 uppercase tracking-wide">Elige tu Plan</h3>
+              <p className="text-xl font-bold text-white mb-3 uppercase tracking-wide">Elige tu Plan</p>
               <p className="text-white/70 text-sm leading-relaxed">
                 Selecciona la suscripción que mejor se adapte a ti: 3, 6 o 12 meses, para 1, 2 o 3 dispositivos. Es el primer paso para acceder a un entretenimiento premium sin límites.
               </p>
@@ -226,7 +227,7 @@ export default function Home() {
                 <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-[#FFC400] text-[#111113] font-black flex items-center justify-center text-xs shadow">2</span>
                 <Download className="w-8 h-8 text-[#FFC400]" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-3 uppercase tracking-wide">Recibe tus Accesos</h3>
+              <p className="text-xl font-bold text-white mb-3 uppercase tracking-wide">Recibe tus Accesos</p>
               <p className="text-white/70 text-sm leading-relaxed">
                 Obtén tus credenciales de forma inmediata tras el pago y configura tu servicio en cuestión de segundos gracias a nuestra activación automática.
               </p>
@@ -238,7 +239,7 @@ export default function Home() {
                 <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-[#FFC400] text-[#111113] font-black flex items-center justify-center text-xs shadow">3</span>
                 <Tv2 className="w-8 h-8 text-[#FFC400]" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-3 uppercase tracking-wide">Empieza a Disfrutar</h3>
+              <p className="text-xl font-bold text-white mb-3 uppercase tracking-wide">Empieza a Disfrutar</p>
               <p className="text-white/70 text-sm leading-relaxed">
                 Saca el máximo partido a tu suscripción con una transmisión estable y sin cortes desde tu Smart TV, Firestick o dispositivo favorito.
               </p>
@@ -482,7 +483,7 @@ export default function Home() {
         <div className="w-12 h-12 rounded-xl bg-[#CA1421]/20 border border-[#CA1421]/40 flex items-center justify-center mb-6">
           <Icon className="w-6 h-6 text-[#FFC400]" />
         </div>
-        <h3 className="text-lg font-bold text-white mb-2 uppercase tracking-wide">{item.title}</h3>
+        <p className="text-lg font-bold text-white mb-2 uppercase tracking-wide">{item.title}</p>
         <p className="text-white/70 text-sm font-normal leading-relaxed">{item.desc}</p>
       </div>
     );
@@ -520,31 +521,34 @@ export default function Home() {
               { cat: "Televisión de España", channels: "Movistar, La 1, Antena 3, Telecinco, La Sexta", icon: Tv, href: "/canales/espana" },
               { cat: "Películas y Series VOD", channels: "Estrenos, plataformas streaming, cine clásico", icon: Film, href: "/canales/films-series" },
               { cat: "Contenido Infantil", channels: "Dibujos animados, canales familiares, educativos", icon: Shield, href: "/canales/kids" },
-              { cat: "Canales Internacionales", channels: "UK, Francia, Italia, Alemania, Portugal, Latam", icon: Globe, href: "/canales/internacional" },
+              { cat: "Televisión Internacional", channels: "UK, Francia, Italia, Alemania, Portugal, Latam", icon: Globe, href: "/canales/internacional" },
               { cat: "Música y Conciertos", channels: "Canales musicales, emitidos en vivo y videoclips", icon: Volume2 },
               { cat: "Documentales y Cultura", channels: "Naturaleza, ciencia, historia, reportajes", icon: Globe },
               { cat: "Eventos PPV", channels: "Boxeo, lucha libre, torneos especiales", icon: Trophy }
             ].map((item, idx) => {
               const Icon = item.icon;
-              const cardClass = "bg-[#18181C] rounded-2xl p-5 border border-white/5 hover:border-[#FFC400]/40 transition-all flex flex-col justify-between";
-              const content = (
+              const cardClass = "relative bg-[#18181C] rounded-2xl p-5 border border-white/5 hover:border-[#FFC400]/40 transition-all flex flex-col justify-between";
+              // Only the short category name is the link (concise anchor text); its
+              // ::after overlay keeps the whole card clickable as before.
+              return (
+                <div key={idx} className={cardClass}>
                   <div>
                     <div className="flex items-center gap-2 mb-3">
                       <div className="w-8 h-8 rounded-lg bg-[#CA1421]/20 flex items-center justify-center">
                         <Icon className="w-4 h-4 text-[#FFC400]" />
                       </div>
-                      <h3 className="font-bold text-white text-sm uppercase tracking-wide">{item.cat}</h3>
+                      <p className="font-bold text-white text-sm uppercase tracking-wide">
+                        {item.href ? (
+                          <Link href={item.href} className="after:absolute after:inset-0 after:rounded-2xl">
+                            {item.cat}
+                          </Link>
+                        ) : (
+                          item.cat
+                        )}
+                      </p>
                     </div>
                     <p className="text-white/60 font-normal text-xs">{item.channels}</p>
                   </div>
-              );
-              return item.href ? (
-                <Link key={idx} href={item.href} className={cardClass}>
-                  {content}
-                </Link>
-              ) : (
-                <div key={idx} className={cardClass}>
-                  {content}
                 </div>
               );
             })}
@@ -940,8 +944,8 @@ export default function Home() {
   
   <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
     {latestPosts.map((post) => (
-      <div key={post.id} className="group cursor-pointer">
-        <Link href={`/soporte/${post.slug}`} className="block">
+      <div key={post.id} className="group cursor-pointer relative">
+        <div className="block">
           <div className="relative aspect-video rounded-2xl overflow-hidden mb-5 bg-[#161619] border border-white/10 shadow-lg group-hover:border-[#CA1421]/60 transition-colors duration-300">
             <Image 
               src={post.image} 
@@ -959,16 +963,20 @@ export default function Home() {
               </span>
             </div>
           </div>
-          <h3 className="text-lg md:text-xl font-bold text-white mb-2 group-hover:text-[#FFC400] transition-colors tracking-tight line-clamp-2 uppercase">
+          <p className="text-lg md:text-xl font-bold text-white mb-2 group-hover:text-[#FFC400] transition-colors tracking-tight line-clamp-2 uppercase">
             {post.title}
-          </h3>
+          </p>
           <p className="text-white/60 text-xs md:text-sm mb-4 line-clamp-2 leading-relaxed font-normal">
             {post.excerpt}
           </p>
-          <span className="inline-flex items-center gap-2 text-xs font-bold text-[#FFC400] uppercase tracking-widest group-hover:gap-3 transition-all">
-            Leer artículo completo <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </span>
-        </Link>
+          {/* Short anchor text; the ::after overlay keeps the whole card clickable. */}
+          <Link
+            href={`/soporte/${post.slug}`}
+            className="inline-flex items-center gap-2 text-xs font-bold text-[#FFC400] uppercase tracking-widest group-hover:gap-3 transition-all after:absolute after:inset-0 after:z-10"
+          >
+            {post.linkLabel} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
       </div>
     ))}
   </FadeInStagger>
@@ -1037,7 +1045,7 @@ export default function Home() {
             href="/instalacion" 
             className="w-full sm:w-auto text-center whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-8 py-4 text-sm font-bold text-white hover:bg-white/10 transition-all shadow-lg"
           >
-            <Settings className="h-4 w-4 text-[#FFC400] shrink-0" /> Guía de Instalación
+            <Settings className="h-4 w-4 text-[#FFC400] shrink-0" /> Instalar en tu Dispositivo
           </Link>
         </div>
         

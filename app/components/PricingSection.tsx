@@ -104,7 +104,7 @@ export default function PricingSection() {
           <div className="absolute top-0 right-0 w-32 h-32 bg-[#FFC400]/10 blur-3xl pointer-events-none rounded-full" />
           <div className="relative z-10 flex flex-col h-full text-white">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xs font-black text-[#FFC400] uppercase tracking-[0.2em] bg-white/5 px-3 py-1 rounded-md border border-white/10">Plan Trimestral</h3>
+              <p className="text-xs font-black text-[#FFC400] uppercase tracking-[0.2em] bg-white/5 px-3 py-1 rounded-md border border-white/10">Plan Trimestral</p>
               <MonitorPlay className="w-5 h-5 text-[#FFC400]" />
             </div>
             <div className="text-2xl sm:text-3xl font-black text-white mb-1 tracking-tighter uppercase">3 Meses IPTV</div>
@@ -162,7 +162,7 @@ export default function PricingSection() {
           
           <div className="relative z-10 flex flex-col h-full text-white mt-2">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xs sm:text-sm font-black text-[#FFC400] uppercase tracking-[0.2em] bg-[#FFC400]/10 px-3 py-1 rounded-md border border-[#FFC400]/30">Plan Anual VIP</h3>
+              <p className="text-xs sm:text-sm font-black text-[#FFC400] uppercase tracking-[0.2em] bg-[#FFC400]/10 px-3 py-1 rounded-md border border-[#FFC400]/30">Plan Anual VIP</p>
             </div>
             <div className="text-2xl sm:text-3xl font-black text-white mb-1 tracking-tighter uppercase">12 Meses IPTV</div>
             <p className="text-xs text-[#FFC400] mb-4 font-bold flex items-center gap-1">
@@ -213,7 +213,7 @@ export default function PricingSection() {
           <div className="absolute top-0 right-0 w-32 h-32 bg-[#FFC400]/10 blur-3xl pointer-events-none rounded-full" />
           <div className="relative z-10 flex flex-col h-full text-white">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xs font-black text-[#FFC400] uppercase tracking-[0.2em] bg-white/5 px-3 py-1 rounded-md border border-white/10">Plan Semestral</h3>
+              <p className="text-xs font-black text-[#FFC400] uppercase tracking-[0.2em] bg-white/5 px-3 py-1 rounded-md border border-white/10">Plan Semestral</p>
               <MonitorPlay className="w-5 h-5 text-[#FFC400]" />
             </div>
             <div className="text-2xl sm:text-3xl font-black text-white mb-1 tracking-tighter uppercase">6 Meses IPTV</div>
@@ -271,9 +271,9 @@ export default function PricingSection() {
                 <span className="bg-[#FFC400]/20 text-[#FFC400] text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-[#FFC400]/30">Sin Compromiso</span>
                 <ShieldCheck className="w-4 h-4 text-[#FFC400]" />
               </div>
-              <h4 className="text-base sm:text-lg font-black text-white uppercase tracking-tight">
-                ¿Quieres una Prueba IPTV Gratuita de 24 Horas?
-              </h4>
+              <p className="text-base sm:text-lg font-black text-white uppercase tracking-tight">
+                ¿Quieres una Prueba IPTV Gratuita de 24h?
+              </p>
               <p className="text-xs text-white/70 font-medium">
                 Comprueba la estabilidad de nuestros servidores 4K y canales deportivos solicitando tu prueba gratis.
               </p>

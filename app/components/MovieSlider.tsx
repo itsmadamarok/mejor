@@ -107,9 +107,9 @@ export default function MovieSlider() {
         <div className="w-[85%] max-w-7xl mx-auto px-4 mb-6">
           <div className="flex items-center gap-3">
             <div className="w-2 h-8 bg-[#CA1421] rounded-full" />
-            <h3 className="text-2xl sm:text-3xl font-black text-[#111113] uppercase tracking-tight">
+            <p className="text-2xl sm:text-3xl font-black text-[#111113] uppercase tracking-tight">
               Últimas Películas de Estreno en <span className="text-[#CA1421]">4K</span>
-            </h3>
+            </p>
           </div>
           <p className="text-[#111113]/80 text-xs sm:text-sm mt-2 font-semibold hidden md:block max-w-2xl">
             Disfruta de los últimos estrenos de cine, blockbusters de Hollywood y películas con audio en castellano y latino sin cortes.
@@ -123,9 +123,9 @@ export default function MovieSlider() {
         <div className="w-[85%] max-w-7xl mx-auto px-4 mb-6">
           <div className="flex items-center gap-3">
             <div className="w-2 h-8 bg-[#FFC400] rounded-full" />
-            <h3 className="text-2xl sm:text-3xl font-black text-[#111113] uppercase tracking-tight">
+            <p className="text-2xl sm:text-3xl font-black text-[#111113] uppercase tracking-tight">
               Series Populares & <span className="text-[#8f6e00]">VOD Ilimitado</span>
-            </h3>
+            </p>
           </div>
           <p className="text-[#111113]/80 text-xs sm:text-sm mt-2 font-semibold hidden md:block max-w-2xl">
             Accede a temporadas completas de Netflix, HBO Max, Amazon Prime, Disney+ y Apple TV+ actualizadas al instante.
@@ -139,9 +139,9 @@ export default function MovieSlider() {
         <div className="w-[85%] max-w-7xl mx-auto px-4 mb-6">
           <div className="flex items-center gap-3">
             <div className="w-2 h-8 bg-[#CA1421] rounded-full" />
-            <h3 className="text-2xl sm:text-3xl font-black text-[#111113] uppercase tracking-tight">
+            <p className="text-2xl sm:text-3xl font-black text-[#111113] uppercase tracking-tight">
               Deportes en Directo & <span className="text-[#CA1421]">LaLiga</span>
-            </h3>
+            </p>
           </div>
           <p className="text-[#111113]/80 text-xs sm:text-sm mt-2 font-semibold hidden md:block max-w-2xl">
             Fútbol en directo total: LaLiga EA Sports, Champions League, Premier League, DAZN, Movistar+ y eventos PPV.

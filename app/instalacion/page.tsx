@@ -680,7 +680,7 @@ export default function SetupPage() {
                 }`}>
                   <Icon className="w-7 h-7 shrink-0" />
                 </div>
-                <h3 className="text-base font-black uppercase tracking-wide mb-1 text-[#FFFFFF]">{device.name}</h3>
+                <p className="text-base font-black uppercase tracking-wide mb-1 text-[#FFFFFF]">{device.name}</p>
                 <p className="text-xs font-medium text-[#F1E8DB]/50">{device.steps} pasos sencillos</p>
               </button>
             );
@@ -718,9 +718,9 @@ export default function SetupPage() {
         {/* ====== CARD DE FINALIZACIÓN ====== */}
         <FadeIn className="text-center mt-8 p-8 sm:p-10 rounded-2xl bg-[#161619] border border-[#CA1421] shadow-[0_0_40px_rgba(202,20,33,0.2)]">
           <CheckCircle2 className="w-12 h-12 text-[#CA1421] mx-auto mb-3" />
-          <h3 className="text-2xl font-black text-[#FFFFFF] uppercase tracking-tight mb-2">
+          <p className="text-2xl font-black text-[#FFFFFF] uppercase tracking-tight mb-2">
             ¡Instalación Completada!
-          </h3>
+          </p>
           <p className="text-[#F1E8DB]/80 font-medium text-sm max-w-md mx-auto mb-6">
             Tu cuenta está configurada correctamente. 
             Disfruta del mejor entretenimiento en directo en tu {currentData.title}.
@@ -737,7 +737,7 @@ export default function SetupPage() {
               href="/planes"
               className="w-full sm:w-auto text-center px-6 py-3 rounded-full bg-[#CA1421] hover:bg-red-700 text-[#FFFFFF] font-black text-xs uppercase tracking-widest transition-all shadow-lg"
             >
-              Ver Planes y Precios
+              Elegir mi Plan
             </Link>
           </div>
         </FadeIn>
@@ -762,7 +762,7 @@ export default function SetupPage() {
             <div className="w-14 h-14 rounded-xl bg-[#CA1421]/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-[#CA1421]/20 transition-colors">
               <PlayCircle className="w-7 h-7 text-[#CA1421]" />
             </div>
-            <h3 className="text-lg font-black text-[#FFFFFF] mb-2 uppercase tracking-wide">Vídeo Tutorial</h3>
+            <p className="text-lg font-black text-[#FFFFFF] mb-2 uppercase tracking-wide">Vídeo Tutorial</p>
             <p className="text-[#F1E8DB]/70 text-xs font-medium mb-6">
               Mira en vídeo, paso a paso, cómo configurar tu reproductor.
             </p>
@@ -778,7 +778,7 @@ export default function SetupPage() {
             <div className="w-14 h-14 rounded-xl bg-green-500/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-green-500/20 transition-colors">
               <MessageCircle className="w-7 h-7 text-green-500" />
             </div>
-            <h3 className="text-lg font-black text-[#FFFFFF] mb-2 uppercase tracking-wide">Soporte WhatsApp 24/7</h3>
+            <p className="text-lg font-black text-[#FFFFFF] mb-2 uppercase tracking-wide">Soporte WhatsApp 24/7</p>
             <p className="text-[#F1E8DB]/70 text-xs font-medium mb-6">
               ¿Tienes dudas técnicas sobre tu instalación? Contacta directamente con nuestros agentes.
             </p>
