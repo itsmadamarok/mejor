@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useId } from 'react';
 import { FadeIn, FadeInStagger, FadeInItem } from '../components/AnimatedSection';
 import { CONSTANTS } from '@/lib/seo';
 import { 
@@ -24,61 +24,76 @@ import {
 import Link from 'next/link';
 
 // ============ KEYWORDS FROM SEO.TS ============
-const { FOCUS_KEYWORD, SECOND_FOCUS_KEYWORD, THIRD_FOCUS_KEYWORD, BRAND_NAME } = CONSTANTS;
+const { BRAND_NAME } = CONSTANTS;
 
 // ============ COUNTRY FLAGS ============
-const FlagES = () => (
+const FlagES = () => {
+  const cid = useId();
+  return (
   <svg className="w-4 h-4 sm:w-5 sm:h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-es"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-es)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#AA151B" d="M0 0h32v32H0z" />
       <path fill="#F1BF00" d="M0 8h32v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagMX = () => (
+const FlagMX = () => {
+  const cid = useId();
+  return (
   <svg className="w-4 h-4 sm:w-5 sm:h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-mx"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-mx)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#006341" d="M0 0h10.7v32H0z" />
       <path fill="#FFF" d="M10.7 0h10.6v32H10.7z" />
       <path fill="#CE1126" d="M21.3 0H32v32H21.3z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagAR = () => (
+const FlagAR = () => {
+  const cid = useId();
+  return (
   <svg className="w-4 h-4 sm:w-5 sm:h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-ar"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-ar)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#75AADB" d="M0 0h32v32H0z" />
       <path fill="#FFF" d="M0 10.7h32v10.6H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCO = () => (
+const FlagCO = () => {
+  const cid = useId();
+  return (
   <svg className="w-4 h-4 sm:w-5 sm:h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-co"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-co)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FCD116" d="M0 0h32v16H0z" />
       <path fill="#003893" d="M0 16h32v8H0z" />
       <path fill="#CE1126" d="M0 24h32v8H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCL = () => (
+const FlagCL = () => {
+  const cid = useId();
+  return (
   <svg className="w-4 h-4 sm:w-5 sm:h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-cl"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-cl)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FFF" d="M0 0h32v16H0z" />
       <path fill="#D52B1E" d="M0 16h32v16H0z" />
       <path fill="#0039A6" d="M0 0h12.8v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
 const flagItems = [
   { name: 'España', code: 'ES', component: FlagES },
@@ -144,8 +159,8 @@ const SuccessPopup = ({ onClose }: { onClose: () => void }) => {
         </h3>
         
         <p className="text-[#CA1421] font-bold text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6">
-          Gracias por contactar con <strong className="text-[#1A1A1D]">{BRAND_NAME}</strong>, el {FOCUS_KEYWORD}. 
-          Nuestro equipo del {SECOND_FOCUS_KEYWORD} te responderá en minutos.
+          Gracias por contactar con <span className="font-bold text-[#1A1A1D]">{BRAND_NAME}</span>. 
+          Nuestro equipo te responderá en minutos.
         </p>
         
         <div className="bg-[#1A1A1D] rounded-xl sm:rounded-2xl border border-white/5 p-4 sm:p-5 mb-5 sm:mb-6 text-left">
@@ -157,7 +172,7 @@ const SuccessPopup = ({ onClose }: { onClose: () => void }) => {
             </li>
             <li className="flex items-center gap-2">
               <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#CA1421] shrink-0" />
-              Revisión de tu consulta sobre {SECOND_FOCUS_KEYWORD}
+              Revisión de tu consulta
             </li>
             <li className="flex items-center gap-2">
               <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#CA1421] shrink-0" />
@@ -247,7 +262,7 @@ export default function ContactPage() {
             <div className="inline-flex items-center gap-2 bg-[#CA1421] px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full mb-4 sm:mb-6 shadow-md">
               <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F1E8DB]" />
               <span className="text-[#F1E8DB] font-black text-[10px] sm:text-xs uppercase tracking-widest">
-                {FOCUS_KEYWORD} - Soporte 24/7
+                Soporte 24/7
               </span>
             </div>
             
@@ -256,9 +271,9 @@ export default function ContactPage() {
             </h1>
             
             <p className="text-sm sm:text-lg md:text-xl text-[#F1E8DB]/80 font-bold max-w-2xl mx-auto leading-relaxed mb-6">
-              ¿Tienes preguntas sobre el <strong className="text-[#FFC400]">{FOCUS_KEYWORD}</strong>? 
-              Nuestro equipo del <strong className="text-[#CA1421]">{SECOND_FOCUS_KEYWORD}</strong> está aquí para ayudarte. 
-              <strong className="text-white/70"> {THIRD_FOCUS_KEYWORD}</strong> con total confianza.
+              ¿Tienes preguntas sobre <span className="text-[#FFC400]">{BRAND_NAME}</span>? 
+              Nuestro equipo está aquí para ayudarte con la instalación, 
+              los planes o tu suscripción.
             </p>
 
             {/* Country Flags Row */}
@@ -297,7 +312,7 @@ export default function ContactPage() {
                   Envíanos un mensaje
                 </h2>
                 <p className="text-[#CA1421] font-bold text-xs sm:text-sm mb-5 sm:mb-6 leading-relaxed">
-                  Completa el formulario y te responderemos del <strong className="text-[#1A1A1D]">{FOCUS_KEYWORD}</strong> en minutos.
+                  Completa el formulario y te responderemos en minutos.
                 </p>
                 
                 <form ref={formRef} onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
@@ -354,11 +369,11 @@ export default function ContactPage() {
                         className="w-full pl-10 sm:pl-12 pr-10 py-3 sm:py-3.5 bg-black/[0.04] border-2 border-[#1A1A1D]/15 rounded-xl text-[#1A1A1D] text-xs sm:text-sm font-bold focus:border-[#CA1421] transition-colors outline-none appearance-none truncate"
                       >
                         <option value="" className="bg-[#F1E8DB]">Selecciona un asunto...</option>
-                        <option value="test" className="bg-[#F1E8DB]">Solicitar Prueba Gratuita 24H del {FOCUS_KEYWORD}</option>
-                        <option value="setup" className="bg-[#F1E8DB]">Ayuda para Instalar el {SECOND_FOCUS_KEYWORD}</option>
+                        <option value="test" className="bg-[#F1E8DB]">Solicitar Prueba Gratuita de 24 Horas</option>
+                        <option value="setup" className="bg-[#F1E8DB]">Ayuda con la Instalación</option>
                         <option value="pricing" className="bg-[#F1E8DB]">Preguntas sobre Planes y Precios</option>
-                        <option value="technical" className="bg-[#F1E8DB]">Soporte Técnico del {FOCUS_KEYWORD}</option>
-                        <option value="billing" className="bg-[#F1E8DB]">Pagos ({THIRD_FOCUS_KEYWORD})</option>
+                        <option value="technical" className="bg-[#F1E8DB]">Soporte Técnico</option>
+                        <option value="billing" className="bg-[#F1E8DB]">Pagos y Facturación</option>
                         <option value="general" className="bg-[#F1E8DB]">Consulta General</option>
                       </select>
                       <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#1A1A1D]/40">
@@ -380,7 +395,7 @@ export default function ContactPage() {
                         required
                         rows={4}
                         className="w-full px-4 py-3 sm:py-3.5 bg-black/[0.04] border-2 border-[#1A1A1D]/15 rounded-xl text-[#1A1A1D] text-xs sm:text-sm font-bold placeholder-[#1A1A1D]/40 focus:border-[#CA1421] transition-colors outline-none resize-none"
-                        placeholder={`Escribe tu consulta sobre el ${FOCUS_KEYWORD}...`}
+                        placeholder="Escribe tu consulta..."
                       />
                     </div>
                   </div>
@@ -509,28 +524,28 @@ export default function ContactPage() {
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#CA1421]/10 flex items-center justify-center mx-auto mb-2 sm:mb-3">
                   <LifeBuoy className="w-5 h-5 sm:w-6 sm:h-6 text-[#CA1421]" />
                 </div>
-                <h4 className="text-[#1A1A1D] font-black text-xs sm:text-sm uppercase tracking-wide">Soporte 24/7</h4>
+                <p className="text-[#1A1A1D] font-black text-xs sm:text-sm uppercase tracking-wide">Soporte 24/7</p>
                 <p className="text-[#1A1A1D]/60 text-[10px] sm:text-xs font-bold mt-0.5">Siempre disponible</p>
               </div>
               <div>
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#CA1421]/10 flex items-center justify-center mx-auto mb-2 sm:mb-3">
                   <Zap className="w-5 h-5 sm:w-6 sm:h-6 text-[#CA1421]" />
                 </div>
-                <h4 className="text-[#1A1A1D] font-black text-xs sm:text-sm uppercase tracking-wide">Respuesta Rápida</h4>
+                <p className="text-[#1A1A1D] font-black text-xs sm:text-sm uppercase tracking-wide">Respuesta Rápida</p>
                 <p className="text-[#1A1A1D]/60 text-[10px] sm:text-xs font-bold mt-0.5">Directo por WhatsApp</p>
               </div>
               <div>
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#CA1421]/10 flex items-center justify-center mx-auto mb-2 sm:mb-3">
                   <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 text-[#CA1421]" />
                 </div>
-                <h4 className="text-[#1A1A1D] font-black text-xs sm:text-sm uppercase tracking-wide">Privacidad</h4>
+                <p className="text-[#1A1A1D] font-black text-xs sm:text-sm uppercase tracking-wide">Privacidad</p>
                 <p className="text-[#1A1A1D]/60 text-[10px] sm:text-xs font-bold mt-0.5">Conexión segura</p>
               </div>
               <div>
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#CA1421]/10 flex items-center justify-center mx-auto mb-2 sm:mb-3">
                   <Award className="w-5 h-5 sm:w-6 sm:h-6 text-[#CA1421]" />
                 </div>
-                <h4 className="text-[#1A1A1D] font-black text-xs sm:text-sm uppercase tracking-wide">Mejor Servicio</h4>
+                <p className="text-[#1A1A1D] font-black text-xs sm:text-sm uppercase tracking-wide">Mejor Servicio</p>
                 <p className="text-[#1A1A1D]/60 text-[10px] sm:text-xs font-bold mt-0.5">#1 en España</p>
               </div>
             </div>
@@ -544,26 +559,26 @@ export default function ContactPage() {
           <h2 className="text-2xl sm:text-4xl font-black text-[#F1E8DB] mb-2 sm:mb-3 uppercase tracking-tight">
             Preguntas <span className="text-[#CA1421]">Frecuentes</span>
           </h2>
-          <p className="text-[#F1E8DB]/70 font-bold text-xs sm:text-base">Respuestas sobre el <strong className="text-[#FFC400]">{FOCUS_KEYWORD}</strong></p>
+          <p className="text-[#F1E8DB]/70 font-bold text-xs sm:text-base">Respuestas a las dudas más habituales</p>
         </FadeIn>
         
         <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
           {[
             {
-              q: `¿Cómo contacto más rápido con el ${FOCUS_KEYWORD}?`,
-              a: `Para atención inmediata del ${FOCUS_KEYWORD}, envía un mensaje por WhatsApp al ${CONSTANTS.CONTACT.phone}. El equipo del ${SECOND_FOCUS_KEYWORD} responde en minutos.`
+              q: '¿Cuál es la forma más rápida de contactar con vosotros?',
+              a: `Para una atención inmediata, envía un mensaje por WhatsApp al ${CONSTANTS.CONTACT.phone}. Nuestro equipo responde en minutos.`
             },
             {
-              q: `¿Ofrecen ayuda para instalar el ${SECOND_FOCUS_KEYWORD}?`,
-              a: `Sí, nuestros técnicos del ${FOCUS_KEYWORD} te guían paso a paso para configurar el ${SECOND_FOCUS_KEYWORD} en Smart TV, Firestick o Android.`
+              q: '¿Ofrecéis ayuda con la instalación?',
+              a: 'Sí. Nuestros técnicos te guían paso a paso para configurar el servicio en Smart TV, Firestick o Android.'
             },
             {
-              q: `¿Puedo solicitar una prueba del ${FOCUS_KEYWORD}?`,
-              a: `¡Claro! Solicita una prueba gratuita de 24H del ${FOCUS_KEYWORD} por WhatsApp. Prueba todos los canales del ${SECOND_FOCUS_KEYWORD} sin compromiso.`
+              q: '¿Puedo solicitar una prueba gratuita?',
+              a: '¡Claro! Solicita por WhatsApp una prueba gratuita de 24 horas y prueba todos los canales sin compromiso.'
             },
             {
-              q: `¿Cómo recibo mis datos del ${SECOND_FOCUS_KEYWORD}?`,
-              a: `Al ${THIRD_FOCUS_KEYWORD}, recibes tu enlace M3U y códigos Xtream del ${FOCUS_KEYWORD} en 5 minutos por email y WhatsApp.`
+              q: '¿Cómo recibo mis datos de acceso?',
+              a: 'Tras la compra, recibes tu enlace M3U y tus códigos Xtream en unos 5 minutos por correo electrónico y WhatsApp.'
             }
           ].map((faq, idx) => (
             <FadeInItem key={idx} className="bg-[#F1E8DB] border-2 sm:border-4 border-[#CA1421] rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-xl transition-all">
@@ -579,7 +594,7 @@ export default function ContactPage() {
             href="/"
             className="inline-flex items-center gap-2 text-[#CA1421] hover:text-[#F1E8DB] transition-colors font-black text-xs uppercase tracking-widest"
           >
-            ← Volver al {FOCUS_KEYWORD}
+            ← Volver al inicio
           </Link>
         </div>
       </section>

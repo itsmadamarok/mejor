@@ -16,6 +16,8 @@ function LoaderContent() {
   useEffect(() => {
     // Intercept internal link clicks to trigger top loading bar
     const handleAnchorClick = (event: MouseEvent) => {
+      // Ignore modified clicks (new tab/window) and already-handled clicks.
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const target = (event.target as HTMLElement).closest('a');
       if (!target) return;
 
@@ -28,7 +30,9 @@ function LoaderContent() {
         href.startsWith('/') &&
         !href.startsWith('/#') &&
         targetAttr !== '_blank' &&
-        href !== pathname
+        // Same page with only a different hash/query: no route change, so the
+        // bar would never be cleared.
+        href.split(/[?#]/)[0] !== pathname
       ) {
         setLoading(true);
       }

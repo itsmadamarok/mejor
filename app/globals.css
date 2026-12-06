@@ -14,3 +14,105 @@
 .animate-fadeIn {
   animation: fadeIn 0.3s ease-out;
 }
+/* Route loader bar (app/components/loading.tsx). The class was referenced but
+   never defined, so the bar rendered static. */
+@keyframes indeterminate {
+  0% {
+    transform: translateX(-100%) scaleX(0.4);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.4);
+  }
+}
+
+.animate-indeterminate {
+  animation: indeterminate 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-indeterminate {
+    animation: none;
+  }
+}
+
+/* ===== Phase 2: CSS marquee (MovieSlider, PartnerSlider) =====
+   Compositor-only transform animation; replaces the framer-motion JS loop.
+   The track contains its items twice, so -50% is exactly one full set. */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation-name: marquee-scroll;
+  animation-duration: 50s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.marquee-track[data-direction='right'] {
+  animation-direction: reverse;
+}
+
+/* Smooth in-page anchor scrolling (e.g. posters -> #pricing-section),
+   only for users who have not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ===== Phase 2: respect prefers-reduced-motion site-wide (UI-05) =====
+   Stops marquees, pings, pulses and long transitions. Content stays visible. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== Phase 2: scroll reveal (app/components/AnimatedSection.tsx) =====
+   Same look as the previous framer-motion version: fade + 30px slide-up,
+   0.7s (FadeIn) / 0.6s (FadeInItem, staggered), ease [0.21,0.47,0.32,0.98].
+   Only applied after hydration to blocks that were off-screen; the server
+   HTML is always visible. */
+[data-reveal='hidden'].reveal-self,
+[data-reveal='hidden'] .reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition: none;
+}
+
+[data-reveal='visible'].reveal-self {
+  transition:
+    opacity 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--reveal-delay, 0s),
+    transform 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--reveal-delay, 0s);
+}
+
+[data-reveal='visible'] .reveal-item {
+  transition:
+    opacity 0.6s cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--reveal-delay, 0s),
+    transform 0.6s cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--reveal-delay, 0s);
+}
+
+/* Phase 3: /instalacion step tip (replaces framer-motion fade-up, 0.5s after 0.3s) */
+@keyframes step-tip-in {
+  from { opacity: 0; transform: translate3d(0, 20px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.animate-step-tip {
+  animation: step-tip-in 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+}

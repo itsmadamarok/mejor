@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import Link from 'next/link';
 import { CONSTANTS } from '@/lib/seo';
 import { FadeIn, FadeInStagger, FadeInItem } from '../components/AnimatedSection';
@@ -30,62 +31,77 @@ import {
   HeartHandshake
 } from 'lucide-react';
 
-const { FOCUS_KEYWORD, SECOND_FOCUS_KEYWORD, THIRD_FOCUS_KEYWORD, BRAND_NAME } = CONSTANTS;
+const { THIRD_FOCUS_KEYWORD, BRAND_NAME } = CONSTANTS;
 
 // Country Flags (5 Countries)
-const FlagES = () => (
+const FlagES = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md border border-white/20 shrink-0" viewBox="0 0 32 32">
-    <clipPath id="f-es-about"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-es-about)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#AA151B" d="M0 0h32v32H0z" />
       <path fill="#F1BF00" d="M0 8h32v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagMX = () => (
+const FlagMX = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md border border-white/20 shrink-0" viewBox="0 0 32 32">
-    <clipPath id="f-mx-about"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-mx-about)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#006341" d="M0 0h10.7v32H0z" />
       <path fill="#FFF" d="M10.7 0h10.6v32H10.7z" />
       <path fill="#CE1126" d="M21.3 0H32v32H21.3z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagAR = () => (
+const FlagAR = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md border border-white/20 shrink-0" viewBox="0 0 32 32">
-    <clipPath id="f-ar-about"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-ar-about)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#75AADB" d="M0 0h32v32H0z" />
       <path fill="#FFF" d="M0 10.7h32v10.6H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCO = () => (
+const FlagCO = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md border border-white/20 shrink-0" viewBox="0 0 32 32">
-    <clipPath id="f-co-about"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-co-about)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FCD116" d="M0 0h32v16H0z" />
       <path fill="#003893" d="M0 16h32v8H0z" />
       <path fill="#CE1126" d="M0 24h32v8H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCL = () => (
+const FlagCL = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md border border-white/20 shrink-0" viewBox="0 0 32 32">
-    <clipPath id="f-cl-about"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-cl-about)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#D52B1E" d="M0 16h32v16H0z" />
       <path fill="#FFF" d="M0 0h32v16H0z" />
       <path fill="#0039A6" d="M0 0h16v16H0z" />
       <polygon fill="#FFF" points="8,3.5 9.8,9 15.3,9 10.8,12.3 12.5,17.8 8,14.4 3.5,17.8 5.2,12.3 0.7,9 6.2,9" transform="scale(0.5) translate(8, 8)" />
     </g>
   </svg>
-);
+  );
+};
 
 const flagItems = [
   { name: 'España', code: 'ES', component: FlagES },
@@ -115,7 +131,7 @@ export default function AboutPage() {
             </h1>
             
             <p className="text-base sm:text-xl text-[#F1E8DB]/90 font-bold max-w-3xl mx-auto leading-relaxed mb-8">
-              En <strong className="text-[#CA1421]">{BRAND_NAME}</strong> transformamos la forma en que las familias acceden a su televisión en vivo y estrenos de cine. Eliminamos las cuotas abusivas de las operadoras tradicionales para ofrecer un servicio de <strong className="text-[#FFC400]">{FOCUS_KEYWORD}</strong> y <strong className="text-[#CA1421]">{SECOND_FOCUS_KEYWORD}</strong> ultra rápido, económico y sin interrupciones.
+              En <span className="font-bold text-[#CA1421]">{BRAND_NAME}</span> transformamos la forma en que las familias acceden a su televisión en vivo y estrenos de cine. Eliminamos las cuotas abusivas de las operadoras tradicionales para ofrecer un servicio de <span className="font-bold text-[#FFC400]">IPTV en España</span> ultra rápido, económico y sin interrupciones.
             </p>
 
             {/* Country Coverage */}
@@ -159,7 +175,7 @@ export default function AboutPage() {
             </h2>
 
             <p className="text-sm sm:text-base text-[#F1E8DB]/90 leading-relaxed font-bold">
-              Durante años, ver los mejores partidos de fútbol en directo, las películas recién estrenadas en el cine y las series del momento ha significado pagar suscripciones astronómicas a múltiples plataformas. En <strong className="text-[#FFC400]">{BRAND_NAME}</strong>, nacimos con un propósito simple pero contundente: unificar todo el contenido audiovisual en una sola señal estable y ofrecerla a un precio justo para cualquier hogar.
+              Durante años, ver los mejores partidos de fútbol en directo, las películas recién estrenadas en el cine y las series del momento ha significado pagar suscripciones astronómicas a múltiples plataformas. En <span className="font-bold text-[#FFC400]">{BRAND_NAME}</span>, nacimos con un propósito simple pero contundente: unificar todo el contenido audiovisual en una sola señal estable y ofrecerla a un precio justo para cualquier hogar.
             </p>
 
             <p className="text-sm sm:text-base text-[#F1E8DB]/80 leading-relaxed font-bold">
@@ -202,7 +218,7 @@ export default function AboutPage() {
               </div>
 
               <p className="pt-2">
-                Gracias a nuestro sistema con tecnología <strong className="text-[#CA1421]">Anti-Freeze</strong>, eliminamos los molestos cortes durante transmisiones masivas, como finales de fútbol o eventos PPV de alta demanda.
+                Gracias a nuestro sistema con tecnología <span className="font-bold text-[#CA1421]">Anti-Freeze</span>, eliminamos los molestos cortes durante transmisiones masivas, como finales de fútbol o eventos PPV de alta demanda.
               </p>
             </div>
           </div>
@@ -213,8 +229,8 @@ export default function AboutPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-12">
         <FadeInStagger className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { icon: Users, value: "25.000+", label: "Familias Conectadas", sub: "Comunidad Activa" },
-            { icon: Server, value: "99.99%", label: "Uptime Garantizado", sub: "Redundancia Triple" },
+            { icon: Users, value: "20.000+", label: "Familias Conectadas", sub: "Comunidad Activa" },
+            { icon: Server, value: "99.9%", label: "Disponibilidad Garantizada", sub: "Redundancia Triple" },
             { icon: Trophy, value: "4.9 / 5", label: "Satisfacción Cliente", sub: "+10.000 Valoraciones" },
             { icon: Headphones, value: "24 / 7", label: "Soporte Técnico", sub: "Atención Inmediata" }
           ].map((stat, idx) => (

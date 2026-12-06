@@ -1,20 +1,22 @@
 // app/politica-de-privacidad/page.tsx - Versión Optimizada con SEO y Flags
-import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
+import { CONSTANTS, generateSEOMetadata, withNoIndex } from '@/lib/seo';
 import Link from 'next/link';
+import PageSchema from '../components/PageSchema';
 import { ShieldCheck, Lock, Eye, Mail, CheckCircle, Server, Users, Star } from 'lucide-react';
 
 // ============ KEYWORDS FROM SEO.TS ============
-const { FOCUS_KEYWORD, SECOND_FOCUS_KEYWORD, THIRD_FOCUS_KEYWORD, BRAND_NAME, DOMAIN } = CONSTANTS;
+const { BRAND_NAME, DOMAIN } = CONSTANTS;
 
-export const metadata = generateSEOMetadata(
-  `Política de Privacidad | ${FOCUS_KEYWORD} - Protección de Datos`,
-  `Conoce la política de privacidad del ${FOCUS_KEYWORD}. El ${SECOND_FOCUS_KEYWORD} protege tus datos según GDPR. ${THIRD_FOCUS_KEYWORD} con total seguridad y confianza.`,
+export const metadata = withNoIndex(generateSEOMetadata(
+  `Política de Privacidad y Protección de Datos`,
+  `Cómo trata ${BRAND_NAME} tus datos personales: qué recopilamos, para qué los usamos, cómo los protegemos, uso de cookies y tus derechos según el RGPD.`,
   '/politica-de-privacidad'
-);
+));
 
 export default function PrivacyPage() {
   return (
     <div className="flex flex-col min-h-screen bg-[#000000] text-[#F1E8DB]">
+      <PageSchema path="/politica-de-privacidad" name="Política de Privacidad y Protección de Datos" description={String(metadata.description ?? '')} breadcrumb="Política de Privacidad" />
       
       {/* ====== HERO SECTION ====== */}
       <section className="relative pt-32 pb-16 overflow-hidden border-b border-white/5">
@@ -25,16 +27,15 @@ export default function PrivacyPage() {
           <div className="inline-flex items-center gap-2 bg-[#CA1421] px-4 py-2 rounded-full mb-6 shadow-md">
             <ShieldCheck className="w-4 h-4 text-[#F1E8DB]" />
             <span className="text-[#F1E8DB] font-black text-xs uppercase tracking-widest">
-              {FOCUS_KEYWORD} - Protección de Datos
+              Protección de Datos
             </span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black text-[#F1E8DB] uppercase tracking-tighter leading-none mb-6">
             Política de <span className="text-[#CA1421]">Privacidad</span>
           </h1>
           <p className="text-lg md:text-xl text-[#F1E8DB]/80 font-bold max-w-2xl mx-auto leading-relaxed">
-            El <strong className="text-[#FFC400]">{FOCUS_KEYWORD}</strong> protege tu privacidad. 
-            Nuestro <strong className="text-[#CA1421]">{SECOND_FOCUS_KEYWORD}</strong> cumple con GDPR. 
-            <strong className="text-white/70"> {THIRD_FOCUS_KEYWORD}</strong> con total seguridad.
+            En <span className="text-[#FFC400]">{BRAND_NAME}</span> protegemos tu privacidad 
+            y cumplimos el Reglamento General de Protección de Datos (RGPD).
           </p>
           <p className="text-xs text-[#F1E8DB]/40 mt-4 font-bold uppercase tracking-wider">
             Última actualización: Enero 2026
@@ -55,10 +56,9 @@ export default function PrivacyPage() {
             </div>
             <div>
               <p className="text-[#1A1A1D] font-bold text-sm md:text-base leading-relaxed">
-                <span className="text-[#CA1421] font-black uppercase tracking-wide block mb-1">Compromiso de Privacidad del {FOCUS_KEYWORD}:</span> 
-                El <strong className="text-[#CA1421]">{FOCUS_KEYWORD}</strong> trata tus datos con total confidencialidad. 
-                Nuestro <strong className="text-[#CA1421]">{SECOND_FOCUS_KEYWORD}</strong> cumple con GDPR. 
-                Al <strong className="text-[#CA1421]">{THIRD_FOCUS_KEYWORD}</strong>, tu privacidad está garantizada.
+                <span className="text-[#CA1421] font-black uppercase tracking-wide block mb-1">Nuestro Compromiso de Privacidad:</span> 
+                Tratamos tus datos con total confidencialidad y conforme al RGPD. 
+                Al contratar, tu privacidad está garantizada.
               </p>
             </div>
           </div>
@@ -70,19 +70,18 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-2xl md:text-3xl font-black text-[#F1E8DB] uppercase tracking-tight mb-4 flex items-center gap-3">
               <span className="w-2 h-7 bg-[#CA1421] rounded-full inline-block" />
-              Datos que Recopila el {FOCUS_KEYWORD}
+              Datos que Recopilamos
             </h2>
             <p className="text-[#F1E8DB]/80 text-base font-medium leading-relaxed mb-4">
-              El <strong className="text-[#FFC400]">{FOCUS_KEYWORD}</strong> recopila datos mínimos para tu {SECOND_FOCUS_KEYWORD}. 
-              Al <strong className="text-white/70">{THIRD_FOCUS_KEYWORD}</strong>, confías en nosotros.
+              Solo recopilamos los datos mínimos necesarios para prestarte el servicio:
             </p>
             <ul className="space-y-3 mb-6">
               {[
-                `Email y/o WhatsApp para enviar tus credenciales del ${SECOND_FOCUS_KEYWORD}.`,
-                `Verificación de pago al ${THIRD_FOCUS_KEYWORD} (no almacenamos datos bancarios).`,
-                `Dirección IP y tipo de dispositivo del ${FOCUS_KEYWORD} para conexión segura.`,
-                `Duración del plan y número de pantallas del ${SECOND_FOCUS_KEYWORD}.`,
-                `Historial de comunicaciones del ${FOCUS_KEYWORD} para mejor soporte.`
+                'Correo electrónico y/o WhatsApp para enviarte tus credenciales de acceso.',
+                'Verificación del pago (no almacenamos datos bancarios).',
+                'Dirección IP y tipo de dispositivo, para una conexión segura.',
+                'Duración del plan y número de pantallas contratadas.',
+                'Historial de comunicaciones con soporte, para atenderte mejor.'
               ].map((item, idx) => (
                 <li key={idx} className="flex items-start gap-3 text-[#F1E8DB]/80 font-bold text-sm md:text-base">
                   <CheckCircle className="w-5 h-5 text-[#CA1421] flex-shrink-0 mt-0.5" />
@@ -100,9 +99,9 @@ export default function PrivacyPage() {
                 </div>
                 <div>
                   <p className="text-[#1A1A1D] text-sm font-bold leading-relaxed">
-                    <span className="text-[#CA1421] font-black uppercase tracking-wide block mb-0.5">Lo que NO Recopila el {FOCUS_KEYWORD}:</span> 
-                    El <strong className="text-[#CA1421]">{FOCUS_KEYWORD}</strong> no registra tu historial de visualización. 
-                    Tu actividad en el <strong className="text-[#CA1421]">{SECOND_FOCUS_KEYWORD}</strong> es 100% privada.
+                    <span className="text-[#CA1421] font-black uppercase tracking-wide block mb-0.5">Lo que NO Recopilamos:</span> 
+                    No registramos tu historial de visualización. 
+                    Tu actividad en el servicio es 100 % privada.
                   </p>
                 </div>
               </div>
@@ -112,18 +111,18 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-2xl md:text-3xl font-black text-[#F1E8DB] uppercase tracking-tight mb-4 flex items-center gap-3">
               <span className="w-2 h-7 bg-[#CA1421] rounded-full inline-block" />
-              Uso de tus Datos en el {SECOND_FOCUS_KEYWORD}
+              Uso de tus Datos
             </h2>
             <p className="text-[#F1E8DB]/80 text-base font-medium leading-relaxed mb-4">
-              El <strong className="text-[#FFC400]">{FOCUS_KEYWORD}</strong> usa tus datos para:
+              Usamos tus datos para:
             </p>
             <ul className="space-y-3 mb-6">
               {[
-                `Activar tu M3U y códigos Xtream del ${SECOND_FOCUS_KEYWORD} inmediatamente.`,
-                `Procesar pagos seguros al ${THIRD_FOCUS_KEYWORD} con el ${FOCUS_KEYWORD}.`,
-                `Proveer soporte técnico del ${SECOND_FOCUS_KEYWORD} por WhatsApp y email.`,
-                `Informar sobre mantenimiento del ${FOCUS_KEYWORD} y actualizaciones.`,
-                `Mantener la estabilidad del ${SECOND_FOCUS_KEYWORD} y prevenir abusos.`
+                'Activar de inmediato tu lista M3U y tus códigos Xtream.',
+                'Procesar los pagos de forma segura.',
+                'Prestarte soporte técnico por WhatsApp y correo electrónico.',
+                'Informarte sobre mantenimientos y actualizaciones del servicio.',
+                'Mantener la estabilidad del servicio y prevenir abusos.'
               ].map((item, idx) => (
                 <li key={idx} className="flex items-start gap-3 text-[#F1E8DB]/80 font-bold text-sm md:text-base">
                   <CheckCircle className="w-5 h-5 text-[#CA1421] flex-shrink-0 mt-0.5" />
@@ -136,17 +135,17 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-2xl md:text-3xl font-black text-[#F1E8DB] uppercase tracking-tight mb-4 flex items-center gap-3">
               <span className="w-2 h-7 bg-[#CA1421] rounded-full inline-block" />
-              Seguridad de Datos del {FOCUS_KEYWORD}
+              Seguridad de los Datos
             </h2>
             <p className="text-[#F1E8DB]/80 text-base font-medium leading-relaxed mb-4">
-              El <strong className="text-[#FFC400]">{FOCUS_KEYWORD}</strong> implementa medidas de seguridad avanzadas:
+              Aplicamos medidas de seguridad avanzadas:
             </p>
             <ul className="space-y-3 mb-6">
               {[
-                `Cifrado SSL/TLS 256-bit en todas las conexiones del ${SECOND_FOCUS_KEYWORD}.`,
-                `Servidores aislados del ${FOCUS_KEYWORD} para prevenir ataques DDoS.`,
-                `Acceso restringido a datos del ${SECOND_FOCUS_KEYWORD} solo a personal autorizado.`,
-                `Sin almacenamiento de datos bancarios al ${THIRD_FOCUS_KEYWORD} con nosotros.`
+                'Cifrado SSL/TLS de 256 bits en todas las conexiones.',
+                'Servidores aislados para prevenir ataques DDoS.',
+                'Acceso a los datos restringido al personal autorizado.',
+                'Ningún almacenamiento de datos bancarios.'
               ].map((item, idx) => (
                 <li key={idx} className="flex items-start gap-3 text-[#F1E8DB]/80 font-bold text-sm md:text-base">
                   <CheckCircle className="w-5 h-5 text-[#CA1421] flex-shrink-0 mt-0.5" />
@@ -165,8 +164,8 @@ export default function PrivacyPage() {
                 <div>
                   <p className="text-[#1A1A1D] text-sm font-bold leading-relaxed">
                     <span className="text-green-600 font-black uppercase tracking-wide block mb-0.5">Sin Venta de Datos:</span> 
-                    El <strong className="text-[#CA1421]">{FOCUS_KEYWORD}</strong> nunca vende tus datos. 
-                    Tu privacidad en el <strong className="text-[#CA1421]">{SECOND_FOCUS_KEYWORD}</strong> es nuestra prioridad.
+                    Nunca vendemos tus datos. 
+                    Tu privacidad es nuestra prioridad.
                   </p>
                 </div>
               </div>
@@ -176,28 +175,27 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-2xl md:text-3xl font-black text-[#F1E8DB] uppercase tracking-tight mb-4 flex items-center gap-3">
               <span className="w-2 h-7 bg-[#CA1421] rounded-full inline-block" />
-              Cookies y Almacenamiento del {FOCUS_KEYWORD}
+              Cookies y Almacenamiento
             </h2>
             <p className="text-[#F1E8DB]/80 text-base font-medium leading-relaxed">
-              El <strong className="text-[#FFC400]">{FOCUS_KEYWORD}</strong> usa cookies funcionales y anónimas. 
-              Nuestro <strong className="text-[#CA1421]">{SECOND_FOCUS_KEYWORD}</strong> optimiza la experiencia. 
-              Puedes desactivar cookies al {THIRD_FOCUS_KEYWORD} desde tu navegador.
+              Utilizamos cookies funcionales y anónimas para optimizar tu experiencia. 
+              Puedes desactivar las cookies en cualquier momento desde tu navegador.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl md:text-3xl font-black text-[#F1E8DB] uppercase tracking-tight mb-4 flex items-center gap-3">
               <span className="w-2 h-7 bg-[#CA1421] rounded-full inline-block" />
-              Tus Derechos GDPR en el {SECOND_FOCUS_KEYWORD}
+              Tus Derechos según el RGPD
             </h2>
             <p className="text-[#F1E8DB]/80 text-base font-medium leading-relaxed mb-4">
-              El <strong className="text-[#FFC400]">{FOCUS_KEYWORD}</strong> garantiza tus derechos como usuario:
+              Garantizamos tus derechos como usuario:
             </p>
             <ul className="space-y-3 mb-6">
               {[
-                `Derecho de acceso a tus datos del ${SECOND_FOCUS_KEYWORD}.`,
-                `Derecho de rectificación de tus datos del ${FOCUS_KEYWORD}.`,
-                `Derecho de eliminación de tu cuenta del ${SECOND_FOCUS_KEYWORD}.`,
+                'Derecho de acceso a tus datos.',
+                'Derecho de rectificación de tus datos.',
+                'Derecho de supresión de tu cuenta.',
                 `Derecho de limitación y portabilidad de tus datos.`
               ].map((item, idx) => (
                 <li key={idx} className="flex items-start gap-3 text-[#F1E8DB]/80 font-bold text-sm md:text-base">
@@ -211,15 +209,15 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-2xl md:text-3xl font-black text-[#F1E8DB] uppercase tracking-tight mb-4 flex items-center gap-3">
               <span className="w-2 h-7 bg-[#CA1421] rounded-full inline-block" />
-              Contacto de Privacidad del {FOCUS_KEYWORD}
+              Contacto de Privacidad
             </h2>
             <p className="text-[#F1E8DB]/80 text-base font-medium leading-relaxed mb-4">
-              ¿Preguntas sobre privacidad del <strong className="text-[#FFC400]">{FOCUS_KEYWORD}</strong>? 
-              Contacta con nuestro delegado de protección de datos del <strong className="text-[#CA1421]">{SECOND_FOCUS_KEYWORD}</strong>:
+              ¿Tienes preguntas sobre privacidad? 
+              Contacta con nuestro delegado de protección de datos:
             </p>
             <div className="bg-[#F1E8DB] border-4 border-[#CA1421] rounded-3xl p-6 my-6 text-center shadow-xl">
               <Mail className="w-8 h-8 text-[#CA1421] mx-auto mb-2" />
-              <p className="text-xs uppercase font-black text-[#1A1A1D]/60 tracking-widest mb-1">Departamento de Privacidad del {FOCUS_KEYWORD}</p>
+              <p className="text-xs uppercase font-black text-[#1A1A1D]/60 tracking-widest mb-1">Departamento de Privacidad de {BRAND_NAME}</p>
               <a 
                 href={`mailto:privacy@${DOMAIN}`} 
                 className="text-[#1A1A1D] font-black text-xl md:text-2xl hover:text-[#CA1421] transition-colors"
@@ -237,25 +235,25 @@ export default function PrivacyPage() {
               <div className="w-12 h-12 rounded-xl bg-[#CA1421]/10 flex items-center justify-center mx-auto mb-3">
                 <ShieldCheck className="w-6 h-6 text-[#CA1421]" />
               </div>
-              <p className="text-[#F1E8DB]/60 text-xs font-bold uppercase tracking-widest">{FOCUS_KEYWORD} - Protección</p>
+              <p className="text-[#F1E8DB]/60 text-xs font-bold uppercase tracking-widest">Protección de Datos</p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 rounded-xl bg-[#CA1421]/10 flex items-center justify-center mx-auto mb-3">
                 <Lock className="w-6 h-6 text-[#CA1421]" />
               </div>
-              <p className="text-[#F1E8DB]/60 text-xs font-bold uppercase tracking-widest">{THIRD_FOCUS_KEYWORD} Seguro</p>
+              <p className="text-[#F1E8DB]/60 text-xs font-bold uppercase tracking-widest">Pago Seguro</p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 rounded-xl bg-[#CA1421]/10 flex items-center justify-center mx-auto mb-3">
                 <Users className="w-6 h-6 text-[#CA1421]" />
               </div>
-              <p className="text-[#F1E8DB]/60 text-xs font-bold uppercase tracking-widest">Clientes del {SECOND_FOCUS_KEYWORD}</p>
+              <p className="text-[#F1E8DB]/60 text-xs font-bold uppercase tracking-widest">Clientes Satisfechos</p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 rounded-xl bg-[#CA1421]/10 flex items-center justify-center mx-auto mb-3">
                 <Star className="w-6 h-6 text-[#CA1421]" />
               </div>
-              <p className="text-[#F1E8DB]/60 text-xs font-bold uppercase tracking-widest">{FOCUS_KEYWORD} - Confianza</p>
+              <p className="text-[#F1E8DB]/60 text-xs font-bold uppercase tracking-widest">Confianza Total</p>
             </div>
           </div>
         </div>
@@ -263,7 +261,7 @@ export default function PrivacyPage() {
         {/* Back Link */}
         <div className="mt-16 pt-8 border-t border-white/10 text-center">
           <Link href="/" className="inline-flex items-center gap-2 text-[#CA1421] hover:text-[#F1E8DB] transition-colors font-black text-xs uppercase tracking-widest">
-            ← Volver al {FOCUS_KEYWORD}
+            ← Volver al inicio
           </Link>
         </div>
       </div>

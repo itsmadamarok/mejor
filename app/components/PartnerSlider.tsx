@@ -1,8 +1,8 @@
 'use client';
 
-import { motion } from 'framer-motion';
+// Phase 2: CSS marquee (no framer-motion). Kept as a client island so the
+// repeated markup is not duplicated in the RSC payload; still server-rendered.
 import Image from 'next/image';
-import { useMemo } from 'react';
 
 export default function PartnerSlider() {
   // Generate clean partner objects without repetitive words
@@ -16,11 +16,10 @@ export default function PartnerSlider() {
     };
   });
 
-  // Duplicate for smooth infinite loop
-  const sliderItems = useMemo(() => [...partners, ...partners], [partners]);
-
-  // Total animation travel distance (10 items × 150px = 1500px)
-  const animationDistance = partners.length * 150;
+  // Duplicate for a seamless infinite loop. The track slides by exactly -50%
+  // (`.marquee-track` in globals.css); items use a right margin instead of
+  // `gap` so both halves have the same width and the loop does not jump.
+  const sliderItems = [...partners, ...partners];
 
   return (
     <div className="w-full overflow-hidden relative py-16 bg-[#CA1421]">
@@ -39,24 +38,14 @@ export default function PartnerSlider() {
 
       {/* Hide entire motion track from search engines and screen readers to prevent keyword loops */}
       <div aria-hidden="true" role="presentation" className="relative z-10 mb-8">
-        <motion.div 
-          className="flex gap-12 md:gap-16 items-center w-max"
-          animate={{
-            x: [0, -animationDistance],
-          }}
-          transition={{
-            x: {
-              repeat: Infinity,
-              repeatType: 'loop',
-              duration: 30,
-              ease: 'linear',
-            },
-          }}
+        <div
+          className="marquee-track flex items-center w-max"
+          style={{ animationDuration: '40s' }}
         >
           {sliderItems.map((partner, idx) => (
             <div 
               key={`${partner.name}-${idx}`} 
-              className="flex items-center justify-center min-w-[120px] md:min-w-[150px] opacity-75 hover:opacity-100 transition-all duration-300"
+              className="flex items-center justify-center mr-12 md:mr-16 min-w-[120px] md:min-w-[150px] opacity-75 hover:opacity-100 transition-all duration-300"
             >
               <div className="relative w-20 h-20 md:w-28 md:h-28 drop-shadow-md">
                 <Image
@@ -72,7 +61,7 @@ export default function PartnerSlider() {
               </div>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
 
       {/* Small paragraph under slider */}

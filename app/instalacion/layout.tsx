@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     type: 'article',
     images: [
       {
-        url: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
+        url: `https://${CONSTANTS.DOMAIN}/img/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: `Guía de Instalación IPTV para todos los dispositivos - ${CONSTANTS.BRAND_NAME}`,
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${PAGE_TITLE}`,
     description: PAGE_DESCRIPTION,
-    images: [`https://${CONSTANTS.DOMAIN}/img/structer.webp`],
+    images: [`https://${CONSTANTS.DOMAIN}/img/og-image.jpg`],
   },
   robots: {
     index: true,
@@ -69,107 +69,8 @@ export const metadata: Metadata = {
   },
 };
 
-const HowToSchema = () => (
-  <script
-    type="application/ld+json"
-    id="setup-howto-schema"
-    suppressHydrationWarning
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'HowTo',
-        name: 'Cómo instalar IPTV en cualquier dispositivo',
-        description:
-          'Guía paso a paso para configurar e instalar IPTV en Smart TV, Firestick, Android y otros dispositivos compatibles.',
-        totalTime: 'PT5M',
-        estimatedCost: {
-          '@type': 'MonetaryAmount',
-          currency: 'EUR',
-          value: '0.00',
-        },
-        image: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
-        step: [
-          {
-            '@type': 'HowToStep',
-            name: 'Selecciona tu suscripción IPTV',
-            text: 'Elige la opción que prefieras y recibe tus credenciales de acceso de forma inmediata.',
-            position: 1,
-          },
-          {
-            '@type': 'HowToStep',
-            name: 'Activa aplicaciones de orígenes desconocidos',
-            text: 'En tu Firestick o TV Box, accede a los ajustes de desarrollador y habilita la instalación de fuentes externas.',
-            position: 2,
-          },
-          {
-            '@type': 'HowToStep',
-            name: 'Descarga la app de gestión',
-            text: 'Instala la aplicación Downloader o el reproductor preferido desde la tienda oficial de aplicaciones.',
-            position: 3,
-          },
-          {
-            '@type': 'HowToStep',
-            name: 'Introduce las credenciales Xtream',
-            text: 'Abre el reproductor e introduce el usuario, contraseña y URL proporcionados con tu acceso.',
-            position: 4,
-          },
-          {
-            '@type': 'HowToStep',
-            name: 'Inicia la reproducción',
-            text: 'Accede a la lista de canales en directo y contenidos multimedia en alta definición.',
-            position: 5,
-          },
-        ],
-        supply: [
-          'Dispositivo Smart TV, Firestick o Android TV',
-          'Conexión a internet estable',
-          'Suscripción de servicio IPTV',
-        ],
-        tool: ['Aplicación Downloader', 'TiviMate, IBO Player o IPTV Smarters Pro'],
-      }),
-    }}
-  />
-);
-
-const SetupFAQSchema = () => (
-  <script
-    type="application/ld+json"
-    id="setup-faq-schema"
-    suppressHydrationWarning
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: '¿Qué dispositivos son compatibles con el servicio?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Es compatible con Amazon Firestick, Android TV, Smart TV Samsung o LG, Apple TV, dispositivos móviles y ordenadores.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: '¿Cuánto tiempo lleva completar la configuración?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'El proceso completo de instalación suele tomar unos pocos minutos tras descargar la aplicación e introducir las credenciales.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: '¿Es necesario contar con una VPN?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'No es imprescindible para la conexión, aunque el servicio es totalmente compatible con cualquier red VPN si decides utilizarla.',
-            },
-          },
-        ],
-      }),
-    }}
-  />
-);
+// HowTo (rich result retired by Google) and an FAQPage whose questions did not
+// match the visible FAQ were removed in Phase 1.
 
 const BreadcrumbSchema = () => (
   <script
@@ -199,29 +100,7 @@ const BreadcrumbSchema = () => (
   />
 );
 
-const OrganizationSchema = () => (
-  <script
-    type="application/ld+json"
-    id="organization-schema"
-    suppressHydrationWarning
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: CONSTANTS.BRAND_NAME,
-        url: `https://${CONSTANTS.DOMAIN}`,
-        logo: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
-        description: `Guía oficial de instalación para ${CONSTANTS.BRAND_NAME}. Tutoriales claros para todos los dispositivos.`,
-        contactPoint: {
-          '@type': 'ContactPoint',
-          contactType: 'customer support',
-          telephone: CONSTANTS.CONTACT.phone,
-          availableLanguage: ['Spanish', 'English'],
-        },
-      }),
-    }}
-  />
-);
+// Organization is declared once site-wide in app/layout.tsx.
 
 const WebPageSchema = () => (
   <script
@@ -237,7 +116,7 @@ const WebPageSchema = () => (
         url: `https://${CONSTANTS.DOMAIN}/instalacion`,
         primaryImageOfPage: {
           '@type': 'ImageObject',
-          url: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
+          url: `https://${CONSTANTS.DOMAIN}/img/og-image.jpg`,
           width: '1200',
           height: '630',
         },
@@ -253,10 +132,7 @@ export default function InstallationLayout({
 }) {
   return (
     <>
-      <OrganizationSchema />
       <WebPageSchema />
-      <HowToSchema />
-      <SetupFAQSchema />
       <BreadcrumbSchema />
       {children}
     </>

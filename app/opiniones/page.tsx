@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useId } from 'react';
 import Link from 'next/link';
 import { 
   Star, 
@@ -33,58 +33,73 @@ const CONSTANTS = {
 
 const { FOCUS_KEYWORD, SECOND_FOCUS_KEYWORD, THIRD_FOCUS_KEYWORD, BRAND_NAME } = CONSTANTS;
 
-const FlagES = () => (
+const FlagES = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-es"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-es)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#AA151B" d="M0 0h32v32H0z" />
       <path fill="#F1BF00" d="M0 8h32v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagMX = () => (
+const FlagMX = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-mx"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-mx)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#006341" d="M0 0h10.7v32H0z" />
       <path fill="#FFF" d="M10.7 0h10.6v32H10.7z" />
       <path fill="#CE1126" d="M21.3 0H32v32H21.3z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagAR = () => (
+const FlagAR = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-ar"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-ar)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#75AADB" d="M0 0h32v32H0z" />
       <path fill="#FFF" d="M0 10.7h32v10.6H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCO = () => (
+const FlagCO = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-co"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-co)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FCD116" d="M0 0h32v16H0z" />
       <path fill="#003893" d="M0 16h32v8H0z" />
       <path fill="#CE1126" d="M0 24h32v8H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCL = () => (
+const FlagCL = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-cl"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-cl)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FFF" d="M0 0h32v16H0z" />
       <path fill="#D52B1E" d="M0 16h32v16H0z" />
       <path fill="#0039A6" d="M0 0h12.8v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
 const flagItems = [
   { name: 'España', code: 'ES', component: FlagES },
@@ -289,7 +304,7 @@ export default function ReviewsPage() {
                 </div>
               </div>
               <p className="text-xs font-medium text-[#F1E8DB]/70 mt-3">
-                Basado en más de <strong className="text-white">1.280+ opiniones</strong> sobre el <strong className="text-[#CA1421]">{FOCUS_KEYWORD}</strong>.
+                Basado en más de <strong className="text-white">10.000 valoraciones</strong> sobre el <strong className="text-[#CA1421]">{FOCUS_KEYWORD}</strong>.
               </p>
             </div>
 
@@ -490,7 +505,7 @@ export default function ReviewsPage() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-lg mx-auto">
             <Link
-              href="/pakketten"
+              href="/planes"
               className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#CA1421] text-[#FFFFFF] font-black text-xs uppercase tracking-widest hover:bg-[#FFC400] hover:text-[#111113] transition-all shadow-xl whitespace-nowrap inline-flex items-center justify-center gap-2"
             >
               <span>{THIRD_FOCUS_KEYWORD} - Ver Planes</span>

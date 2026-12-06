@@ -19,8 +19,38 @@ import {
   Flame
 } from 'lucide-react';
 import ShareButtons from '../../components/ShareButtons';
+import { getPrice, formatEuroCents } from '@/lib/pricing';
+import { enhanceContentImages, getLocalImageSize } from '@/lib/content-images';
+import { formatArticleHtml } from '@/lib/article-format';
 
 type Props = { params: Promise<{ slug: string }> };
+
+type Post = (typeof blogPosts)[number];
+
+// Words that appear in almost every title and say nothing about the topic.
+const STOP_WORDS = new Set([
+  'iptv', 'españa', 'espana', 'mejor', 'para', 'como', 'cómo', 'con', 'sin', 'los', 'las', 'del', 'que', 'qué',
+  'una', 'por', 'tu', 'tus', 'en', 'de', 'la', 'el', 'y', 'o', 'a', 'al', '2026', 'guía', 'guia',
+]);
+
+function topicTerms(p: Post) {
+  const text = `${p.title} ${(p.keywords || []).join(' ')}`.toLowerCase();
+  return new Set(text.split(/[^a-z0-9áéíóúñü]+/i).filter((w) => w.length > 2 && !STOP_WORDS.has(w)));
+}
+
+function getRelatedPosts(post: Post, count: number) {
+  const terms = topicTerms(post);
+  return blogPosts
+    .filter((p) => p.slug !== post.slug)
+    .map((p, order) => {
+      let score = 0;
+      topicTerms(p).forEach((w) => { if (terms.has(w)) score += 1; });
+      return { p, score, order };
+    })
+    .sort((a, b) => b.score - a.score || a.order - b.order)
+    .slice(0, count)
+    .map(({ p }) => p);
+}
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({
@@ -31,40 +61,38 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const resolvedParams = await params;
   const post = blogPosts.find((p) => p.slug === resolvedParams.slug);
-  if (!post) return generateSEOMetadata('Artikel Niet Gevonden');
+  if (!post) return generateSEOMetadata('Artículo no encontrado', 'El artículo que buscas no existe o se ha movido.', '/soporte');
 
   const coverImageUrl = post.image.startsWith('http') 
     ? post.image 
     : `https://${CONSTANTS.DOMAIN}${post.image}`;
-
-  const cleanTitle = post.title.length > 60 ? `${post.title.substring(0, 57)}...` : post.title;
+  const metaTitle = post.seoTitle || post.title;
+  const metaDescription = post.seoDescription || post.description || post.excerpt || `Guía de ${CONSTANTS.BRAND_NAME}: ${post.title}.`;
 
   return {
-    title: `${cleanTitle}`,
-    description: post.description || post.excerpt || `Bekijk de officiële ${CONSTANTS.BRAND_NAME} handleiding voor ${post.title}.`,
+    title: metaTitle,
+    description: metaDescription,
     keywords: post.keywords ? post.keywords.join(', ') : CONSTANTS.PRIMARY_KEYWORDS.join(', '),
     alternates: {
       canonical: `https://${CONSTANTS.DOMAIN}/soporte/${post.slug}`,
       languages: {
-        'nl-NL': `https://${CONSTANTS.DOMAIN}/soporte/${post.slug}`,
-        'nl-BE': `https://${CONSTANTS.DOMAIN}/soporte/${post.slug}`,
+        'es-ES': `https://${CONSTANTS.DOMAIN}/soporte/${post.slug}`,
+        'x-default': `https://${CONSTANTS.DOMAIN}/soporte/${post.slug}`,
       },
     },
     openGraph: {
-      title: post.title,
-      description: post.description || post.excerpt,
+      title: metaTitle,
+      description: metaDescription,
       url: `https://${CONSTANTS.DOMAIN}/soporte/${post.slug}`,
       type: 'article',
-      locale: 'nl_NL',
-      publishedTime: post.date,
-      modifiedTime: post.date,
+      locale: 'es_ES',
+      publishedTime: post.publishedAt || post.date,
+      modifiedTime: post.updatedAt || post.date,
       authors: [post.author],
       siteName: CONSTANTS.BRAND_NAME,
       images: [
         {
           url: coverImageUrl,
-          width: 1200,
-          height: 630,
           alt: post.title,
           type: 'image/webp',
         },
@@ -72,11 +100,9 @@ export async function generateMetadata({ params }: Props) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: cleanTitle,
-      description: post.description || post.excerpt,
+      title: metaTitle,
+      description: metaDescription,
       images: [coverImageUrl],
-      creator: `@${CONSTANTS.BRAND_NAME}`,
-      site: `@${CONSTANTS.BRAND_NAME}`,
     },
     robots: {
       index: true,
@@ -104,37 +130,61 @@ export default async function BlogPostPage({ params }: Props) {
     ? post.image 
     : `https://${CONSTANTS.DOMAIN}${post.image}`;
 
-  const wordCount = post.content.replace(/<[^>]*>/g, '').split(/\s+/).length;
+  const postUrl = `https://${CONSTANTS.DOMAIN}/soporte/${post.slug}`;
+  const article = formatArticleHtml(enhanceContentImages(post.content));
+  const coverSize = post.image.startsWith('/') ? getLocalImageSize(post.image) : null;
+  const logoSize = getLocalImageSize('/img/logo.png');
+
+  const wordCount = post.content.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length;
   const readTime = Math.max(3, Math.ceil(wordCount / 200));
 
-  const displayCategory = post.keywords && post.keywords.length > 0 ? post.keywords[0] : 'Handleiding';
-  const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const displayCategory = post.keywords && post.keywords.length > 0 ? post.keywords[0] : 'Guía';
+  // Phase 3: topical related articles (shared title/keyword terms), falling
+  // back to list order when there is no overlap.
+  const relatedPosts = getRelatedPosts(post, 3);
 
+  // BlogPosting: real data only (no ratings/reviews). The author is the
+  // site's support team (a team of the publishing Organization).
   const articleSchema = {
     '@context': 'https://schema.org',
-    '@type': 'TechArticle',
+    '@type': 'BlogPosting',
+    '@id': `${postUrl}#article`,
     headline: post.title,
-    description: post.description || post.excerpt,
+    description: post.seoDescription || post.description || post.excerpt,
+    url: postUrl,
     keywords: post.keywords ? post.keywords.join(', ') : '',
-    image: [coverImageUrl],
-    datePublished: post.date,
-    dateModified: post.date,
-    inLanguage: 'nl-NL',
+    articleSection: post.category || 'Guías',
+    wordCount,
+    image: {
+      '@type': 'ImageObject',
+      url: coverImageUrl,
+      ...(coverSize ? { width: coverSize.width, height: coverSize.height } : {}),
+    },
+    datePublished: post.publishedAt || post.date,
+    dateModified: post.updatedAt || post.publishedAt || post.date,
+    inLanguage: 'es-ES',
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://${CONSTANTS.DOMAIN}/soporte/${post.slug}`,
+      '@id': postUrl,
+    },
+    isPartOf: {
+      '@type': 'Blog',
+      name: `Blog de ${CONSTANTS.BRAND_NAME}`,
+      url: `https://${CONSTANTS.DOMAIN}/soporte`,
     },
     author: {
-      '@type': 'Person',
-      name: post.author,
-      jobTitle: 'IPTV Technical Specialist',
+      '@type': 'Organization',
+      name: `${post.author} de ${CONSTANTS.BRAND_NAME}`,
+      url: `https://${CONSTANTS.DOMAIN}/sobre-nosotros`,
     },
     publisher: {
       '@type': 'Organization',
+      '@id': `${CONSTANTS.SITE_URL}/#organization`,
       name: CONSTANTS.BRAND_NAME,
       logo: {
         '@type': 'ImageObject',
-        url: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
+        url: `https://${CONSTANTS.DOMAIN}/img/logo.png`,
+        ...(logoSize ? { width: logoSize.width, height: logoSize.height } : {}),
       },
     },
   };
@@ -146,20 +196,20 @@ export default async function BlogPostPage({ params }: Props) {
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'Home',
+        name: 'Inicio',
         item: `https://${CONSTANTS.DOMAIN}`,
       },
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Kennisbank',
+        name: 'Blog',
         item: `https://${CONSTANTS.DOMAIN}/soporte`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: post.title,
-        item: `https://${CONSTANTS.DOMAIN}/soporte/${post.slug}`,
+        item: postUrl,
       },
     ],
   };
@@ -218,10 +268,11 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4 text-[#FFC400]" />
               <span>
-                {new Date(post.date).toLocaleDateString('nl-NL', {
+                {new Date(post.date).toLocaleDateString('es-ES', {
                   month: 'short',
                   day: 'numeric',
                   year: 'numeric',
+                  timeZone: 'UTC',
                 })}
               </span>
             </div>
@@ -233,7 +284,7 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
             <span className="text-white/20">•</span>
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-[#FFC400]" />
-              <span className="text-[#FFC400]">{readTime} min leestijd</span>
+              <span className="text-[#FFC400]">{readTime} min de lectura</span>
             </div>
           </div>
         </div>
@@ -246,7 +297,7 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
           className="inline-flex items-center gap-3 text-[#FFFFFF] bg-gradient-to-r from-[#CA1421] to-[#a30f1a] hover:from-[#FFC400] hover:to-[#e6b000] hover:text-[#111113] transition-all duration-300 font-black text-xs sm:text-sm uppercase tracking-widest px-6 py-3.5 rounded-2xl border border-white/20 shadow-[0_4px_20px_rgba(202,20,33,0.4)] group"
         >
           <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1.5 transition-transform" /> 
-          Terug Naar Alle Artikelen
+          Volver a todos los artículos
         </Link>
       </div>
 
@@ -260,7 +311,7 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
           <div 
             className="prose prose-invert prose-base md:prose-lg max-w-none
               [&>h1]:text-2xl [&>h1]:md:text-4xl [&>h1]:font-black [&>h1]:text-[#FFFFFF] [&>h1]:mb-6 [&>h1]:tracking-tight [&>h1]:uppercase
-              [&>h2]:text-xl [&>h2]:md:text-3xl [&>h2]:font-black [&>h2]:text-[#FFFFFF] [&>h2]:mb-4 [&>h2]:mt-10 [&>h2]:tracking-tight [&>h2]:uppercase [&>h2]:border-l-4 [&>h2]:border-[#FFC400] [&>h2]:pl-4
+              [&>h2]:scroll-mt-28 [&>h2]:text-xl [&>h2]:md:text-3xl [&>h2]:font-black [&>h2]:text-[#FFFFFF] [&>h2]:mb-4 [&>h2]:mt-10 [&>h2]:tracking-tight [&>h2]:uppercase [&>h2]:border-l-4 [&>h2]:border-[#FFC400] [&>h2]:pl-4
               [&>h3]:text-lg [&>h3]:md:text-2xl [&>h3]:font-black [&>h3]:text-[#FFC400] [&>h3]:mb-3 [&>h3]:mt-8 [&>h3]:uppercase
               [&>h4]:text-base [&>h4]:md:text-xl [&>h4]:font-black [&>h4]:text-[#CA1421] [&>h4]:mb-2 [&>h4]:mt-6 [&>h4]:uppercase
               [&>p]:text-[#F1E8DB]/90 [&>p]:text-base [&>p]:md:text-lg [&>p]:font-medium [&>p]:leading-relaxed [&>p]:mb-6
@@ -274,7 +325,7 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
               [&>img]:rounded-2xl [&>img]:my-8 [&>img]:border-2 [&>img]:border-[#CA1421]/30 [&>img]:w-full [&>img]:h-auto
               [&>hr]:border-white/10 [&>hr]:my-10
             "
-            dangerouslySetInnerHTML={{ __html: post.content }}
+            dangerouslySetInnerHTML={{ __html: article.html }}
           />
 
           {/* Social Media Sharing Container - Forced Single Line */}
@@ -288,9 +339,9 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
             <div className="mt-10 pt-8 border-t border-white/10">
               <div className="flex items-center gap-2 mb-4">
                 <Tag className="w-4 h-4 text-[#FFC400]" />
-                <h4 className="text-[#FFFFFF] font-black text-sm uppercase tracking-wider">
-                  Relevante Onderwerpen
-                </h4>
+                <p className="text-[#FFFFFF] font-black text-sm uppercase tracking-wider">
+                  Temas relacionados
+                </p>
               </div>
               <div className="flex flex-wrap gap-2">
                 {post.keywords.map((keyword) => (
@@ -312,14 +363,14 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
                 {post.author[0]}
               </div>
               <div>
-                <h4 className="text-[#FFFFFF] font-black text-xl mb-1 uppercase tracking-tight">
+                <p className="text-[#FFFFFF] font-black text-xl mb-1 uppercase tracking-tight">
                   {post.author}
-                </h4>
+                </p>
                 <p className="text-[#FFC400] text-xs uppercase tracking-widest font-black mb-3">
-                  IPTV & Streaming Expert bij {CONSTANTS.BRAND_NAME}
+                  Equipo de IPTV y streaming de {CONSTANTS.BRAND_NAME}
                 </p>
                 <p className="text-[#F1E8DB]/80 text-sm font-medium leading-relaxed">
-                  Gespecialiseerd in streamingprotocollen, app-configuraties en netwerkoptimalisaties voor Smart TV, Firestick en Android apparaten.
+                  Especializados en protocolos de streaming, configuración de apps y optimización de red para Smart TV, Firestick y dispositivos Android.
                 </p>
               </div>
             </div>
@@ -332,7 +383,7 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
           {/* 1. Related Articles Box */}
           <div className="bg-[#161619] border border-white/10 rounded-3xl p-6 shadow-xl">
             <h3 className="text-lg font-black text-[#FFFFFF] uppercase tracking-tight mb-4 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#FFC400]" /> Gerelateerde Artikelen
+              <Sparkles className="w-4 h-4 text-[#FFC400]" /> Artículos relacionados
             </h3>
             
             <div className="space-y-4">
@@ -352,9 +403,9 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-xs font-black text-[#FFFFFF] group-hover:text-[#FFC400] transition-colors uppercase line-clamp-2 mb-1">
+                    <p className="text-xs font-black text-[#FFFFFF] group-hover:text-[#FFC400] transition-colors uppercase line-clamp-2 mb-1">
                       {relPost.title}
-                    </h4>
+                    </p>
                     <p className="text-[10px] text-[#F1E8DB]/60 font-medium line-clamp-1">
                       {relPost.description || relPost.excerpt}
                     </p>
@@ -369,14 +420,14 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
             <div className="absolute top-0 right-0 w-32 h-32 bg-[#FFC400]/10 rounded-full blur-2xl pointer-events-none" />
             
             <div className="inline-flex items-center gap-1.5 bg-[#CA1421] text-[#FFFFFF] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4">
-              <Flame className="w-3.5 h-3.5 text-[#FFC400]" /> Direct Inspringen
+              <Flame className="w-3.5 h-3.5 text-[#FFC400]" /> Ayuda inmediata
             </div>
             
             <h3 className="text-xl font-black text-[#FFFFFF] uppercase tracking-tight mb-2">
-              Snelle Support via WhatsApp
+              Soporte rápido por WhatsApp
             </h3>
             <p className="text-[#F1E8DB]/80 text-xs font-medium leading-relaxed mb-6">
-              Ondervindt u problemen met uw app of wenst u directe hulp bij het instellen van uw afspeellijst?
+              ¿Tienes problemas con tu app o necesitas ayuda inmediata para configurar tu lista?
             </p>
             
             <a
@@ -386,64 +437,64 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
               className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-[#25D366] text-white font-black text-xs uppercase tracking-wider hover:bg-[#20ba5a] transition-all shadow-[0_4px_15px_rgba(37,211,102,0.3)] hover:scale-[1.02]"
             >
               <MessageCircle className="w-5 h-5 fill-current" />
-              <span>Direct WhatsApp Contact</span>
+              <span>Contactar por WhatsApp</span>
             </a>
           </div>
 
           {/* 3. IPTV Subscription Offers */}
           <div className="bg-[#161619] border-2 border-[#FFC400] rounded-3xl p-6 shadow-xl">
             <div className="inline-flex items-center gap-1.5 bg-[#FFC400] text-[#111113] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4">
-              <Zap className="w-3.5 h-3.5 fill-current" /> Premium Streaming
+              <Zap className="w-3.5 h-3.5 fill-current" /> Streaming Premium
             </div>
             <h3 className="text-xl font-black text-[#FFFFFF] uppercase tracking-tight mb-2">
-              Kies Uw IPTV Abonnement
+              Elige tu suscripción IPTV
             </h3>
             <p className="text-[#F1E8DB]/80 text-xs font-medium mb-6">
-              20.000+ zenders & 60.000+ VODs in haarscherpe 4K kwaliteit.
+              20.000+ canales y 120.000+ VOD en calidad 4K.
             </p>
 
             <div className="space-y-4">
               {/* Option A */}
               <div className="bg-white/5 border border-white/10 rounded-2xl p-4 hover:border-[#FFC400] transition-all">
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-[#FFFFFF] font-black text-sm uppercase">6 Maanden VIP</span>
-                  <span className="text-[#FFC400] font-black text-lg">€45,00</span>
+                  <span className="text-[#FFFFFF] font-black text-sm uppercase">6 Meses VIP</span>
+                  <span className="text-[#FFC400] font-black text-lg">{formatEuroCents(getPrice(1, 6))}</span>
                 </div>
-                <p className="text-[11px] text-[#F1E8DB]/60 font-medium mb-3">4K Kwaliteit • Anti-Freeze</p>
+                <p className="text-[11px] text-[#F1E8DB]/60 font-medium mb-3">Calidad 4K • Anti-Freeze</p>
                 <a
                   href={`https://live-support.netlify.app/${CONSTANTS.CONTACT.phone.replace(/[^0-9]/g, '')}&text=${whatsappSubMsg}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full text-center py-2.5 rounded-xl bg-white/10 text-[#FFFFFF] hover:bg-[#CA1421] transition-colors font-black text-[11px] uppercase tracking-wider block"
                 >
-                  Aanvragen
+                  Solicitar
                 </a>
               </div>
 
               {/* Option B */}
               <div className="bg-black/60 border-2 border-[#CA1421] rounded-2xl p-4 relative shadow-lg">
                 <div className="absolute -top-3 right-4 bg-[#CA1421] text-[#FFC400] border border-[#FFC400] px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest">
-                  Populairst
+                  Más popular
                 </div>
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-[#FFFFFF] font-black text-sm uppercase">12 Maanden VIP</span>
-                  <span className="text-[#FFC400] font-black text-lg">€75,00</span>
+                  <span className="text-[#FFFFFF] font-black text-sm uppercase">12 Meses VIP</span>
+                  <span className="text-[#FFC400] font-black text-lg">{formatEuroCents(getPrice(1, 12))}</span>
                 </div>
-                <p className="text-[11px] text-[#F1E8DB]/60 font-medium mb-3">Alle Sport & VOD • 24/7 Service</p>
+                <p className="text-[11px] text-[#F1E8DB]/60 font-medium mb-3">Todo el deporte y VOD • Servicio 24/7</p>
                 <a
                   href={`https://live-support.netlify.app/${CONSTANTS.CONTACT.phone.replace(/[^0-9]/g, '')}&text=${whatsappSubMsg}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full text-center py-2.5 rounded-xl bg-[#CA1421] text-[#FFFFFF] hover:bg-[#FFC400] hover:text-[#111113] transition-colors font-black text-[11px] uppercase tracking-wider block shadow-md"
                 >
-                  Aanvragen VIP
+                  Solicitar VIP
                 </a>
               </div>
             </div>
 
             <div className="mt-6 pt-4 border-t border-white/10 text-center">
               <Link href="/planes" className="text-xs font-black text-[#FFC400] uppercase tracking-wider hover:underline inline-flex items-center gap-1">
-                Bekijk alle pakketten <ArrowRight className="w-3.5 h-3.5" />
+                Ver todos los planes <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
@@ -457,8 +508,8 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-[#F1E8DB]/70 text-xs font-black uppercase tracking-widest">
             <span className="flex items-center gap-2"><Zap className="w-4 h-4 text-[#FFC400]" /> 4K Ultra HD</span>
-            <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[#CA1421]" /> 99.9% Server Uptime</span>
-            <span className="flex items-center gap-2"><Headphones className="w-4 h-4 text-[#FFC400]" /> 24/7 WhatsApp Support</span>
+            <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[#CA1421]" /> 99.9% de disponibilidad del servidor</span>
+            <span className="flex items-center gap-2"><Headphones className="w-4 h-4 text-[#FFC400]" /> Soporte 24/7 por WhatsApp</span>
           </div>
         </div>
       </div>

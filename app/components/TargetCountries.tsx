@@ -1,69 +1,88 @@
-'use client';
+// Server Component (Phase 2): static markup, no client JavaScript needed.
+import { useId } from 'react';
 
 // Lightweight Circular Vector Flags for Spanish-speaking regions & key European countries
-const FlagES = () => (
+const FlagES = () => {
+  const cid = useId();
+  return (
   <svg className="w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md shrink-0 ring-2 ring-white/20 group-hover:ring-[#FFC400] transition-all duration-300" viewBox="0 0 32 32">
-    <clipPath id="circle-flag-es"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#circle-flag-es)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#AA151B" d="M0 0h32v32H0z" />
       <path fill="#F1BF00" d="M0 8h32v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagMX = () => (
+const FlagMX = () => {
+  const cid = useId();
+  return (
   <svg className="w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md shrink-0 ring-2 ring-white/20 group-hover:ring-[#FFC400] transition-all duration-300" viewBox="0 0 32 32">
-    <clipPath id="circle-flag-mx"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#circle-flag-mx)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#006847" d="M0 0h10.7v32H0z" />
       <path fill="#FFF" d="M10.7 0h10.6v32H10.7z" />
       <path fill="#CE1126" d="M21.3 0H32v32H21.3z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagAR = () => (
+const FlagAR = () => {
+  const cid = useId();
+  return (
   <svg className="w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md shrink-0 ring-2 ring-white/20 group-hover:ring-[#FFC400] transition-all duration-300" viewBox="0 0 32 32">
-    <clipPath id="circle-flag-ar"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#circle-flag-ar)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#74ACDF" d="M0 0h32v32H0z" />
       <path fill="#FFF" d="M0 10.7h32v10.6H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCO = () => (
+const FlagCO = () => {
+  const cid = useId();
+  return (
   <svg className="w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md shrink-0 ring-2 ring-white/20 group-hover:ring-[#FFC400] transition-all duration-300" viewBox="0 0 32 32">
-    <clipPath id="circle-flag-co"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#circle-flag-co)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FCD116" d="M0 0h32v16H0z" />
       <path fill="#003893" d="M0 16h32v8H0z" />
       <path fill="#CE1126" d="M0 24h32v8H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCL = () => (
+const FlagCL = () => {
+  const cid = useId();
+  return (
   <svg className="w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md shrink-0 ring-2 ring-white/20 group-hover:ring-[#FFC400] transition-all duration-300" viewBox="0 0 32 32">
-    <clipPath id="circle-flag-cl"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#circle-flag-cl)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FFF" d="M0 0h32v16H0z" />
       <path fill="#D52B1E" d="M0 16h32v16H0z" />
       <path fill="#0039A6" d="M0 0h12v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagUS = () => (
+const FlagUS = () => {
+  const cid = useId();
+  return (
   <svg className="w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-md shrink-0 ring-2 ring-white/20 group-hover:ring-[#FFC400] transition-all duration-300" viewBox="0 0 32 32">
-    <clipPath id="circle-flag-us"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#circle-flag-us)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#B22234" d="M0 0h32v32H0z" />
       <path fill="#FFF" d="M0 3.5h32v3.5H0zM0 10.5h32v3.5H0zM0 17.5h32v3.5H0zM0 24.5h32v3.5H0z" />
       <path fill="#3C3B6E" d="M0 0h14v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
 export default function CountryFlagsBar() {
   const countries = [

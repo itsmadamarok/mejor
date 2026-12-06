@@ -1,6 +1,7 @@
 // app/canales/[slug]/page.tsx
+import { useId } from 'react';
 import { channelsData, getChannelCategoryBySlug, getAllCategorySlugs } from '@/lib/canales-data';
-import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
+import { CONSTANTS, generateSEOMetadata, NOINDEX_FOLLOW } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -24,20 +25,25 @@ import {
 import ShareButtons from '../../components/ShareButtons';
 
 // ============ BANDERAS DEL FOOTER ============
-const FlagES = () => (
+const FlagES = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-es"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-es)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#AA151B" d="M0 0h32v32H0z" />
       <path fill="#F1BF00" d="M0 8h32v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagUK = () => (
+const FlagUK = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-uk"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-uk)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#012169" d="M0 0h32v32H0z" />
       <path fill="#FFFFFF" d="M0 0l32 32M32 0L0 32" stroke="#FFFFFF" strokeWidth="4" />
       <path fill="#C8102E" d="M0 0l32 32M32 0L0 32" stroke="#C8102E" strokeWidth="2" />
@@ -47,161 +53,204 @@ const FlagUK = () => (
       <rect x="14" y="0" width="4" height="32" fill="#C8102E" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagUSA = () => (
+const FlagUSA = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-usa"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-usa)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#B22234" d="M0 0h32v32H0z" />
       <path fill="#FFFFFF" d="M0 2.5h32v2.5H0zM0 7.5h32v2.5H0zM0 12.5h32v2.5H0zM0 17.5h32v2.5H0zM0 22.5h32v2.5H0zM0 27.5h32v2.5H0z" />
       <rect x="0" y="0" width="14" height="12.5" fill="#3C3B6E" />
       <path fill="#FFFFFF" d="M4 1l1 2h3l-2.5 2 1 2.5L4 5.5 1.5 7.5l1-2.5L0 3h3zM8 6l1 2h3l-2.5 2 1 2.5L8 10.5 5.5 12.5l1-2.5L4 8h3z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagFR = () => (
+const FlagFR = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-fr"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-fr)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#002395" d="M0 0h10.7v32H0z" />
       <path fill="#FFFFFF" d="M10.7 0h10.6v32H10.7z" />
       <path fill="#ED2939" d="M21.3 0H32v32H21.3z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagDE = () => (
+const FlagDE = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-de"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-de)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#000000" d="M0 0h32v10.7H0z" />
       <path fill="#DD0000" d="M0 10.7h32v10.6H0z" />
       <path fill="#FFCC00" d="M0 21.3h32V32H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagIT = () => (
+const FlagIT = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-it"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-it)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#009246" d="M0 0h10.7v32H0z" />
       <path fill="#FFFFFF" d="M10.7 0h10.6v32H10.7z" />
       <path fill="#CE2B37" d="M21.3 0H32v32H21.3z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagPT = () => (
+const FlagPT = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-pt"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-pt)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#006600" d="M0 0h16v32H0z" />
       <path fill="#FF0000" d="M16 0h16v32H16z" />
       <circle cx="10" cy="16" r="6" fill="#FFCC00" stroke="#FF0000" strokeWidth="1.5" />
       <path fill="#006600" d="M10 13l1 2h3l-2.5 1.5 1 2.5L10 17l-2.5 2 1-2.5L6 15h3z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagMX = () => (
+const FlagMX = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-mx"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-mx)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#006341" d="M0 0h10.7v32H0z" />
       <path fill="#FFF" d="M10.7 0h10.6v32H10.7z" />
       <path fill="#CE1126" d="M21.3 0H32v32H21.3z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagAR = () => (
+const FlagAR = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-ar"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-ar)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#75AADB" d="M0 0h32v32H0z" />
       <path fill="#FFF" d="M0 10.7h32v10.6H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCO = () => (
+const FlagCO = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-co"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-co)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FCD116" d="M0 0h32v16H0z" />
       <path fill="#003893" d="M0 16h32v8H0z" />
       <path fill="#CE1126" d="M0 24h32v8H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCL = () => (
+const FlagCL = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-cl"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-cl)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FFF" d="M0 0h32v16H0z" />
       <path fill="#D52B1E" d="M0 16h32v16H0z" />
       <path fill="#0039A6" d="M0 0h12.8v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
 // Hero Flags Circulares
-const FlagCircleES = () => (
+const FlagCircleES = () => {
+  const cid = useId();
+  return (
   <svg className="w-6 h-6 sm:w-7 sm:h-7 rounded-full shadow-md shrink-0 ring-2 ring-[#CA1421]/80" viewBox="0 0 32 32">
-    <clipPath id="hc-es"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#hc-es)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#AA151B" d="M0 0h32v32H0z" />
       <path fill="#F1BF00" d="M0 8h32v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCircleMX = () => (
+const FlagCircleMX = () => {
+  const cid = useId();
+  return (
   <svg className="w-6 h-6 sm:w-7 sm:h-7 rounded-full shadow-md shrink-0 ring-2 ring-[#CA1421]/80" viewBox="0 0 32 32">
-    <clipPath id="hc-mx"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#hc-mx)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#006341" d="M0 0h10.7v32H0z" />
       <path fill="#FFF" d="M10.7 0h10.6v32H10.7z" />
       <path fill="#CE1126" d="M21.3 0H32v32H21.3z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCircleAR = () => (
+const FlagCircleAR = () => {
+  const cid = useId();
+  return (
   <svg className="w-6 h-6 sm:w-7 sm:h-7 rounded-full shadow-md shrink-0 ring-2 ring-[#CA1421]/80" viewBox="0 0 32 32">
-    <clipPath id="hc-ar"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#hc-ar)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#75AADB" d="M0 0h32v32H0z" />
       <path fill="#FFF" d="M0 10.7h32v10.6H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCircleCO = () => (
+const FlagCircleCO = () => {
+  const cid = useId();
+  return (
   <svg className="w-6 h-6 sm:w-7 sm:h-7 rounded-full shadow-md shrink-0 ring-2 ring-[#CA1421]/80" viewBox="0 0 32 32">
-    <clipPath id="hc-co"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#hc-co)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FCD116" d="M0 0h32v16H0z" />
       <path fill="#003893" d="M0 16h32v8H0z" />
       <path fill="#CE1126" d="M0 24h32v8H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCircleCL = () => (
+const FlagCircleCL = () => {
+  const cid = useId();
+  return (
   <svg className="w-6 h-6 sm:w-7 sm:h-7 rounded-full shadow-md shrink-0 ring-2 ring-[#CA1421]/80" viewBox="0 0 32 32">
-    <clipPath id="hc-cl"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#hc-cl)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FFF" d="M0 0h32v16H0z" />
       <path fill="#D52B1E" d="M0 16h32v16H0z" />
       <path fill="#0039A6" d="M0 0h12.8v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
 const flagItems = [
   { name: 'España', code: 'ES', component: FlagCircleES },
@@ -292,6 +341,16 @@ function GlobeIcon({ className = "w-6 h-6" }: { className?: string }) {
   );
 }
 
+// Phase 3: "N canales de Canales de España" -> "N canales de España".
+// Builds the "canales de <categoría>" phrase without repeating the word
+// "Canales" when the category name already starts with it (text only; the
+// category data itself is not changed).
+function channelsPhrase(name: string) {
+  if (/^canales de /i.test(name)) return `canales de ${name.slice('Canales de '.length)}`;
+  if (/^canales /i.test(name)) return `canales ${name.slice('Canales '.length).toLowerCase()}`;
+  return `canales de ${name}`;
+}
+
 // ============ TYPES ============
 type Props = { params: Promise<{ slug: string }> };
 
@@ -308,11 +367,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return generateSEOMetadata('Paquete de Canales No Encontrado');
   }
 
+  // Title/description text unchanged (Phase 1). Open Graph/Twitter added so the
+  // page no longer inherits the homepage og:url/og:title.
+  const title = `${category.name} en IPTV | +${category.totalChannels} Canales | ${CONSTANTS.BRAND_NAME}`;
+  const description = `Disfruta de ${category.totalChannels} ${channelsPhrase(category.name)} en Full HD 60FPS. Prueba gratuita 24H.`;
+  const url = `https://${CONSTANTS.DOMAIN}/canales/${category.slug}`;
+  const image = { url: `https://${CONSTANTS.DOMAIN}/img/og-image.jpg`, width: 1200, height: 630, alt: title };
+
   return {
-    title: `${category.name} en IPTV | +${category.totalChannels} Canales | ${CONSTANTS.BRAND_NAME}`,
-    description: `Disfruta de ${category.totalChannels} canales de ${category.name} en Full HD 60FPS. Prueba gratuita 24H.`,
+    title,
+    description,
     keywords: [...category.keywords, `IPTV ${category.name}`].join(', '),
-    alternates: { canonical: `https://${CONSTANTS.DOMAIN}/canales/${category.slug}` },
+    robots: NOINDEX_FOLLOW, // owner decision: channel pages are not indexed
+    alternates: { canonical: url, languages: { 'es-ES': url, 'x-default': url } },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: CONSTANTS.BRAND_NAME,
+      locale: 'es_ES',
+      type: 'website',
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [image.url],
+    },
   };
 }
 
@@ -326,10 +408,38 @@ export default async function ChannelCategoryPage({ params }: Props) {
   const cleanPhone = (CONSTANTS.CONTACT.phone || '+31612345678').replace(/[^0-9]/g, '');
   
   // Determinista en renderizado de servidor para evitar discrepancias de rehidratación
-  const discoverPhrase = `Descubre todos los ${category.totalChannels} canales de ${category.name}`;
+  const discoverPhrase = `Descubre todos los ${category.totalChannels} ${channelsPhrase(category.name)}`;
+
+  // Phase 3: per-page WebPage + Spanish BreadcrumbList (no ratings/reviews).
+  const pageUrl = `${CONSTANTS.SITE_URL}/canales/${category.slug}`;
+  const pageSchema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: `${category.name} en IPTV | ${CONSTANTS.BRAND_NAME}`,
+      description: category.description,
+      inLanguage: 'es-ES',
+      isPartOf: { '@id': `${CONSTANTS.SITE_URL}/#website` },
+      about: { '@id': `${CONSTANTS.SITE_URL}/#organization` },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: CONSTANTS.SITE_URL },
+        { '@type': 'ListItem', position: 2, name: category.name, item: pageUrl },
+      ],
+    },
+  ];
 
   return (
     <div className="flex flex-col min-h-screen bg-[#0C0C0E] text-[#F9F9FB] overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
+      />
 
       {/* HERO */}
       <section className="relative pt-32 pb-16 px-4 sm:px-6 lg:px-8 border-b border-[#CA1421]/20 overflow-hidden">
@@ -353,9 +463,9 @@ export default async function ChannelCategoryPage({ params }: Props) {
           </p>
 
           {/* Flag Bar */}
-          <div className="w-full max-w-2xl mx-auto my-6 px-3 py-2.5 rounded-full bg-black/60 border border-[#CA1421]/30 backdrop-blur-md flex items-center justify-center gap-3 sm:gap-6 overflow-x-auto">
+          <div className="w-full max-w-2xl mx-auto my-6 px-3 py-2.5 rounded-3xl sm:rounded-full bg-black/60 border border-[#CA1421]/30 backdrop-blur-md flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-6">
             <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#FFCC00] shrink-0">Disponible en:</span>
-            <div className="flex items-center gap-3 sm:gap-5 shrink-0">
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
               {flagItems.map((flag) => {
                 const FlagComp = flag.component;
                 return (
@@ -379,15 +489,15 @@ export default async function ChannelCategoryPage({ params }: Props) {
               <ShieldCheck className="w-4 h-4 text-[#CA1421]" /> Anti-Freeze 60FPS
             </span>
             <span className="flex items-center gap-2 bg-black/60 border border-[#CA1421]/40 px-4 py-2 rounded-full text-white hover:border-[#CA1421] transition-all whitespace-nowrap">
-              <Activity className="w-4 h-4 text-[#FFCC00]" /> 99.9% Uptime
+              <Activity className="w-4 h-4 text-[#FFCC00]" /> 99.9% Disponibilidad
             </span>
           </div>
 
           {/* 2 BOTONES */}
-          <div className="mt-8 flex flex-row items-center justify-center gap-3 max-w-md mx-auto">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
             <Link
               href="/planes"
-              className="px-6 py-3 rounded-full bg-[#CA1421] text-white font-black text-xs uppercase tracking-widest hover:bg-[#b0111c] transition-all hover:scale-105 shadow-lg shadow-[#CA1421]/30 whitespace-nowrap"
+              className="w-full sm:w-auto text-center px-6 py-3 rounded-full bg-[#CA1421] text-white font-black text-xs uppercase tracking-widest hover:bg-[#b0111c] transition-all hover:scale-105 shadow-lg shadow-[#CA1421]/30 whitespace-nowrap"
             >
               Elegir Plan Ahora
             </Link>
@@ -395,7 +505,7 @@ export default async function ChannelCategoryPage({ params }: Props) {
               href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Hola ${CONSTANTS.BRAND_NAME}, quiero solicitar una prueba gratuita de 24 horas.`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full bg-black border-2 border-white/20 text-white font-black text-xs uppercase tracking-widest hover:border-[#CA1421] hover:bg-[#141417] transition-all hover:scale-105 whitespace-nowrap"
+              className="w-full sm:w-auto text-center px-6 py-3 rounded-full bg-black border-2 border-white/20 text-white font-black text-xs uppercase tracking-widest hover:border-[#CA1421] hover:bg-[#141417] transition-all hover:scale-105 whitespace-nowrap"
             >
               <Play className="w-3 h-3 inline mr-1" /> Prueba Gratuita 24H
             </a>
@@ -472,9 +582,9 @@ export default async function ChannelCategoryPage({ params }: Props) {
                       <Tv className="w-5 h-5 text-white" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-black text-white text-sm uppercase tracking-tight leading-tight truncate">
+                      <p className="font-black text-white text-sm uppercase tracking-tight leading-tight truncate">
                         {channel.name}
-                      </h3>
+                      </p>
                       <div className="flex items-center gap-1.5 mt-0.5">
                         {getCountryFlag(countryName)}
                         <span className="text-[10px] text-white/50 font-bold truncate">
@@ -582,7 +692,7 @@ export default async function ChannelCategoryPage({ params }: Props) {
                       <Tv className="w-4 h-4 text-white/60" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-white font-bold text-xs uppercase truncate">{channel.name}</h4>
+                      <p className="text-white font-bold text-xs uppercase truncate">{channel.name}</p>
                       <div className="flex items-center gap-1 mt-0.5">
                         {getCountryFlag(countryName)}
                         <span className="text-[10px] text-white/40 truncate">{countryName}</span>
@@ -608,12 +718,12 @@ export default async function ChannelCategoryPage({ params }: Props) {
               ¿Por qué ver {category.name} con <span className="text-[#CA1421]">{CONSTANTS.BRAND_NAME}</span>?
             </h2>
             <div className="text-[#F9F9FB]/80 font-medium text-sm sm:text-base leading-relaxed space-y-4">
-              <p>Con <strong>{CONSTANTS.BRAND_NAME}</strong>, obtienes acceso completo al paquete de <strong>{category.name}</strong> sin restricciones.</p>
+              <p>Con <span className="font-bold">{CONSTANTS.BRAND_NAME}</span>, obtienes acceso completo al paquete de <span className="font-bold">{category.name}</span> sin restricciones.</p>
               <p>Nuestra infraestructura garantiza conexiones estables y mínima latencia.</p>
               <div className="bg-[#CA1421]/10 border border-[#CA1421]/30 rounded-xl p-4 mt-4">
                 <p className="text-[#FFCC00] font-black text-sm">
                   <Tv className="w-4 h-4 inline mr-2" />
-                  {category.totalChannels} canales de {category.name} disponibles 24/7.
+                  {category.totalChannels} {channelsPhrase(category.name)} disponibles 24/7.
                 </p>
               </div>
             </div>
@@ -668,7 +778,7 @@ export default async function ChannelCategoryPage({ params }: Props) {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {channelsData.filter((c) => c.slug !== category.slug).map((cat) => (
                 <Link key={cat.slug} href={`/canales/${cat.slug}`} className="p-4 bg-[#141417] border border-white/10 rounded-xl hover:border-[#CA1421] hover:bg-[#1a1a1f] transition-all text-center group shadow-md">
-                  <span className="text-xs sm:text-sm font-black uppercase text-white group-hover:text-[#FFCC00] transition-colors block truncate">
+                  <span className="text-xs sm:text-sm font-black uppercase leading-tight text-white group-hover:text-[#FFCC00] transition-colors block break-words">
                     {cat.name}
                   </span>
                   <span className="text-[10px] text-[#FFCC00]/80 font-bold mt-1 block">

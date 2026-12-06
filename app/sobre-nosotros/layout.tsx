@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
+        url: `https://${CONSTANTS.DOMAIN}/img/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: `Sobre Nosotros - ${CONSTANTS.BRAND_NAME}`,
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${PAGE_TITLE}`,
     description: PAGE_DESCRIPTION,
-    images: [`https://${CONSTANTS.DOMAIN}/img/structer.webp`],
+    images: [`https://${CONSTANTS.DOMAIN}/img/og-image.jpg`],
   },
   robots: {
     index: true,
@@ -79,11 +79,13 @@ export default function AboutLayout({ children }: { children: ReactNode }) {
     name: `${PAGE_TITLE}`,
     description: PAGE_DESCRIPTION,
     url: `https://${CONSTANTS.DOMAIN}/sobre-nosotros`,
+    inLanguage: 'es-ES',
     mainEntity: {
       '@type': 'Organization',
+      '@id': `https://${CONSTANTS.DOMAIN}/#organization`,
       name: CONSTANTS.BRAND_NAME,
       url: `https://${CONSTANTS.DOMAIN}`,
-      logo: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
+      logo: `https://${CONSTANTS.DOMAIN}/img/logo.png`,
       description: `Plataforma especializada en servicios de ${CONSTANTS.FOCUS_KEYWORD} con infraestructura de alta disponibilidad.`,
       areaServed: ['ES'],
       knowsAbout: [
@@ -91,13 +93,6 @@ export default function AboutLayout({ children }: { children: ReactNode }) {
         CONSTANTS.SECOND_FOCUS_KEYWORD,
         CONSTANTS.THIRD_FOCUS_KEYWORD,
       ],
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        reviewCount: '12450',
-        bestRating: '5',
-        worstRating: '1',
-      },
     },
   };
 

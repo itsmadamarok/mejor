@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: CONSTANTS.BRAND_NAME,
       images: [
         {
-          url: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
+          url: `https://${CONSTANTS.DOMAIN}/img/og-image.jpg`,
           width: 1200,
           height: 630,
           alt: `Preguntas Frecuentes y Soporte - ${CONSTANTS.BRAND_NAME}`,
@@ -51,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title: `${PAGE_TITLE}`,
       description: PAGE_DESCRIPTION,
-      images: [`https://${CONSTANTS.DOMAIN}/img/structer.webp`],
+      images: [`https://${CONSTANTS.DOMAIN}/img/og-image.jpg`],
     },
     robots: {
       index: true,

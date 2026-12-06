@@ -1,8 +1,14 @@
-'use client';
-
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CONSTANTS } from '@/lib/seo';
 import { Home, ArrowLeft, Search, Tv, Film } from 'lucide-react';
+
+// Own metadata so the 404 page never inherits the homepage title/canonical.
+export const metadata: Metadata = {
+  title: `Página no encontrada | ${CONSTANTS.BRAND_NAME}`,
+  description: 'La página que buscas no existe o ha cambiado de dirección.',
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (
@@ -12,11 +18,8 @@ export default function NotFound() {
       <div className="absolute inset-0 z-0">
         <img
           src="/img/error-404.webp"
-          alt={`${CONSTANTS.BRAND_NAME} - Página No Encontrada Fondo`}
+          alt=""
           className="w-full h-full object-cover opacity-60 brightness-[0.35]"
-          onError={(e) => {
-            (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1920&auto=format";
-          }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#111113]/10 via-[#111113]/75 to-[#111113]/95" />
       </div>
@@ -55,7 +58,7 @@ export default function NotFound() {
             </Link>
             
             <Link
-              href="/pricing"
+              href="/planes"
               className="group flex flex-col items-center gap-2 p-4 rounded-2xl bg-[#18181b] border border-white/10 hover:border-[#EAB308] hover:bg-[#202024] transition-all duration-300 shadow-xl"
             >
               <Tv className="w-5 h-5 text-[#EAB308] group-hover:scale-110 transition-transform" />
@@ -90,7 +93,7 @@ export default function NotFound() {
             </Link>
             
             <Link
-              href="/pricing"
+              href="/planes"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#18181b] border-2 border-white/20 text-white font-black uppercase tracking-widest text-sm transition-all duration-300 hover:border-[#EAB308] hover:bg-[#202024] hover:scale-105 shrink-0 shadow-xl"
             >
               Ver Planes

@@ -1,6 +1,8 @@
 // app/planes/layout.tsx
 import type { Metadata } from 'next';
 import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
+import PageSchema from '../components/PageSchema';
+import { getAllPlans, CURRENCY } from '@/lib/pricing';
 
 // Optimized Title & Description without numbers (Strict SERP Length Constraints)
 const PAGE_TITLE = `Suscripción IPTV España - Fútbol, Cine y Series sin Cortes`; // 59 chars
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
+        url: `https://${CONSTANTS.DOMAIN}/img/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: `Planes y Suscripciones IPTV Premium - ${CONSTANTS.BRAND_NAME}`,
@@ -52,7 +54,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${PAGE_TITLE}`,
     description: PAGE_DESCRIPTION,
-    images: [`https://${CONSTANTS.DOMAIN}/img/structer.webp`],
+    images: [`https://${CONSTANTS.DOMAIN}/img/og-image.jpg`],
   },
   robots: {
     index: true,
@@ -67,97 +69,32 @@ export const metadata: Metadata = {
   },
 };
 
-// JSON-LD Product & Offers Schema
+// JSON-LD Product & Offers Schema — generated from the single approved price
+// source (lib/pricing.ts), so it always matches the prices shown on this page.
+// No rating/review data: none has been verified.
 const PricingPageSchema = () => (
   <script
     type="application/ld+json"
     id="pricing-page-schema"
-    suppressHydrationWarning
     dangerouslySetInnerHTML={{
       __html: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Product',
         name: `Suscripción ${CONSTANTS.BRAND_NAME} - IPTV España`,
-        alternateName: CONSTANTS.FOCUS_KEYWORD,
-        image: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
+        image: `https://${CONSTANTS.DOMAIN}/img/og-image.jpg`,
         description: PAGE_DESCRIPTION,
         brand: {
           '@type': 'Brand',
           name: CONSTANTS.BRAND_NAME,
         },
-        offers: [
-          {
-            '@type': 'Offer',
-            name: 'Plan Trimestral - 1 Dispositivo',
-            price: '25.00',
-            priceCurrency: 'EUR',
-            priceValidUntil: '2027-12-31',
-            availability: 'https://schema.org/InStock',
-            url: `https://${CONSTANTS.DOMAIN}/planes`,
-            description: 'Acceso a televisión en directo 4K y cine a la carta sin cortes.',
-          },
-          {
-            '@type': 'Offer',
-            name: 'Plan Semestral - 1 Dispositivo',
-            price: '35.00',
-            priceCurrency: 'EUR',
-            priceValidUntil: '2027-12-31',
-            availability: 'https://schema.org/InStock',
-            url: `https://${CONSTANTS.DOMAIN}/planes`,
-            description: 'Acceso IPTV de alta estabilidad en España con eventos deportivos.',
-          },
-          {
-            '@type': 'Offer',
-            name: 'Plan Anual - 1 Dispositivo',
-            price: '49.00',
-            priceCurrency: 'EUR',
-            priceValidUntil: '2027-12-31',
-            availability: 'https://schema.org/InStock',
-            url: `https://${CONSTANTS.DOMAIN}/planes`,
-            description: 'Suscripción anual IPTV sin interrupciones con emisión en alta definición.',
-          },
-        ],
-      }),
-    }}
-  />
-);
-
-// FAQ Schema
-const PricingFAQSchema = () => (
-  <script
-    type="application/ld+json"
-    id="pricing-faq-schema"
-    suppressHydrationWarning
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: '¿Qué incluye la suscripción IPTV en España?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Incluye canales de televisión en directo para eventos deportivos, cine a la carta, series en alta definición y asistencia técnica personalizada.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: '¿Cómo funciona la activación del servicio?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'La activación se gestiona inmediatamente tras completar el pedido. Recibirás las credenciales de acceso vía mensaje o correo.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: '¿Existen contratos de permanencia?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'No hay contratos ni renovaciones automáticas. Los pagos son únicos y finalizan al concluir el periodo contratado.',
-            },
-          },
-        ],
+        offers: getAllPlans().map((plan) => ({
+          '@type': 'Offer',
+          name: `${plan.months} meses - ${plan.devices} ${plan.devices > 1 ? 'dispositivos' : 'dispositivo'}`,
+          price: plan.price.toFixed(2),
+          priceCurrency: CURRENCY,
+          availability: 'https://schema.org/InStock',
+          url: `https://${CONSTANTS.DOMAIN}/planes`,
+        })),
       }),
     }}
   />
@@ -168,7 +105,6 @@ const BreadcrumbSchema = () => (
   <script
     type="application/ld+json"
     id="breadcrumb-schema"
-    suppressHydrationWarning
     dangerouslySetInnerHTML={{
       __html: JSON.stringify({
         '@context': 'https://schema.org',
@@ -196,8 +132,8 @@ export default function PkgLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <PricingPageSchema />
-      <PricingFAQSchema />
       <BreadcrumbSchema />
+      <PageSchema path="/planes" name={PAGE_TITLE} description={PAGE_DESCRIPTION} />
       {children}
     </>
   );

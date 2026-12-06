@@ -1,9 +1,9 @@
 'use client';
 
-import { motion } from 'framer-motion';
+// Client component on purpose: as a server component its 72 posters would be
+// serialized twice (HTML + RSC payload). As a client island the payload only
+// holds a reference; the markup is still server-rendered. No framer-motion.
 import Image from 'next/image';
-import { useState, useMemo } from 'react';
-import { CONSTANTS } from '@/lib/seo';
 
 // Localized Movies Array with unique identifiers
 const movies = Array.from({ length: 12 }).map((_, i) => {
@@ -35,26 +35,24 @@ const sports = Array.from({ length: 12 }).map((_, i) => {
   };
 });
 
-const scrollToPricing = () => {
-  const pricingSection = document.getElementById('pricing-section');
-  if (pricingSection) {
-    pricingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-};
-
+// Phase 2: pure CSS marquee (server-rendered, no JavaScript, no hydration).
+// The track holds the items twice and slides by exactly -50% (see
+// `.marquee-track` in globals.css), so the loop is seamless. Each item uses a
+// right margin instead of `gap` so both halves are exactly the same width.
+// The whole track is decorative (aria-hidden) and contains no focusable
+// elements; clicking a poster still jumps to the pricing section.
 const InfiniteSlider = ({
   items,
   direction = 'left',
   speed = 50,
   category,
 }: {
-  items: any[];
+  items: { id: string; title: string; imagePath: string }[];
   direction?: 'left' | 'right';
   speed?: number;
   category: string;
 }) => {
-  const [failedImages, setFailedImages] = useState<{ [key: string]: boolean }>({});
-  const infiniteItems = useMemo(() => [...items, ...items], [items]);
+  const infiniteItems = [...items, ...items];
   const duration = (items.length * speed) / 10;
 
   return (
@@ -62,58 +60,44 @@ const InfiniteSlider = ({
       <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-[#F1E8DB] via-[#F1E8DB]/50 to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-[#F1E8DB] via-[#F1E8DB]/50 to-transparent z-10 pointer-events-none" />
 
-      <motion.div
-        className="flex w-max gap-3 md:gap-4"
-        animate={{ x: direction === 'left' ? [0, '-50%'] : ['-50%', 0] }}
-        transition={{ repeat: Infinity, repeatType: 'loop', duration, ease: 'linear' }}
+      <div
+        className="marquee-track flex w-max"
+        data-direction={direction}
+        style={{ animationDuration: `${duration}s` }}
       >
         {infiniteItems.map((item, idx) => {
           const isClone = idx >= items.length;
-          // Primary items get a unique keyword-rich alt tag; clones get alt="" to avoid SEO duplicate flags
-          const imageAlt = isClone
-            ? ''
-            : `${item.title} - ${category} ${CONSTANTS.BRAND_NAME}`;
+          // Primary items keep their descriptive alt text; clones get alt="".
+          const imageAlt = isClone ? '' : `${item.title} (${category})`;
 
           return (
-            <button
+            <a
               key={`${item.id}-${idx}`}
-              onClick={scrollToPricing}
-              tabIndex={isClone ? -1 : 0}
-              aria-hidden={isClone ? 'true' : undefined}
-              className="flex-shrink-0 w-28 sm:w-32 md:w-44 lg:w-48 block cursor-pointer group text-left bg-transparent border-none p-0"
+              href="#pricing-section"
+              tabIndex={-1}
+              className="flex-shrink-0 mr-3 md:mr-4 w-28 sm:w-32 md:w-44 lg:w-48 block cursor-pointer group text-left"
             >
               <div className="relative aspect-[2/3] rounded-xl md:rounded-2xl overflow-hidden bg-[#111113] border-2 border-[#CA1421] shadow-xl transition-all duration-300 group-hover:border-[#FFC400] group-hover:scale-105">
-                {!failedImages[`${item.id}-${idx}`] ? (
-                  <Image
-                    src={`${item.imagePath}.webp`}
-                    alt={imageAlt}
-                    width={192}
-                    height={288}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    loading="lazy"
-                    onError={() =>
-                      setFailedImages((prev) => ({ ...prev, [`${item.id}-${idx}`]: true }))
-                    }
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-[#CA1421]">
-                    <span className="text-[#FFC400] text-xs font-black uppercase tracking-wider">
-                      {category}
-                    </span>
-                  </div>
-                )}
+                <Image
+                  src={`${item.imagePath}.webp`}
+                  alt={imageAlt}
+                  width={192}
+                  height={288}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  loading="lazy"
+                />
               </div>
-            </button>
+            </a>
           );
         })}
-      </motion.div>
+      </div>
     </div>
   );
 };
 
 export default function MovieSlider() {
   return (
-    <section className="w-full py-20 bg-[#F1E8DB] relative overflow-hidden" aria-label="Media overzicht">
+    <section className="w-full py-20 bg-[#F1E8DB] relative overflow-hidden" aria-label="Catálogo de películas, series y deportes">
       {/* Background ambient lighting accents */}
       <div className="absolute top-1/4 left-[-10%] w-[500px] h-[500px] bg-[#CA1421]/10 blur-[130px] pointer-events-none rounded-full" />
       <div className="absolute bottom-1/4 right-[-10%] w-[500px] h-[500px] bg-[#FFC400]/20 blur-[130px] pointer-events-none rounded-full" />
@@ -140,7 +124,7 @@ export default function MovieSlider() {
           <div className="flex items-center gap-3">
             <div className="w-2 h-8 bg-[#FFC400] rounded-full" />
             <h3 className="text-2xl sm:text-3xl font-black text-[#111113] uppercase tracking-tight">
-              Series Populares & <span className="text-[#d8a800]">VOD Ilimitado</span>
+              Series Populares & <span className="text-[#8f6e00]">VOD Ilimitado</span>
             </h3>
           </div>
           <p className="text-[#111113]/80 text-xs sm:text-sm mt-2 font-semibold hidden md:block max-w-2xl">

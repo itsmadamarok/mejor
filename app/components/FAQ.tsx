@@ -12,7 +12,7 @@ const faqs = [
   },
   { 
     q: `¿Qué hace que ${CONSTANTS.BRAND_NAME} sea el mejor proveedor de IPTV?`, 
-    a: `${CONSTANTS.BRAND_NAME} ofrece la máxima estabilidad de transmisión con más de 20.000 canales y 60.000+ películas y series. Gracias a nuestra tecnología de servidores anti-congelamiento, disfrutas de deportes en directo (LaLiga, Champions League, DAZN) sin cortes ni interrupciones.` 
+    a: `${CONSTANTS.BRAND_NAME} ofrece la máxima estabilidad de transmisión con más de 20.000 canales y más de 120.000 películas y series. Gracias a nuestra tecnología de servidores anti-congelamiento, disfrutas de deportes en directo (LaLiga, Champions League, DAZN) sin cortes ni interrupciones.` 
   },
   { 
     q: '¿En qué dispositivos puedo ver IPTV?', 
@@ -66,46 +66,56 @@ export default function FAQ() {
       <FadeInStagger className="space-y-4 relative z-10">
         {faqs.map((faq, i) => (
           <FadeInItem key={i}>
-            <button
-              onClick={() => setOpenIndex(openIndex === i ? null : i)}
-              className={`w-full text-left bg-white border-2 transition-all duration-300 rounded-2xl p-5 sm:p-6 md:p-7 shadow-sm group ${
+            {/* Card: heading > button (accessible disclosure); answer is a sibling
+                region that always stays in the HTML (collapsed with CSS). */}
+            <div
+              className={`w-full text-left bg-white border-2 transition-all duration-300 rounded-2xl shadow-sm group ${
                 openIndex === i 
                   ? 'border-[#CA1421] shadow-xl ring-2 ring-[#CA1421]/20' 
                   : 'border-black/10 hover:border-[#CA1421]/50 hover:shadow-md'
               }`}
-              aria-expanded={openIndex === i}
-              aria-controls={`faq-answer-${i}`}
             >
-              <div className="flex justify-between items-center gap-4">
-                <h3 className={`text-sm sm:text-base md:text-xl font-black uppercase tracking-tight transition-colors flex items-center gap-2 sm:gap-3 ${
-                  openIndex === i ? 'text-[#CA1421]' : 'text-[#111113] group-hover:text-[#CA1421]'
-                }`}>
-                  <span className={`font-black text-lg sm:text-xl md:text-2xl transition-colors ${
-                    openIndex === i ? 'text-[#CA1421]' : 'text-[#CA1421]/60'
+              <h3 className="m-0">
+                <button
+                  type="button"
+                  id={`faq-question-${i}`}
+                  onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                  className="w-full text-left p-5 sm:p-6 md:p-7 flex justify-between items-center gap-4 cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CA1421]"
+                  aria-expanded={openIndex === i}
+                  aria-controls={`faq-answer-${i}`}
+                >
+                  <span className={`text-sm sm:text-base md:text-xl font-black uppercase tracking-tight transition-colors flex items-center gap-2 sm:gap-3 ${
+                    openIndex === i ? 'text-[#CA1421]' : 'text-[#111113] group-hover:text-[#CA1421]'
                   }`}>
-                    P.
-                  </span> 
-                  {faq.q}
-                </h3>
-                <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all duration-300 flex-shrink-0 ${
-                  openIndex === i ? 'bg-[#CA1421] text-[#FFC400] rotate-180 shadow-md' : 'bg-black/5 text-[#111113] group-hover:bg-[#CA1421]/10 group-hover:text-[#CA1421]'
-                }`}>
-                  <ChevronDown className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
-              </div>
+                    <span aria-hidden="true" className={`font-black text-lg sm:text-xl md:text-2xl transition-colors ${
+                      openIndex === i ? 'text-[#CA1421]' : 'text-[#CA1421]/60'
+                    }`}>
+                      P.
+                    </span> 
+                    {faq.q}
+                  </span>
+                  <span aria-hidden="true" className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all duration-300 flex-shrink-0 ${
+                    openIndex === i ? 'bg-[#CA1421] text-[#FFC400] rotate-180 shadow-md' : 'bg-black/5 text-[#111113] group-hover:bg-[#CA1421]/10 group-hover:text-[#CA1421]'
+                  }`}>
+                    <ChevronDown className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </span>
+                </button>
+              </h3>
               <div 
                 id={`faq-answer-${i}`}
-                className={`overflow-hidden transition-all duration-300 ${
-                  openIndex === i ? 'max-h-96 mt-4 opacity-100' : 'max-h-0 opacity-0'
-                }`}
                 role="region"
+                aria-labelledby={`faq-question-${i}`}
+                aria-hidden={openIndex !== i}
+                className={`overflow-hidden transition-all duration-300 px-5 sm:px-6 md:px-7 ${
+                  openIndex === i ? 'max-h-96 opacity-100 pb-5 sm:pb-6 md:pb-7 -mt-1 sm:-mt-2 md:-mt-3' : 'max-h-0 opacity-0'
+                }`}
               >
                 {/* Answers: Pure Black Text */}
                 <p className="text-black font-semibold text-xs sm:text-sm md:text-base leading-relaxed pl-4 sm:pl-6 md:pl-8 border-l-4 border-[#CA1421] ml-1 sm:ml-2 py-2">
                   {faq.a}
                 </p>
               </div>
-            </button>
+            </div>
           </FadeInItem>
         ))}
       </FadeInStagger>

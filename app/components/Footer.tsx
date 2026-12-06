@@ -1,64 +1,80 @@
-'use client';
-
+// Server Component (Phase 2): no client state here, so the footer and its
+// channel-category links are no longer shipped as JavaScript on every page.
+import { useId } from 'react';
 import Link from "next/link";
 import Image from "next/image";
 import { CONSTANTS } from "@/lib/seo";
 import { channelsData } from "@/lib/canales-data";
-import { Facebook, Instagram, Twitter } from "lucide-react";
+import FooterShare from "./FooterShare";
 
 // Lightweight Circular Flags (ES, MX, AR, CO, CL)
-const FlagES = () => (
+const FlagES = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-es"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-es)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#AA151B" d="M0 0h32v32H0z" />
       <path fill="#F1BF00" d="M0 8h32v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagMX = () => (
+const FlagMX = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-mx"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-mx)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#006341" d="M0 0h10.7v32H0z" />
       <path fill="#FFF" d="M10.7 0h10.6v32H10.7z" />
       <path fill="#CE1126" d="M21.3 0H32v32H21.3z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagAR = () => (
+const FlagAR = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-ar"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-ar)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#75AADB" d="M0 0h32v32H0z" />
       <path fill="#FFF" d="M0 10.7h32v10.6H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCO = () => (
+const FlagCO = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-co"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-co)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FCD116" d="M0 0h32v16H0z" />
       <path fill="#003893" d="M0 16h32v8H0z" />
       <path fill="#CE1126" d="M0 24h32v8H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCL = () => (
+const FlagCL = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-cl"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-cl)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FFF" d="M0 0h32v16H0z" />
       <path fill="#D52B1E" d="M0 16h32v16H0z" />
       <path fill="#0039A6" d="M0 0h12.8v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
 const flags = [
   { name: 'España', code: 'ES', component: FlagES },
@@ -90,7 +106,7 @@ export default function Footer() {
                 <div className="w-auto h-12 flex items-center group-hover:scale-105 transition-transform">
                   <Image
                     src="/img/iptv-logo.webp"
-                    alt={`${CONSTANTS.BRAND_NAME} Logo`}
+                    alt={`Logotipo de ${CONSTANTS.BRAND_NAME}`}
                     width={180}
                     height={48}
                     className="object-contain h-full w-auto"
@@ -102,16 +118,16 @@ export default function Footer() {
               {/* Description */}
               <p className="text-sm md:text-base font-bold text-white/80 max-w-sm leading-relaxed mb-5">
                 Experimenta el futuro de la televisión digital con{" "}
-                <strong className="text-[#CA1421]">{CONSTANTS.BRAND_NAME}</strong>. 
-                El mejor servicio de IPTV en España y Latinoamérica con más de 20.000 canales en directo y 60.000+ películas y series.
+                <span className="text-[#CA1421]">{CONSTANTS.BRAND_NAME}</span>: 
+                televisión por internet para España y Latinoamérica con más de 20.000 canales en directo y más de 120.000 películas y series.
               </p>
 
               {/* FLAGS UNDER LOGO & DESCRIPTION IN ONE LINE */}
-              <div className="inline-flex items-center flex-nowrap gap-2 sm:gap-3 py-1.5 px-3 mb-6 rounded-full bg-white/[0.04] border border-white/10 w-fit">
+              <div className="inline-flex flex-wrap items-center gap-2 sm:gap-3 py-1.5 px-3 mb-6 rounded-2xl sm:rounded-full bg-white/[0.04] border border-white/10 w-fit max-w-full">
                 <span className="text-[10px] uppercase font-black tracking-wider text-white/50 shrink-0">
                   Enfoque:
                 </span>
-                <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
                   {flags.map((flag) => {
                     const FlagComp = flag.component;
                     return (
@@ -131,39 +147,15 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Social Icons */}
-            <div className="flex items-center gap-3">
-              <a
-                href="#"
-                aria-label={`Síguenos en Twitter`}
-                className="group w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center hover:bg-[#CA1421] hover:border-[#CA1421] transition-all duration-300"
-              >
-                <Twitter className="w-4 h-4 text-white/50 group-hover:text-white transition-colors" />
-              </a>
-
-              <a
-                href="#"
-                aria-label={`Síguenos en Instagram`}
-                className="group w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center hover:bg-[#CA1421] hover:border-[#CA1421] transition-all duration-300"
-              >
-                <Instagram className="w-4 h-4 text-white/50 group-hover:text-white transition-colors" />
-              </a>
-
-              <a
-                href="#"
-                aria-label={`Síguenos en Facebook`}
-                className="group w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center hover:bg-[#CA1421] hover:border-[#CA1421] transition-all duration-300"
-              >
-                <Facebook className="w-4 h-4 text-white/50 group-hover:text-white transition-colors" />
-              </a>
-            </div>
+            {/* Website sharing (Web Share API, copy-link fallback) */}
+            <FooterShare />
           </div>
 
           {/* Navegación (~20% on Desktop) */}
           <div className="lg:col-span-2">
-            <h3 className="text-white font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#CA1421] pb-1 inline-block">
+            <p className="text-white font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#CA1421] pb-1 inline-block">
               Navegación
-            </h3>
+            </p>
             <ul className="space-y-3 text-sm font-bold">
               <li>
                 <Link href="/" className="text-white/60 hover:text-[#FFC400] transition-colors">
@@ -172,12 +164,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/planes" className="text-white/60 hover:text-[#FFC400] transition-colors">
-                  Planes
+                  Planes y Precios
                 </Link>
               </li>
               <li>
                 <Link href="/instalacion" className="text-white/60 hover:text-[#FFC400] transition-colors">
-                  Instalación
+                  Guía de Instalación
                 </Link>
               </li>
               <li>
@@ -192,7 +184,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/soporte" className="text-white/60 hover:text-[#FFC400] transition-colors">
-                  Soporte
+                  Blog y Tutoriales
                 </Link>
               </li>
               <li>
@@ -203,11 +195,11 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Centered Zenderpakketten (~20% on Desktop - Cleaned Names, No 4K Label) */}
+          {/* Channel packages (~20% on desktop) */}
           <div className="lg:col-span-3">
-            <h3 className="text-white font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#CA1421] pb-1 inline-block">
+            <p className="text-white font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#CA1421] pb-1 inline-block">
               Paquetes de Canales
-            </h3>
+            </p>
             <ul className="space-y-3 text-sm font-bold">
               {channelsData.map((category) => (
                 <li key={category.slug}>
@@ -222,11 +214,11 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Juridisch (~20% on Desktop) */}
+          {/* Legal (~20% on desktop) */}
           <div className="lg:col-span-2">
-            <h3 className="text-white font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#CA1421] pb-1 inline-block">
+            <p className="text-white font-black mb-5 tracking-widest uppercase text-sm border-b-2 border-[#CA1421] pb-1 inline-block">
               Legal
-            </h3>
+            </p>
             <ul className="space-y-3 text-sm font-bold">
               <li>
                 <Link href="/sobre-nosotros" className="text-white/60 hover:text-[#FFC400] transition-colors">

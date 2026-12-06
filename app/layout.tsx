@@ -1,78 +1,50 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from 'next';
-import { Poppins, Montserrat } from 'next/font/google';
+import { Poppins } from 'next/font/google';
 import './globals.css';
 import Header from './components/Header';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Footer from './components/Footer';
-import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
+import { CONSTANTS } from '@/lib/seo';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import Loading from './components/loading';
 
+// Only the weights actually used by the design (400/500/600/700).
+// Weight 300 was never used; Montserrat was loaded but never applied to any element.
 const poppins = Poppins({
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
   subsets: ['latin'],
   variable: '--font-poppins',
   display: 'swap',
 });
 
-const montserrat = Montserrat({
-  weight: ['400', '500', '600', '700', '800', '900'],
-  style: ['normal', 'italic'],
-  subsets: ['latin'],
-  variable: '--font-montserrat',
-  display: 'swap',
-});
-
-// Optimized SEO Metadata with tight title/description character limits
-const HOME_TITLE = `Mejor IPTV España - Suscripción 4K sin Cortes y Prueba 24h`;
-const HOME_DESCRIPTION = `IPTV en España con +20.000 canales y cine VOD en 4K. Servidores estables sin cortes. ¡Solicita tu prueba gratis de 24 horas hoy!`;
+// Site-wide defaults. Every route defines its own title, description,
+// canonical and Open Graph URL; nothing page-specific is set here so that
+// no route can inherit the homepage canonical or og:url.
+const DEFAULT_TITLE = `Mejor IPTV España - Suscripción 4K sin Cortes y Prueba 24h`;
+const DEFAULT_DESCRIPTION = `IPTV en España con +20.000 canales y cine VOD en 4K. Servidores estables sin cortes. ¡Solicita tu prueba gratis de 24 horas hoy!`;
 
 export const metadata: Metadata = {
-  ...generateSEOMetadata(HOME_TITLE, HOME_DESCRIPTION, '/'),
-  title: `${HOME_TITLE}`,
-  description: HOME_DESCRIPTION,
-  keywords: [
-    CONSTANTS.FOCUS_KEYWORD,
-    CONSTANTS.SECOND_FOCUS_KEYWORD,
-    CONSTANTS.THIRD_FOCUS_KEYWORD,
-    'iptv españa 4k',
-    'prueba gratis iptv',
-    'comprar iptv españa',
-    'servidor iptv estable',
-    'iptv para firestick',
-    'iptv smart tv',
-    CONSTANTS.BRAND_NAME,
-  ],
   metadataBase: new URL(CONSTANTS.SITE_URL),
-  alternates: {
-    canonical: CONSTANTS.SITE_URL,
-    languages: {
-      'es-ES': CONSTANTS.SITE_URL,
-      'x-default': CONSTANTS.SITE_URL,
-    },
-  },
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  applicationName: CONSTANTS.BRAND_NAME,
   openGraph: {
-    title: `${HOME_TITLE}`,
-    description: HOME_DESCRIPTION,
-    url: CONSTANTS.SITE_URL,
     siteName: CONSTANTS.BRAND_NAME,
     locale: 'es_ES',
     type: 'website',
     images: [
       {
-        url: `${CONSTANTS.SITE_URL}/img/structer.webp`,
+        url: `${CONSTANTS.SITE_URL}/img/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: `${CONSTANTS.FOCUS_KEYWORD}`,
+        alt: CONSTANTS.BRAND_NAME,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${HOME_TITLE}`,
-    description: HOME_DESCRIPTION,
-    images: [`${CONSTANTS.SITE_URL}/img/structer.webp`],
+    images: [`${CONSTANTS.SITE_URL}/img/og-image.jpg`],
   },
   robots: {
     index: true,
@@ -108,17 +80,8 @@ export const metadata: Metadata = {
       { url: '/img/favicons/apple-touch-icon-152x152.png', sizes: '152x152', type: 'image/png' },
       { url: '/img/favicons/apple-touch-icon-180x180.png', sizes: '180x180', type: 'image/png' },
     ],
-    other: [
-      {
-        rel: 'mask-icon',
-        url: '/img/favicons/safari-pinned-tab.svg',
-        color: '#CA1421',
-      },
-    ],
+    // (removed the mask-icon entry: /img/favicons/safari-pinned-tab.svg does not exist and returned 404)
   },
-
-
-
 };
 
 // Fixed Viewport setup to pass responsive layout audits
@@ -128,27 +91,30 @@ export const viewport: Viewport = {
   themeColor: '#1A1A1D',
 };
 
+// Site-wide structured data: only entities that are true for every page.
+// (Product/AggregateRating, FAQPage and the homepage WebPage were removed from
+// here: they described content that is not present on most pages.)
 const OrganizationSchema = () => (
   <script
     type="application/ld+json"
     id="organization-schema"
-    suppressHydrationWarning
     dangerouslySetInnerHTML={{
       __html: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Organization',
+        '@id': `${CONSTANTS.SITE_URL}/#organization`,
         name: CONSTANTS.BRAND_NAME,
         alternateName: 'Mejor IPTV España',
         url: CONSTANTS.SITE_URL,
-        logo: `${CONSTANTS.SITE_URL}/img/structer.webp`,
-        image: `${CONSTANTS.SITE_URL}/img/structer.webp`,
-        description: `${CONSTANTS.BRAND_NAME} es el servicio de televisión por protocolo de internet líder en España con transmisión en calidad 4K sin cortes.`,
+        logo: `${CONSTANTS.SITE_URL}/img/logo.png`,
+        email: CONSTANTS.CONTACT.email,
+        telephone: CONSTANTS.CONTACT.officialPhone,
         contactPoint: {
           '@type': 'ContactPoint',
-          telephone: CONSTANTS.CONTACT.phone,
-          contactType: 'atención al cliente',
+          telephone: CONSTANTS.CONTACT.officialPhone,
+          email: CONSTANTS.CONTACT.email,
+          contactType: 'customer service',
           availableLanguage: ['Spanish', 'English'],
-          contactOption: 'TollFree',
         },
       }),
     }}
@@ -159,167 +125,16 @@ const WebsiteSchema = () => (
   <script
     type="application/ld+json"
     id="website-schema"
-    suppressHydrationWarning
     dangerouslySetInnerHTML={{
       __html: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
+        '@id': `${CONSTANTS.SITE_URL}/#website`,
         name: CONSTANTS.BRAND_NAME,
-        alternateName: `${CONSTANTS.BRAND_NAME} - El Mejor Proveedor IPTV en España`,
-        url: CONSTANTS.SITE_URL,
-        description: 'El mejor abono IPTV en España con servidores anti-freeze y soporte técnico 24/7.',
-        inLanguage: 'es-ES',
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: `${CONSTANTS.SITE_URL}/search?q={search_term_string}`,
-          'query-input': 'required name=search_term_string',
-        },
-      }),
-    }}
-  />
-);
-
-const ProductSchema = () => (
-  <script
-    type="application/ld+json"
-    id="product-schema"
-    suppressHydrationWarning
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Product',
-        name: `${CONSTANTS.BRAND_NAME} Suscripción Premium`,
-        image: `${CONSTANTS.SITE_URL}/img/structer.webp`,
-        description: 'Servicio IPTV premium en España con televisión en directo 4K y contenido bajo demanda sin cortes.',
-        brand: {
-          '@type': 'Brand',
-          name: CONSTANTS.BRAND_NAME,
-        },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          bestRating: '5',
-          ratingCount: '1280',
-        },
-        offers: [
-          {
-            '@type': 'Offer',
-            name: '1 Dispositivo - 3 Meses',
-            priceCurrency: 'EUR',
-            price: '25.00',
-            priceValidUntil: '2028-12-31',
-            availability: 'https://schema.org/OnlineOnly',
-            url: CONSTANTS.SITE_URL,
-          },
-          {
-            '@type': 'Offer',
-            name: '1 Dispositivo - 6 Meses',
-            priceCurrency: 'EUR',
-            price: '35.00',
-            priceValidUntil: '2028-12-31',
-            availability: 'https://schema.org/OnlineOnly',
-            url: CONSTANTS.SITE_URL,
-          },
-          {
-            '@type': 'Offer',
-            name: '1 Dispositivo - 12 Meses',
-            priceCurrency: 'EUR',
-            price: '49.00',
-            priceValidUntil: '2028-12-31',
-            availability: 'https://schema.org/OnlineOnly',
-            url: CONSTANTS.SITE_URL,
-          },
-          {
-            '@type': 'Offer',
-            name: '2 Dispositivos - 12 Meses',
-            priceCurrency: 'EUR',
-            price: '110.00',
-            priceValidUntil: '2028-12-31',
-            availability: 'https://schema.org/OnlineOnly',
-            url: CONSTANTS.SITE_URL,
-          },
-          {
-            '@type': 'Offer',
-            name: '3 Dispositivos - 12 Meses',
-            priceCurrency: 'EUR',
-            price: '150.00',
-            priceValidUntil: '2028-12-31',
-            availability: 'https://schema.org/OnlineOnly',
-            url: CONSTANTS.SITE_URL,
-          },
-        ],
-      }),
-    }}
-  />
-);
-
-const FAQSchema = () => (
-  <script
-    type="application/ld+json"
-    id="faq-schema"
-    suppressHydrationWarning
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: '¿Qué es el servicio IPTV y cómo funciona?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `IPTV transmite canales de televisión directamente a través de tu conexión a internet. Con ${CONSTANTS.BRAND_NAME} puedes ver televisión en directo en tu Smart TV, Firestick, móvil o TV Box.`,
-            },
-          },
-          {
-            '@type': 'Question',
-            name: '¿Cuál es el mejor proveedor de IPTV en España?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `${CONSTANTS.BRAND_NAME} está calificado como el servicio más estable en España gracias a servidores anti-freeze de alta velocidad y soporte 24/7 en español.`,
-            },
-          },
-          {
-            '@type': 'Question',
-            name: '¿Cómo comprar e instalar la suscripción?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Selecciona tu plan en nuestra web. Al instante recibirás tu lista M3U y credenciales Xtream con una guía paso a paso.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: '¿Puedo solicitar una prueba IPTV gratis de 24 horas?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Sí, puedes solicitar una prueba gratis de 24 horas directamente por WhatsApp para comprobar la estabilidad de los canales.',
-            },
-          },
-        ],
-      }),
-    }}
-  />
-);
-
-const WebPageSchema = () => (
-  <script
-    type="application/ld+json"
-    id="webpage-schema"
-    suppressHydrationWarning
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        name: `${HOME_TITLE}`,
-        description: HOME_DESCRIPTION,
+        alternateName: 'Mejor IPTV España',
         url: CONSTANTS.SITE_URL,
         inLanguage: 'es-ES',
-        primaryImageOfPage: {
-          '@type': 'ImageObject',
-          url: `${CONSTANTS.SITE_URL}/img/structer.webp`,
-          width: '1200',
-          height: '630',
-        },
+        publisher: { '@id': `${CONSTANTS.SITE_URL}/#organization` },
       }),
     }}
   />
@@ -327,14 +142,12 @@ const WebPageSchema = () => (
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" suppressHydrationWarning className={`${poppins.variable} ${montserrat.variable}`}>
+    <html lang="es-ES" suppressHydrationWarning className={poppins.variable}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="theme-color" content="#1A1A1D" />
-        <meta name="thumbnail" content={`${CONSTANTS.SITE_URL}/img/structer.webp`} />
+        <meta name="thumbnail" content={`${CONSTANTS.SITE_URL}/img/og-image.jpg`} />
       </head>
       <body
         className={`${poppins.className} antialiased min-h-screen bg-[#1A1A1D] text-[#F1E8DB]`}
@@ -342,13 +155,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       >
         <OrganizationSchema />
         <WebsiteSchema />
-        <ProductSchema />
-        <FAQSchema />
-        <WebPageSchema />
 
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[10000] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#FFC400] focus:text-[#111113] focus:font-black focus:text-sm"
+        >
+          Saltar al contenido principal
+        </a>
         <Loading />
         <Header />
-        <main>{children}</main>
+        <main id="contenido">{children}</main>
         <Footer />
 
         <GoogleAnalytics gaId="G-J6D6ZYTLT9" />

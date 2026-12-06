@@ -4,28 +4,28 @@ import { useState } from 'react';
 import { FadeIn, FadeInStagger, FadeInItem } from './AnimatedSection';
 import { CheckCircle2, Sparkles, Zap, Crown, MonitorPlay, Gift, ShieldCheck, Flame } from 'lucide-react';
 import { CONSTANTS } from '@/lib/seo';
+import {
+  DEVICE_OPTIONS,
+  DURATION_OPTIONS,
+  getPrice,
+  getMonthlyPrice,
+  getSavingsVsQuarterly,
+  formatEuro,
+  formatEuroCents,
+} from '@/lib/pricing';
 
 export default function PricingSection() {
   const [devices, setDevices] = useState<1 | 2 | 3>(1);
 
-  // Exact pricing structure in Euros for Mejor IPTV
-  const pricing: Record<number, Record<number, { total: number; mo: string }>> = {
-    1: {
-      3: { total: 29, mo: (29 / 3).toFixed(2) },
-      6: { total: 45, mo: (45 / 6).toFixed(2) },
-      12: { total: 75, mo: (75 / 12).toFixed(2) },
-    },
-    2: {
-      3: { total: 45, mo: (45 / 3).toFixed(2) },
-      6: { total: 75, mo: (75 / 6).toFixed(2) },
-      12: { total: 115, mo: (115 / 12).toFixed(2) },
-    },
-    3: {
-      3: { total: 65, mo: (65 / 3).toFixed(2) },
-      6: { total: 99, mo: (99 / 6).toFixed(2) },
-      12: { total: 175, mo: (175 / 12).toFixed(2) },
-    },
-  };
+  // Prices come from the single approved source: lib/pricing.ts
+  const pricing: Record<number, Record<number, { total: number; mo: number }>> = Object.fromEntries(
+    DEVICE_OPTIONS.map((d) => [
+      d,
+      Object.fromEntries(
+        DURATION_OPTIONS.map((m) => [m, { total: getPrice(d, m), mo: getMonthlyPrice(d, m) }])
+      ),
+    ])
+  );
 
   const currentPricing = pricing[devices] || pricing[1];
 
@@ -64,10 +64,10 @@ export default function PricingSection() {
         </div>
         
         <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#111113] mb-6 uppercase tracking-tight drop-shadow-sm">
-          COMPRAR <span className="text-[#CA1421] drop-shadow">IPTV ESPAÑA</span> PLANES
+          COMPRAR <span className="text-[#CA1421] drop-shadow">IPTV</span>: PLANES Y PRECIOS
         </h2>
         <p className="text-sm sm:text-lg text-[#111113]/90 mb-10 max-w-2xl mx-auto leading-relaxed font-bold px-2">
-          Disfruta del <strong className="text-[#CA1421]">mejor iptv españa</strong> con servidores estables sin cortes. Fútbol en directo, LaLiga, Champions, Movistar+, DAZN y más de 20.000 canales en vivo.
+          Disfruta de <span className="text-[#CA1421]">{CONSTANTS.BRAND_NAME}</span> con servidores estables y sin cortes. Fútbol en directo, LaLiga, Champions, Movistar+, DAZN y más de 20.000 canales en vivo.
         </p>
 
         {/* Screen / Devices Selector */}
@@ -83,7 +83,7 @@ export default function PricingSection() {
               <button 
                 key={d}
                 onClick={() => setDevices(d as 1 | 2 | 3)}
-                className={`px-4 sm:px-8 py-2 sm:py-3 rounded-full text-xs sm:text-base font-black tracking-wider uppercase transition-all whitespace-nowrap ${
+                className={`px-2 min-[360px]:px-3 sm:px-8 py-2 sm:py-3 rounded-full text-[11px] min-[360px]:text-xs sm:text-base font-black tracking-normal min-[360px]:tracking-wide sm:tracking-wider uppercase leading-tight transition-all min-[360px]:whitespace-nowrap ${
                   devices === d 
                     ? 'bg-[#CA1421] text-[#FFC400] shadow-lg border border-yellow-400/40 scale-105' 
                     : 'text-white/70 hover:text-white'
@@ -112,12 +112,12 @@ export default function PricingSection() {
             
             <div className="flex items-baseline gap-2 mb-2">
               <span className="text-4xl sm:text-5xl font-black text-[#FFC400] tracking-tighter">
-                €{currentPricing[3]?.total || 0}
+                {formatEuro(currentPricing[3]?.total || 0)}
               </span>
               <span className="text-xs text-white/50 font-bold uppercase">Pago Único</span>
             </div>
             <div className="text-[11px] font-black text-white mb-6 sm:mb-8 uppercase tracking-widest border border-white/15 self-start px-3 py-1.5 rounded-full inline-block bg-white/5">
-              Equivale a €{currentPricing[3]?.mo || 0} / mes
+              Equivale a {formatEuroCents(currentPricing[3]?.mo || 0)} / mes
             </div>
             
             <ul className="w-full space-y-2.5 sm:space-y-3 flex-grow relative mb-8">
@@ -125,7 +125,7 @@ export default function PricingSection() {
                 `${devices} Pantalla${devices > 1 ? 's' : ''} Simultánea${devices > 1 ? 's' : ''}`,
                 'Calidad 4K Ultra HD & HEVC sin cortes',
                 '+20.000 Canales en Vivo y Estables',
-                '+50.000 Películas y Series VOD',
+                '+120.000 Películas y Series VOD',
                 'Fútbol Total: LaLiga, Champions, Movistar+',
                 'Guía EPG y Sistema 7 Días Catch-up',
                 'Servidores anti-freeze de alta velocidad',
@@ -166,17 +166,17 @@ export default function PricingSection() {
             </div>
             <div className="text-2xl sm:text-3xl font-black text-white mb-1 tracking-tighter uppercase">12 Meses IPTV</div>
             <p className="text-xs text-[#FFC400] mb-4 font-bold flex items-center gap-1">
-              <Flame className="w-3.5 h-3.5 text-[#CA1421]" /> ¡Ahorra un 65% hoy! El favorito de España
+              <Flame className="w-3.5 h-3.5 text-[#CA1421]" /> ¡Ahorra un {getSavingsVsQuarterly(devices, 12)}% frente al plan de 3 meses! El favorito de España
             </p>
             
             <div className="flex items-baseline gap-2 mb-2">
               <span className="text-5xl sm:text-6xl font-black text-[#FFC400] tracking-tighter">
-                €{currentPricing[12]?.total || 0}
+                {formatEuro(currentPricing[12]?.total || 0)}
               </span>
               <span className="text-xs text-white/50 font-bold uppercase">Pago Anual</span>
             </div>
             <div className="text-[11px] font-black text-white mb-6 sm:mb-8 uppercase tracking-widest border border-[#FFC400]/40 self-start px-4 py-2 rounded-full inline-block bg-[#CA1421] shadow">
-              ¡Sólo €{currentPricing[12]?.mo || 0} / mes!
+              ¡Sólo {formatEuroCents(currentPricing[12]?.mo || 0)} / mes!
             </div>
 
             <ul className="w-full space-y-2.5 sm:space-y-3 flex-grow relative mb-8">
@@ -184,7 +184,7 @@ export default function PricingSection() {
                 `${devices} Pantalla${devices > 1 ? 's' : ''} Simultánea${devices > 1 ? 's' : ''}`,
                 'Calidad 4K Ultra HD & HEVC sin cortes',
                 '+20.000 Canales en Vivo y Estables',
-                '+50.000 Películas y Series VOD',
+                '+120.000 Películas y Series VOD',
                 'Fútbol Total: LaLiga, Champions, Movistar+',
                 'Guía EPG y Sistema 7 Días Catch-up',
                 'Servidores anti-freeze de alta velocidad',
@@ -221,12 +221,12 @@ export default function PricingSection() {
             
             <div className="flex items-baseline gap-2 mb-2">
               <span className="text-4xl sm:text-5xl font-black text-[#FFC400] tracking-tighter">
-                €{currentPricing[6]?.total || 0}
+                {formatEuro(currentPricing[6]?.total || 0)}
               </span>
               <span className="text-xs text-white/50 font-bold uppercase">Semestral</span>
             </div>
             <div className="text-[11px] font-black text-white mb-6 sm:mb-8 uppercase tracking-widest border border-white/15 self-start px-3 py-1.5 rounded-full inline-block bg-white/5">
-              Equivale a €{currentPricing[6]?.mo || 0} / mes
+              Equivale a {formatEuroCents(currentPricing[6]?.mo || 0)} / mes
             </div>
             
             <ul className="w-full space-y-2.5 sm:space-y-3 flex-grow relative mb-8">
@@ -234,7 +234,7 @@ export default function PricingSection() {
                 `${devices} Pantalla${devices > 1 ? 's' : ''} Simultánea${devices > 1 ? 's' : ''}`,
                 'Calidad 4K Ultra HD & HEVC sin cortes',
                 '+20.000 Canales en Vivo y Estables',
-                '+50.000 Películas y Series VOD',
+                '+120.000 Películas y Series VOD',
                 'Fútbol Total: LaLiga, Champions, Movistar+',
                 'Guía EPG y Sistema 7 Días Catch-up',
                 'Servidores anti-freeze de alta velocidad',

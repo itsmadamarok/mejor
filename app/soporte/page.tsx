@@ -1,4 +1,5 @@
 // app/soporte/page.tsx
+import { useId } from 'react';
 import { blogPosts } from '@/lib/blog';
 import { CONSTANTS } from '@/lib/seo';
 import Link from 'next/link';
@@ -13,48 +14,35 @@ export const metadata: Metadata = {
     default: `Blog de IPTV en España - Guías, Tutoriales y Consejos 2026`,
     template: `%s | ${CONSTANTS.BRAND_NAME}`,
   },
-  description: `Ontdek de nieuwste ${CONSTANTS.BRAND_NAME} handleidingen, zenderupdates en installatietips voor Smart TV, Firestick en Android in 4K.`,
-  keywords: [
-    `${CONSTANTS.BRAND_NAME} blog`,
-    'IPTV Handleidingen',
-    'IPTV Tips Nederland',
-    'IPTV Installeren Smart TV',
-    'Beste IPTV Kopen 2026',
-    'IPTV Viaplay Ziggo Sport',
-    'IPTV Smarters Handleiding',
-    'TiviMate Instellen',
-    '4K IPTV Streaming Tips',
-  ],
+  description: `Guías, tutoriales y consejos de ${CONSTANTS.BRAND_NAME}: instalación de IPTV en Smart TV, Firestick y Android, configuración de apps y novedades.`,
   alternates: {
     canonical: `https://${CONSTANTS.DOMAIN}/soporte`,
     languages: {
-      'nl-NL': `https://${CONSTANTS.DOMAIN}/soporte`,
-      'nl-BE': `https://${CONSTANTS.DOMAIN}/soporte`,
+      'es-ES': `https://${CONSTANTS.DOMAIN}/soporte`,
+      'x-default': `https://${CONSTANTS.DOMAIN}/soporte`,
     },
   },
   openGraph: {
-    title: `${CONSTANTS.BRAND_NAME} Blog - IPTV Handleidingen & Tips 2026`,
-    description: `Blijf op de hoogte met de nieuwste IPTV installatietips, zenderlijst updates en nieuws van ${CONSTANTS.BRAND_NAME}.`,
+    title: `Blog de IPTV en España - Guías, Tutoriales y Consejos | ${CONSTANTS.BRAND_NAME}`,
+    description: `Guías de instalación, configuración de apps y novedades de IPTV de ${CONSTANTS.BRAND_NAME}.`,
     url: `https://${CONSTANTS.DOMAIN}/soporte`,
     siteName: CONSTANTS.BRAND_NAME,
-    locale: 'nl_NL',
+    locale: 'es_ES',
     type: 'website',
     images: [
       {
-        url: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
+        url: `https://${CONSTANTS.DOMAIN}/img/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: `${CONSTANTS.BRAND_NAME} Blog - IPTV Handleidingen & Tips`,
+        alt: `${CONSTANTS.BRAND_NAME} Blog - Guías y Consejos IPTV`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${CONSTANTS.BRAND_NAME} Blog - IPTV Tips & Handleidingen`,
-    description: `Nieuwste IPTV handleidingen, app instellingen en zendernieuws van ${CONSTANTS.BRAND_NAME}.`,
-    images: [`https://${CONSTANTS.DOMAIN}/img/structer.webp`],
-    creator: `@${CONSTANTS.BRAND_NAME}`,
-    site: `@${CONSTANTS.BRAND_NAME}`,
+    title: `Blog de IPTV en España - Guías y Consejos | ${CONSTANTS.BRAND_NAME}`,
+    description: `Guías de instalación, configuración de apps y novedades de IPTV de ${CONSTANTS.BRAND_NAME}.`,
+    images: [`https://${CONSTANTS.DOMAIN}/img/og-image.jpg`],
   },
   robots: {
     index: true,
@@ -70,58 +58,73 @@ export const metadata: Metadata = {
 };
 
 // ============ REGIONAL FLAGS ============
-const FlagES = () => (
+const FlagES = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-es"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-es)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#AA151B" d="M0 0h32v32H0z" />
       <path fill="#F1BF00" d="M0 8h32v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagMX = () => (
+const FlagMX = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-mx"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-mx)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#006341" d="M0 0h10.7v32H0z" />
       <path fill="#FFF" d="M10.7 0h10.6v32H10.7z" />
       <path fill="#CE1126" d="M21.3 0H32v32H21.3z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagAR = () => (
+const FlagAR = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-ar"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-ar)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#75AADB" d="M0 0h32v32H0z" />
       <path fill="#FFF" d="M0 10.7h32v10.6H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCO = () => (
+const FlagCO = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-co"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-co)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FCD116" d="M0 0h32v16H0z" />
       <path fill="#003893" d="M0 16h32v8H0z" />
       <path fill="#CE1126" d="M0 24h32v8H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCL = () => (
+const FlagCL = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-cl"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-cl)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FFF" d="M0 0h32v16H0z" />
       <path fill="#D52B1E" d="M0 16h32v16H0z" />
       <path fill="#0039A6" d="M0 0h12.8v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
 const flagItems = [
   { name: 'España', code: 'ES', component: FlagES },
@@ -141,14 +144,15 @@ const BlogListingSchema = () => (
         '@context': 'https://schema.org',
         '@type': 'Blog',
         name: `${CONSTANTS.BRAND_NAME} Blog`,
-        description: `Het laatste nieuws, installatiehandleidingen en streamingtips voor ${CONSTANTS.BRAND_NAME} IPTV.`,
+        description: `Guías de instalación, tutoriales y consejos de streaming de ${CONSTANTS.BRAND_NAME}.`,
+        inLanguage: 'es-ES',
         url: `https://${CONSTANTS.DOMAIN}/soporte`,
         publisher: {
           '@type': 'Organization',
           name: CONSTANTS.BRAND_NAME,
           logo: {
             '@type': 'ImageObject',
-            url: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
+            url: `https://${CONSTANTS.DOMAIN}/img/logo.png`,
           },
         },
         blogPost: blogPosts.map((post) => ({
@@ -157,13 +161,13 @@ const BlogListingSchema = () => (
           description: post.description || post.excerpt,
           url: `https://${CONSTANTS.DOMAIN}/soporte/${post.slug}`,
           datePublished: post.date,
-          dateModified: post.date,
-          inLanguage: 'nl-NL',
+          dateModified: post.updatedAt || post.date,
+          inLanguage: 'es-ES',
           author: {
-            '@type': 'Person',
+            '@type': 'Organization',
             name: post.author,
           },
-          image: post.image,
+          image: `https://${CONSTANTS.DOMAIN}${post.image}`,
         })),
       }),
     }}
@@ -183,13 +187,13 @@ const BreadcrumbSchema = () => (
           {
             '@type': 'ListItem',
             position: 1,
-            name: 'Home',
+            name: 'Inicio',
             item: `https://${CONSTANTS.DOMAIN}`,
           },
           {
             '@type': 'ListItem',
             position: 2,
-            name: `${CONSTANTS.BRAND_NAME} Kennisbank & Blog`,
+            name: 'Blog',
             item: `https://${CONSTANTS.DOMAIN}/soporte`,
           },
         ],
@@ -207,13 +211,13 @@ const WebPageSchema = () => (
       __html: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'WebPage',
-        name: `${CONSTANTS.BRAND_NAME} Blog - Handleidingen & Tips 2026`,
-        description: `Bekijk de officiële kennisbank van ${CONSTANTS.BRAND_NAME} met duidelijke IPTV tutorials en nieuws.`,
+        name: `Blog de IPTV en España - Guías, Tutoriales y Consejos | ${CONSTANTS.BRAND_NAME}`,
+        description: `Guías, tutoriales y consejos de ${CONSTANTS.BRAND_NAME}.`,
         url: `https://${CONSTANTS.DOMAIN}/soporte`,
-        inLanguage: 'nl-NL',
+        inLanguage: 'es-ES',
         primaryImageOfPage: {
           '@type': 'ImageObject',
-          url: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
+          url: `https://${CONSTANTS.DOMAIN}/img/og-image.jpg`,
           width: '1200',
           height: '630',
         },
@@ -239,7 +243,7 @@ export default function BlogListing() {
           <div className="absolute inset-0 z-0">
             <Image
               src="/img/bg-1.webp"
-              alt={`${CONSTANTS.BRAND_NAME} Kennisbank`}
+              alt=""
               width={1920}
               height={1080}
               priority
@@ -269,20 +273,20 @@ export default function BlogListing() {
                 <div className="inline-flex items-center gap-2 bg-[#CA1421] px-5 py-2.5 rounded-full mb-8 shadow-[0_0_25px_rgba(202,20,33,0.5)] border border-white/10">
                   <BookOpen className="w-4 h-4 text-[#FFFFFF]" />
                   <span className="text-[#FFFFFF] font-black text-xs uppercase tracking-widest">
-                    {CONSTANTS.BRAND_NAME} Kennisbank
+                    {CONSTANTS.BRAND_NAME} Blog
                   </span>
                 </div>
               </FadeInItem>
 
               <FadeInItem>
                 <h1 className="text-5xl sm:text-7xl md:text-8xl font-black text-[#FFFFFF] tracking-tighter uppercase mb-8 leading-none">
-                  Handleidingen & <span className="text-[#CA1421]">Tips</span>
+                  Guías y <span className="text-[#CA1421]">Consejos</span>
                 </h1>
               </FadeInItem>
 
               <FadeInItem>
                 <p className="text-lg sm:text-2xl text-[#F1E8DB]/80 font-medium max-w-3xl mx-auto leading-relaxed mb-10">
-                  Ontdek stapsgewijze gidsen, app-configuraties en de nieuwste updates om het maximale uit uw <strong className="text-[#FFC400]">{CONSTANTS.BRAND_NAME}</strong> abonnementservaring te halen.
+                  Descubre guías paso a paso, configuraciones de apps y las últimas novedades para sacar el máximo partido a tu suscripción <span className="font-bold text-[#FFC400]">{CONSTANTS.BRAND_NAME}</span>.
                 </p>
               </FadeInItem>
 
@@ -313,17 +317,17 @@ export default function BlogListing() {
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-4">
             <div className="space-y-1">
               <span className="bg-black/30 border border-white/20 text-[#FFC400] font-black text-[10px] px-3 py-0.5 rounded-full uppercase tracking-widest inline-block">
-                Premium Stream
+                Streaming Premium
               </span>
-              <h4 className="text-[#FFFFFF] text-lg sm:text-xl font-black uppercase tracking-tight">
-                Abonnement Nodig? Activeer Direct Binnen 5 Minuten
-              </h4>
+              <p className="text-[#FFFFFF] text-lg sm:text-xl font-black uppercase tracking-tight">
+                ¿Necesitas una suscripción? Actívala en 5 minutos
+              </p>
             </div>
             <Link
               href="/planes"
               className="inline-flex items-center gap-2 bg-[#FFFFFF] text-[#111113] hover:bg-[#FFC400] transition-all px-6 py-3 rounded-full font-black text-xs uppercase tracking-widest shadow-xl shrink-0"
             >
-              <span>Bekijk Pakketten</span>
+              <span>Ver planes</span>
               <ArrowRight className="w-4 h-4 text-[#CA1421]" />
             </Link>
           </div>
@@ -337,7 +341,7 @@ export default function BlogListing() {
             <div className="mb-16">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#FFC400]/10 border border-[#FFC400]/30 text-[#FFC400] font-black text-xs uppercase tracking-widest mb-6">
                 <Sparkles className="w-4 h-4 shrink-0" />
-                <span>Uitgelicht Artikel</span>
+                <span>Artículo destacado</span>
               </div>
 
               <Link 
@@ -355,7 +359,7 @@ export default function BlogListing() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#161619] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#161619]" />
                   <div className="absolute top-4 left-4 z-10 flex gap-2">
                     <span className="px-3 py-1 bg-[#CA1421] text-[#FFFFFF] text-[10px] font-black uppercase tracking-widest rounded-md shadow-lg">
-                      Must Read
+                      Lectura recomendada
                     </span>
                   </div>
                 </div>
@@ -370,7 +374,7 @@ export default function BlogListing() {
                       <span>•</span>
                       <span className="flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5 text-[#FFC400]" />
-                        5 min leestijd
+                        5 min de lectura
                       </span>
                     </div>
 
@@ -385,10 +389,10 @@ export default function BlogListing() {
 
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                     <span className="inline-flex items-center gap-2 text-[#CA1421] font-black text-xs uppercase tracking-widest group-hover:gap-3 transition-all">
-                      Lees Volledig Artikel <ArrowRight className="w-4 h-4" />
+                      Leer artículo completo <ArrowRight className="w-4 h-4" />
                     </span>
                     <span className="text-xs font-bold text-[#FFC400] bg-white/5 px-3 py-1 rounded-full border border-white/10">
-                      2026 Gids
+                      Guía 2026
                     </span>
                   </div>
                 </div>
@@ -398,11 +402,11 @@ export default function BlogListing() {
 
           {/* ARTICLES GRID */}
           <div className="flex items-center justify-between mb-8">
-            <h3 className="text-2xl sm:text-3xl font-black text-[#FFFFFF] uppercase tracking-tight">
-              Alle Handleidingen
-            </h3>
+            <h2 className="text-2xl sm:text-3xl font-black text-[#FFFFFF] uppercase tracking-tight">
+              Todas las guías
+            </h2>
             <span className="text-xs font-bold text-[#F1E8DB]/50 uppercase tracking-widest">
-              {blogPosts.length} Artikelen
+              {blogPosts.length} artículos
             </span>
           </div>
 
@@ -449,10 +453,11 @@ export default function BlogListing() {
                       <span className="text-[#FFFFFF]">{post.author}</span>
                       <span>•</span>
                       <span>
-                        {new Date(post.date).toLocaleDateString('nl-NL', { 
+                        {new Date(post.date).toLocaleDateString('es-ES', { 
                           month: 'short', 
                           day: 'numeric', 
-                          year: 'numeric' 
+                          year: 'numeric',
+                          timeZone: 'UTC',
                         })}
                       </span>
                     </div>
@@ -468,7 +473,7 @@ export default function BlogListing() {
 
                   <div className="pt-3 border-t border-white/5 flex items-center justify-between">
                     <span className="inline-flex items-center gap-2 text-[#CA1421] font-black text-xs uppercase tracking-widest group-hover:gap-3 transition-all">
-                      Lees Artikel <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                      Leer artículo <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                     </span>
                     <ChevronRight className="w-4 h-4 text-white/20 group-hover:text-[#CA1421] transition-colors" />
                   </div>

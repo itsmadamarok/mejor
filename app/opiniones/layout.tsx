@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: CONSTANTS.BRAND_NAME,
       images: [
         {
-          url: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
+          url: `https://${CONSTANTS.DOMAIN}/img/og-image.jpg`,
           width: 1200,
           height: 630,
           alt: `Opiniones y Reseñas de Clientes - ${CONSTANTS.BRAND_NAME}`,
@@ -51,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary_large_image',
       title: `${PAGE_TITLE}`,
       description: PAGE_DESCRIPTION,
-      images: [`https://${CONSTANTS.DOMAIN}/img/structer.webp`],
+      images: [`https://${CONSTANTS.DOMAIN}/img/og-image.jpg`],
     },
     robots: {
       index: true,
@@ -68,56 +68,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function ReviewsLayout({ children }: { children: ReactNode }) {
-  // Product + AggregateRating Schema for Rich Snippet Stars
-  const productAggregateSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: `Suscripción ${CONSTANTS.BRAND_NAME} - IPTV España`,
-    alternateName: CONSTANTS.FOCUS_KEYWORD,
-    image: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
-    description: PAGE_DESCRIPTION,
-    brand: {
-      '@type': 'Brand',
-      name: CONSTANTS.BRAND_NAME,
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '1280',
-      bestRating: '5',
-      worstRating: '1',
-    },
-    review: [
-      {
-        '@type': 'Review',
-        reviewRating: {
-          '@type': 'Rating',
-          ratingValue: '5',
-          bestRating: '5',
-        },
-        author: {
-          '@type': 'Person',
-          name: 'Carlos M.',
-        },
-        reviewBody:
-          'Excelente servicio de IPTV en España. Las transmisiones deportivas se ven fluidas y en alta definición. El servicio técnico responde de inmediato.',
-      },
-      {
-        '@type': 'Review',
-        reviewRating: {
-          '@type': 'Rating',
-          ratingValue: '5',
-          bestRating: '5',
-        },
-        author: {
-          '@type': 'Person',
-          name: 'Alejandro G.',
-        },
-        reviewBody:
-          'Configuración sencilla y rápida. La estabilidad de emisión y la variedad de contenidos superaron totalmente mis expectativas.',
-      },
-    ],
-  };
+  // NOTE: Product/AggregateRating/Review markup removed in Phase 1 — the rating
+  // and review counts have not been verified, so they must not be published
+  // as structured data.
 
   // Breadcrumb Schema
   const breadcrumbSchema = {
@@ -146,20 +99,16 @@ export default function ReviewsLayout({ children }: { children: ReactNode }) {
     name: `${PAGE_TITLE}`,
     description: PAGE_DESCRIPTION,
     url: `https://${CONSTANTS.DOMAIN}/opiniones`,
+    inLanguage: 'es-ES',
+    isPartOf: { '@id': `https://${CONSTANTS.DOMAIN}/#website` },
     primaryImageOfPage: {
       '@type': 'ImageObject',
-      url: `https://${CONSTANTS.DOMAIN}/img/structer.webp`,
+      url: `https://${CONSTANTS.DOMAIN}/img/og-image.jpg`,
     },
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        id="product-aggregate-schema"
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productAggregateSchema) }}
-      />
       <script
         type="application/ld+json"
         id="breadcrumb-schema"

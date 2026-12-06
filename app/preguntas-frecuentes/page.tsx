@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useId } from 'react';
 import Link from 'next/link';
 import { CONSTANTS } from '@/lib/seo';
 import { 
@@ -21,61 +21,76 @@ import {
 import ShareButtons from '../components/ShareButtons';
 
 // ============ SEO CONSTANTS ============
-const { FOCUS_KEYWORD, SECOND_FOCUS_KEYWORD, THIRD_FOCUS_KEYWORD, BRAND_NAME } = CONSTANTS;
+const { SECOND_FOCUS_KEYWORD, BRAND_NAME } = CONSTANTS;
 
 // ============ COUNTRY FLAGS ============
-const FlagES = () => (
+const FlagES = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-es"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-es)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#AA151B" d="M0 0h32v32H0z" />
       <path fill="#F1BF00" d="M0 8h32v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagMX = () => (
+const FlagMX = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-mx"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-mx)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#006341" d="M0 0h10.7v32H0z" />
       <path fill="#FFF" d="M10.7 0h10.6v32H10.7z" />
       <path fill="#CE1126" d="M21.3 0H32v32H21.3z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagAR = () => (
+const FlagAR = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-ar"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-ar)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#75AADB" d="M0 0h32v32H0z" />
       <path fill="#FFF" d="M0 10.7h32v10.6H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCO = () => (
+const FlagCO = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-co"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-co)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FCD116" d="M0 0h32v16H0z" />
       <path fill="#003893" d="M0 16h32v8H0z" />
       <path fill="#CE1126" d="M0 24h32v8H0z" />
     </g>
   </svg>
-);
+  );
+};
 
-const FlagCL = () => (
+const FlagCL = () => {
+  const cid = useId();
+  return (
   <svg className="w-5 h-5 rounded-full shadow-md shrink-0 border border-white/20" viewBox="0 0 32 32">
-    <clipPath id="f-cl"><circle cx="16" cy="16" r="16" /></clipPath>
-    <g clipPath="url(#f-cl)">
+    <clipPath id={cid}><circle cx="16" cy="16" r="16" /></clipPath>
+    <g clipPath={`url(#${cid})`}>
       <path fill="#FFF" d="M0 0h32v16H0z" />
       <path fill="#D52B1E" d="M0 16h32v16H0z" />
       <path fill="#0039A6" d="M0 0h12.8v16H0z" />
     </g>
   </svg>
-);
+  );
+};
 
 const flagItems = [
   { name: 'España', code: 'ES', component: FlagES },
@@ -97,152 +112,149 @@ const faqList: FAQItem[] = [
   {
     id: 'gen-1',
     category: 'general',
-    q: `¿Qué es el ${FOCUS_KEYWORD} y en qué se diferencia del cable tradicional?`,
-    a: `El ${FOCUS_KEYWORD} utiliza tecnología IPTV para transmitir televisión por internet. Nuestro ${SECOND_FOCUS_KEYWORD} elimina la necesidad de antenas o cables. Al ${THIRD_FOCUS_KEYWORD}, disfrutas de miles de canales en 4K desde cualquier lugar.`
+    q: '¿Qué es el IPTV y en qué se diferencia del cable tradicional?',
+    a: `El IPTV transmite la televisión a través de tu conexión a internet, sin antenas, parabólicas ni cableado adicional. Con ${BRAND_NAME} disfrutas de miles de canales en 4K y de un amplio catálogo bajo demanda desde cualquier lugar y en cualquier dispositivo.`
   },
   {
     id: 'gen-2',
     category: 'general',
-    q: `¿Cómo recibo mis credenciales del ${SECOND_FOCUS_KEYWORD} después del pago?`,
-    a: `El ${FOCUS_KEYWORD} genera tus credenciales automáticamente. En 2-5 minutos recibirás tu M3U y códigos Xtream del ${SECOND_FOCUS_KEYWORD} por email. Al ${THIRD_FOCUS_KEYWORD}, todo es inmediato.`
+    q: '¿Cómo recibo mis datos de acceso después del pago?',
+    a: 'Tus credenciales se generan automáticamente. En un plazo de 2 a 5 minutos recibirás por correo electrónico tu lista M3U y tus códigos Xtream, junto con las instrucciones de instalación.'
   },
   {
     id: 'gen-3',
     category: 'general',
-    q: `¿Puedo ver el ${SECOND_FOCUS_KEYWORD} en varios dispositivos?`,
-    a: `El ${FOCUS_KEYWORD} permite instalar la app en múltiples dispositivos. El ${SECOND_FOCUS_KEYWORD} estándar es para 1 stream simultáneo. Al ${THIRD_FOCUS_KEYWORD}, puedes elegir 2 o 3 pantallas.`
+    q: '¿Puedo ver el servicio en varios dispositivos?',
+    a: 'Sí. Puedes instalar la aplicación en tantos dispositivos como quieras. El plan estándar permite 1 reproducción simultánea, y al contratar puedes elegir un plan de 2 o 3 pantallas a la vez.'
   },
   {
     id: 'gen-4',
     category: 'general',
-    q: `¿Cómo funciona la garantía de 7 días del ${FOCUS_KEYWORD}?`,
-    a: `El ${FOCUS_KEYWORD} ofrece 99.9% de estabilidad. Si el ${SECOND_FOCUS_KEYWORD} tiene fallos técnicos no resueltos en 24h, recibirás reembolso completo al ${THIRD_FOCUS_KEYWORD}.`
+    q: '¿Cómo funciona la garantía de 7 días?',
+    a: 'Nuestros servidores ofrecen un 99.9 % de disponibilidad. Si durante los primeros 7 días tienes un fallo técnico que nuestro equipo no consigue resolver en 24 horas, te devolvemos el importe completo de tu suscripción.'
   },
   {
     id: 'gen-5',
     category: 'general',
-    q: `¿Hay renovación automática al ${THIRD_FOCUS_KEYWORD}?`,
-    a: `No, el ${FOCUS_KEYWORD} no tiene renovación automática. Tu ${SECOND_FOCUS_KEYWORD} termina al finalizar el período. Tú decides cuándo ${THIRD_FOCUS_KEYWORD} de nuevo.`
+    q: '¿La suscripción se renueva automáticamente?',
+    a: 'No. No hay renovación automática: tu suscripción termina al finalizar el periodo contratado y tú decides si quieres renovarla y cuándo.'
   },
   {
     id: 'gen-6',
     category: 'general',
-    q: `¿Puedo probar el ${FOCUS_KEYWORD} antes de ${THIRD_FOCUS_KEYWORD}?`,
-    a: `¡Sí! El ${FOCUS_KEYWORD} ofrece una prueba gratuita de 24H. Contacta con nuestro equipo del ${SECOND_FOCUS_KEYWORD} para recibir tu código de prueba.`
+    q: '¿Puedo probar el servicio antes de comprar?',
+    a: 'Sí. Ofrecemos una prueba gratuita de 24 horas. Contacta con nuestro equipo de soporte para recibir tu código de prueba y comprobar la calidad de los canales antes de contratar.'
   },
-
   // Deportes
   {
     id: 'dep-1',
     category: 'deportes',
-    q: `¿El ${FOCUS_KEYWORD} incluye todos los canales deportivos?`,
-    a: `Sí, el ${FOCUS_KEYWORD} tiene todos los canales de LaLiga, Champions, F1 y UFC. El ${SECOND_FOCUS_KEYWORD} transmite en 60FPS. Al ${THIRD_FOCUS_KEYWORD}, tienes acceso a todo el deporte premium.`
+    q: '¿Incluye todos los canales deportivos?',
+    a: 'Sí. Incluye los canales de LaLiga, Champions League, Fórmula 1 y UFC, entre muchos otros, con transmisión a 60 FPS para que no te pierdas ningún detalle.'
   },
   {
     id: 'dep-2',
     category: 'deportes',
-    q: `¿Los eventos PPV del ${FOCUS_KEYWORD} tienen coste adicional?`,
-    a: `No, el ${FOCUS_KEYWORD} incluye todos los eventos PPV. UFC, Boxeo y WWE están incluidos en tu ${SECOND_FOCUS_KEYWORD} sin coste extra al ${THIRD_FOCUS_KEYWORD}.`
+    q: '¿Los eventos PPV tienen coste adicional?',
+    a: 'No. Los eventos de pago por visión, como UFC, boxeo o WWE, están incluidos en tu suscripción sin ningún coste extra.'
   },
   {
     id: 'dep-3',
     category: 'deportes',
-    q: `¿El ${SECOND_FOCUS_KEYWORD} tiene VOD con subtítulos?`,
-    a: `El ${FOCUS_KEYWORD} tiene más de 60.000 títulos VOD. El ${SECOND_FOCUS_KEYWORD} incluye subtítulos en español. Al ${THIRD_FOCUS_KEYWORD}, accedes a todo el contenido.`
+    q: '¿El catálogo VOD tiene subtítulos?',
+    a: 'Sí. El catálogo bajo demanda cuenta con más de 120.000 películas y series, e incluye subtítulos en español.'
   },
   {
     id: 'dep-4',
     category: 'deportes',
-    q: `¿Cómo funciona la EPG del ${FOCUS_KEYWORD}?`,
-    a: `El ${FOCUS_KEYWORD} tiene una guía EPG actualizada cada 6 horas. El ${SECOND_FOCUS_KEYWORD} incluye catch-up de 7 días. Al ${THIRD_FOCUS_KEYWORD}, disfrutas de toda la programación.`
+    q: '¿Cómo funciona la guía de programación (EPG)?',
+    a: 'La guía EPG se actualiza cada 6 horas e incluye catch-up de 7 días, para que puedas ver programas ya emitidos cuando te venga bien.'
   },
   {
     id: 'dep-5',
     category: 'deportes',
-    q: `¿Puedo ocultar canales del ${SECOND_FOCUS_KEYWORD} que no uso?`,
-    a: `Sí, el ${FOCUS_KEYWORD} permite ocultar canales en la app. El ${SECOND_FOCUS_KEYWORD} es totalmente personalizable. Al ${THIRD_FOCUS_KEYWORD}, solo ves lo que te interesa.`
+    q: '¿Puedo ocultar los canales que no uso?',
+    a: 'Sí. Desde la aplicación puedes ocultar canales y categorías para ver solo lo que te interesa. La lista es totalmente personalizable.'
   },
   {
     id: 'dep-6',
     category: 'deportes',
-    q: `¿El ${FOCUS_KEYWORD} funciona bien en eventos deportivos masivos?`,
-    a: `El ${FOCUS_KEYWORD} usa servidores dedicados en Europa. El ${SECOND_FOCUS_KEYWORD} mantiene la calidad durante partidos importantes. Al ${THIRD_FOCUS_KEYWORD}, no tienes cortes.`
+    q: '¿Funciona bien durante los grandes eventos deportivos?',
+    a: 'Sí. Utilizamos servidores dedicados en Europa que mantienen la calidad de imagen durante los partidos más vistos, sin cortes en los momentos de mayor demanda.'
   },
-
   // Dispositivos
   {
     id: 'dis-1',
     category: 'dispositivos',
-    q: `¿Qué dispositivos son compatibles con el ${SECOND_FOCUS_KEYWORD}?`,
-    a: `El ${FOCUS_KEYWORD} funciona en Smart TV, Firestick, Apple TV, Android, iOS y PC. El ${SECOND_FOCUS_KEYWORD} es universal. Al ${THIRD_FOCUS_KEYWORD}, elige tu dispositivo favorito.`
+    q: '¿Qué dispositivos son compatibles?',
+    a: 'El servicio funciona en Smart TV, Amazon Firestick, Apple TV, Android, iOS y PC. Puedes usar el dispositivo que prefieras.'
   },
   {
     id: 'dis-2',
     category: 'dispositivos',
-    q: `¿Qué app recomienda el ${FOCUS_KEYWORD} para cada dispositivo?`,
-    a: `El ${FOCUS_KEYWORD} recomienda TiviMate para Android, IBO Player para Smart TV, y IPTVX para Apple. El ${SECOND_FOCUS_KEYWORD} funciona con todas las apps principales.`
+    q: '¿Qué aplicación recomendáis para cada dispositivo?',
+    a: 'Recomendamos TiviMate para Android y Firestick, IBO Player para Smart TV e IPTVX para dispositivos Apple. El servicio también funciona con las demás aplicaciones IPTV principales.'
   },
   {
     id: 'dis-3',
     category: 'dispositivos',
-    q: `¿Qué velocidad necesito para el ${FOCUS_KEYWORD} en 4K?`,
-    a: `El ${FOCUS_KEYWORD} necesita 25 Mbps para 4K. El ${SECOND_FOCUS_KEYWORD} funciona con 15 Mbps en Full HD. Al ${THIRD_FOCUS_KEYWORD}, recomiendo conexión por cable.`
+    q: '¿Qué velocidad de internet necesito para ver en 4K?',
+    a: 'Para 4K recomendamos al menos 30 Mbps; para Full HD bastan 15 Mbps. Para obtener la máxima estabilidad, conecta el dispositivo por cable de red en lugar de wifi.'
   },
   {
     id: 'dis-4',
     category: 'dispositivos',
-    q: `¿Qué hago si el ${SECOND_FOCUS_KEYWORD} se congela o bufferea?`,
-    a: `El ${FOCUS_KEYWORD} tiene tecnología anti-freeze. Si el ${SECOND_FOCUS_KEYWORD} bufferrea, reinicia router y app. Al ${THIRD_FOCUS_KEYWORD}, contacta con nuestro soporte.`
+    q: '¿Qué hago si la imagen se congela o se queda cargando?',
+    a: 'Nuestros servidores usan tecnología anti-freeze. Si aun así notas cortes, reinicia el router y la aplicación. Si el problema continúa, contacta con nuestro soporte y lo revisaremos contigo.'
   },
   {
     id: 'dis-5',
     category: 'dispositivos',
-    q: `¿Necesito conocimientos técnicos para instalar el ${FOCUS_KEYWORD}?`,
-    a: `No, el ${FOCUS_KEYWORD} se instala en 5 minutos. El ${SECOND_FOCUS_KEYWORD} solo requiere ingresar 3 datos. Al ${THIRD_FOCUS_KEYWORD}, todo es muy sencillo.`
+    q: '¿Necesito conocimientos técnicos para instalarlo?',
+    a: 'No. La instalación lleva unos 5 minutos y solo tienes que introducir 3 datos en la aplicación. Además, te enviamos instrucciones paso a paso.'
   },
   {
     id: 'dis-6',
     category: 'dispositivos',
-    q: `¿Puedo usar el ${SECOND_FOCUS_KEYWORD} fuera de España?`,
-    a: `Sí, el ${FOCUS_KEYWORD} funciona en todo el mundo. El ${SECOND_FOCUS_KEYWORD} no tiene restricciones geográficas. Al ${THIRD_FOCUS_KEYWORD}, disfrutas donde sea.`
+    q: '¿Puedo usar el servicio fuera de España?',
+    a: 'Sí. El servicio funciona en todo el mundo, sin restricciones geográficas, así que puedes disfrutarlo también cuando viajas.'
   },
-
   // Pagos
   {
     id: 'pay-1',
     category: 'pagos',
-    q: `¿Qué métodos de pago acepta el ${FOCUS_KEYWORD}?`,
-    a: `El ${FOCUS_KEYWORD} acepta tarjetas, PayPal, transferencia y criptomonedas. El ${SECOND_FOCUS_KEYWORD} usa encriptación SSL 256-bit. Al ${THIRD_FOCUS_KEYWORD}, tu pago es seguro.`
+    q: '¿Qué métodos de pago aceptáis?',
+    a: 'Aceptamos tarjetas de crédito y débito, PayPal, transferencia bancaria y criptomonedas. Todos los pagos están protegidos con cifrado SSL de 256 bits.'
   },
   {
     id: 'pay-2',
     category: 'pagos',
-    q: `¿Necesito VPN para usar el ${SECOND_FOCUS_KEYWORD}?`,
-    a: `No, el ${FOCUS_KEYWORD} funciona sin VPN. El ${SECOND_FOCUS_KEYWORD} es compatible con VPN si deseas más privacidad. Al ${THIRD_FOCUS_KEYWORD}, tú decides.`
+    q: '¿Necesito una VPN para usar el servicio?',
+    a: 'No, funciona sin VPN. Si quieres más privacidad, el servicio también es compatible con VPN: tú decides.'
   },
   {
     id: 'pay-3',
     category: 'pagos',
-    q: `¿Cómo protege el ${FOCUS_KEYWORD} mis datos personales?`,
-    a: `El ${FOCUS_KEYWORD} cumple con GDPR. El ${SECOND_FOCUS_KEYWORD} no guarda tu historial. Al ${THIRD_FOCUS_KEYWORD}, tus datos están seguros.`
+    q: '¿Cómo protegéis mis datos personales?',
+    a: 'Cumplimos el RGPD (GDPR) y no guardamos tu historial de visualización. Tus datos se tratan de forma segura y confidencial.'
   },
   {
     id: 'pay-4',
     category: 'pagos',
-    q: `¿Qué hago si pierdo mis credenciales del ${SECOND_FOCUS_KEYWORD}?`,
-    a: `Contacta con el soporte del ${FOCUS_KEYWORD} por WhatsApp o email. El ${SECOND_FOCUS_KEYWORD} te enviará tus datos en minutos. Al ${THIRD_FOCUS_KEYWORD}, todo es rápido.`
+    q: '¿Qué hago si pierdo mis datos de acceso?',
+    a: 'Contacta con nuestro soporte por WhatsApp o correo electrónico y te volveremos a enviar tus datos en pocos minutos.'
   },
   {
     id: 'pay-5',
     category: 'pagos',
-    q: `¿Recibo factura al ${THIRD_FOCUS_KEYWORD}?`,
-    a: `Sí, el ${FOCUS_KEYWORD} envía factura digital inmediata. El ${SECOND_FOCUS_KEYWORD} incluye comprobante de pago. Al ${THIRD_FOCUS_KEYWORD}, tienes todo documentado.`
+    q: '¿Recibo factura de mi compra?',
+    a: 'Sí. Te enviamos una factura digital al momento, junto con el comprobante de pago, para que lo tengas todo documentado.'
   },
   {
     id: 'pay-6',
     category: 'pagos',
-    q: `¿Hay costes ocultos en el ${FOCUS_KEYWORD}?`,
-    a: `No, el ${FOCUS_KEYWORD} tiene precios transparentes. El ${SECOND_FOCUS_KEYWORD} no tiene cargos adicionales. Al ${THIRD_FOCUS_KEYWORD}, pagas exactamente lo que ves.`
+    q: '¿Hay costes ocultos?',
+    a: 'No. Nuestros precios son transparentes y no hay cargos adicionales: pagas exactamente lo que ves en la página de planes.'
   }
 ];
 
@@ -301,7 +313,7 @@ export default function FAQPage() {
           <div className="inline-flex items-center gap-2 bg-[#CA1421] px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full mb-4 sm:mb-6 shadow-lg">
             <HelpCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F1E8DB]" />
             <span className="text-[#F1E8DB] font-black text-[10px] sm:text-xs uppercase tracking-widest">
-              {FOCUS_KEYWORD} - Preguntas Frecuentes
+              Centro de Ayuda
             </span>
           </div>
 
@@ -310,9 +322,8 @@ export default function FAQPage() {
           </h1>
 
           <p className="text-sm sm:text-lg md:text-xl text-[#F1E8DB]/80 font-bold max-w-2xl mx-auto leading-relaxed mb-6">
-            Encuentra respuestas sobre el <strong className="text-[#FFC400]">{FOCUS_KEYWORD}</strong>. 
-            Todo sobre el <strong className="text-[#CA1421]">{SECOND_FOCUS_KEYWORD}</strong>, instalación y pagos. 
-            <strong className="text-white/70"> {THIRD_FOCUS_KEYWORD}</strong> con total confianza.
+            Encuentra respuestas sobre <span className="text-[#FFC400]">{BRAND_NAME}</span>: el servicio, 
+            la instalación, los dispositivos y los pagos, para contratar con total confianza.
           </p>
 
           {/* Country Flags Row */}
@@ -340,10 +351,11 @@ export default function FAQPage() {
           <div className="w-full max-w-xl relative mt-2 sm:mt-4">
             <Search className="w-4 h-4 sm:w-5 sm:h-5 text-[#CA1421] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
-              type="text"
+              type="search"
+              aria-label="Buscar en las preguntas frecuentes"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={`Buscar en las FAQ del ${FOCUS_KEYWORD}...`}
+              placeholder="Buscar en las preguntas frecuentes..."
               className="w-full pl-10 sm:pl-12 pr-10 sm:pr-12 py-3 sm:py-4 rounded-full bg-[#F1E8DB] text-[#1A1A1D] placeholder-[#1A1A1D]/60 text-xs sm:text-base font-bold border-2 sm:border-4 border-[#CA1421] focus:outline-none shadow-2xl transition-all"
             />
             {searchQuery && (
@@ -374,6 +386,8 @@ export default function FAQPage() {
             return (
               <button
                 key={tab.id}
+                type="button"
+                aria-pressed={activeCategory === tab.id}
                 onClick={() => setActiveCategory(tab.id as any)}
                 className={`flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-md ${
                   activeCategory === tab.id
@@ -399,9 +413,11 @@ export default function FAQPage() {
                   className="bg-[#F1E8DB] border-2 sm:border-4 border-[#CA1421] rounded-xl sm:rounded-3xl overflow-hidden shadow-xl transition-all duration-300"
                 >
                   <button
+                    type="button"
                     onClick={() => toggleAccordion(faq.id)}
                     className="w-full text-left p-4 sm:p-6 flex items-center justify-between gap-3 sm:gap-4 cursor-pointer"
                     aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${faq.id}`}
                   >
                     <span className="font-black text-[#1A1A1D] text-sm sm:text-lg uppercase tracking-tight leading-snug">
                       {faq.q}
@@ -413,13 +429,12 @@ export default function FAQPage() {
                     </div>
                   </button>
 
-                  {isOpen && (
-                    <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-1 text-[#1A1A1D]/85 text-xs sm:text-sm font-bold leading-relaxed border-t border-[#1A1A1D]/10">
-                      <p className="pl-3 sm:pl-4 border-l-3 sm:border-l-4 border-[#CA1421] mt-2">
-                        {faq.a}
-                      </p>
-                    </div>
-                  )}
+                  {/* Answer always in the DOM (crawlable); hidden while collapsed */}
+                  <div id={`faq-panel-${faq.id}`} hidden={!isOpen} className="px-4 sm:px-6 pb-5 sm:pb-6 pt-1 text-[#1A1A1D]/85 text-xs sm:text-sm font-bold leading-relaxed border-t border-[#1A1A1D]/10">
+                    <p className="pl-3 sm:pl-4 border-l-3 sm:border-l-4 border-[#CA1421] mt-2">
+                      {faq.a}
+                    </p>
+                  </div>
                 </div>
               );
             })}
@@ -447,14 +462,14 @@ export default function FAQPage() {
           
           <div className="text-center mb-8 sm:mb-12">
             <span className="text-[#FFC400] font-bold text-[10px] sm:text-xs uppercase tracking-widest bg-white/5 px-3 py-1 rounded-md border border-white/10 mb-3 inline-block">
-              {FOCUS_KEYWORD} - Dispositivos Compatibles
+              Dispositivos Compatibles
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-[#F1E8DB] uppercase tracking-tight mb-3">
-              Dispositivos del <span className="text-[#CA1421]">{SECOND_FOCUS_KEYWORD}</span>
+              Apps <span className="text-[#CA1421]">Recomendadas</span>
             </h2>
             <p className="text-xs sm:text-base text-[#F1E8DB]/70 font-bold max-w-xl mx-auto">
-              El <strong className="text-[#FFC400]">{FOCUS_KEYWORD}</strong> funciona en todos tus dispositivos. 
-              Al <strong className="text-white/70">{THIRD_FOCUS_KEYWORD}</strong>, elige el que prefieras.
+              El servicio funciona en todos tus dispositivos: 
+              elige el que prefieras y usa la aplicación recomendada.
             </p>
           </div>
 
@@ -463,10 +478,10 @@ export default function FAQPage() {
               <div>
                 <Smartphone className="w-7 h-7 sm:w-8 sm:h-8 text-[#CA1421] mb-3" />
                 <h3 className="text-base sm:text-lg font-black text-[#F1E8DB] uppercase mb-1">Android & Firestick</h3>
-                <p className="text-xs text-[#F1E8DB]/60 font-bold mb-4">Máxima estabilidad del {FOCUS_KEYWORD}.</p>
+                <p className="text-xs text-[#F1E8DB]/60 font-bold mb-4">Máxima estabilidad en Android.</p>
                 <ul className="space-y-2 text-xs font-bold text-[#F1E8DB]/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500 shrink-0" /> TiviMate para el {SECOND_FOCUS_KEYWORD}
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500 shrink-0" /> TiviMate (recomendada)
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-green-500 shrink-0" /> IPTV Smarters Pro
@@ -485,10 +500,10 @@ export default function FAQPage() {
               <div>
                 <Tv className="w-7 h-7 sm:w-8 sm:h-8 text-[#CA1421] mb-3" />
                 <h3 className="text-base sm:text-lg font-black text-[#F1E8DB] uppercase mb-1">Smart TV</h3>
-                <p className="text-xs text-[#F1E8DB]/60 font-bold mb-4">El {FOCUS_KEYWORD} en tu televisión.</p>
+                <p className="text-xs text-[#F1E8DB]/60 font-bold mb-4">Directamente en tu televisor.</p>
                 <ul className="space-y-2 text-xs font-bold text-[#F1E8DB]/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500 shrink-0" /> IBO Player para el {SECOND_FOCUS_KEYWORD}
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500 shrink-0" /> IBO Player (recomendada)
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-green-500 shrink-0" /> Smart IPTV (SIPTV)
@@ -507,10 +522,10 @@ export default function FAQPage() {
               <div>
                 <Cpu className="w-7 h-7 sm:w-8 sm:h-8 text-[#CA1421] mb-3" />
                 <h3 className="text-base sm:text-lg font-black text-[#F1E8DB] uppercase mb-1">Apple TV & iOS</h3>
-                <p className="text-xs text-[#F1E8DB]/60 font-bold mb-4">El {FOCUS_KEYWORD} en Apple.</p>
+                <p className="text-xs text-[#F1E8DB]/60 font-bold mb-4">En iPhone, iPad y Apple TV.</p>
                 <ul className="space-y-2 text-xs font-bold text-[#F1E8DB]/80">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500 shrink-0" /> IPTVX para el {SECOND_FOCUS_KEYWORD}
+                    <CheckCircle2 className="w-3.5 h-3.5 text-green-500 shrink-0" /> IPTVX (recomendada)
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-green-500 shrink-0" /> GSE Smart IPTV
@@ -534,7 +549,7 @@ export default function FAQPage() {
           <div className="flex items-center gap-3 mb-6">
             <Wrench className="w-6 h-6 sm:w-7 sm:h-7 text-[#CA1421] shrink-0" />
             <h2 className="text-xl sm:text-3xl font-black text-[#1A1A1D] uppercase tracking-tight">
-              Soluciones Rápidas del {FOCUS_KEYWORD}
+              Soluciones Rápidas
             </h2>
           </div>
 
@@ -543,7 +558,7 @@ export default function FAQPage() {
               <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#CA1421] text-[#F1E8DB] font-black text-xs flex items-center justify-center mb-2">1</span>
               <h3 className="font-black text-xs sm:text-sm uppercase mb-1">Reinicia tu Router</h3>
               <p className="text-xs font-bold text-[#1A1A1D]/80 leading-relaxed">
-                El {FOCUS_KEYWORD} recomienda reiniciar el router para mejorar el {SECOND_FOCUS_KEYWORD}.
+                Reiniciar el router suele mejorar la estabilidad de la conexión.
               </p>
             </div>
 
@@ -551,7 +566,7 @@ export default function FAQPage() {
               <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#CA1421] text-[#F1E8DB] font-black text-xs flex items-center justify-center mb-2">2</span>
               <h3 className="font-black text-xs sm:text-sm uppercase mb-1">Actualiza tu Lista</h3>
               <p className="text-xs font-bold text-[#1A1A1D]/80 leading-relaxed">
-                En la app del {FOCUS_KEYWORD}, selecciona "Actualizar" para refrescar el {SECOND_FOCUS_KEYWORD}.
+                En la aplicación, selecciona "Actualizar" para refrescar la lista de canales.
               </p>
             </div>
 
@@ -559,7 +574,7 @@ export default function FAQPage() {
               <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#CA1421] text-[#F1E8DB] font-black text-xs flex items-center justify-center mb-2">3</span>
               <h3 className="font-black text-xs sm:text-sm uppercase mb-1">Cambia el Formato</h3>
               <p className="text-xs font-bold text-[#1A1A1D]/80 leading-relaxed">
-                En la app del {SECOND_FOCUS_KEYWORD}, cambia el stream de TS a HLS para mejor rendimiento.
+                En los ajustes de la aplicación, cambia el formato de TS a HLS para un mejor rendimiento.
               </p>
             </div>
           </div>
@@ -577,17 +592,17 @@ export default function FAQPage() {
           <div className="inline-flex items-center gap-2 bg-[#CA1421] px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full mb-4 shadow-md">
             <LifeBuoy className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F1E8DB]" />
             <span className="text-[#F1E8DB] font-black text-[10px] sm:text-xs uppercase tracking-widest">
-              {FOCUS_KEYWORD} - Soporte 24/7
+              Soporte 24/7
             </span>
           </div>
 
           <h2 className="text-xl sm:text-4xl font-black text-[#1A1A1D] uppercase tracking-tight mb-3">
-            ¿Tienes una pregunta sobre el {FOCUS_KEYWORD}?
+            ¿Tienes otra pregunta?
           </h2>
 
           <p className="text-[#CA1421] font-bold text-xs sm:text-base max-w-xl mx-auto mb-6 sm:mb-8 leading-relaxed">
-            El <strong className="text-[#1A1A1D]">{FOCUS_KEYWORD}</strong> tiene soporte 24/7 para tu {SECOND_FOCUS_KEYWORD}. 
-            <strong className="text-[#1A1A1D]"> {THIRD_FOCUS_KEYWORD}</strong> con total confianza.
+            Nuestro equipo de soporte está disponible 24/7 para ayudarte 
+            con la instalación, tu suscripción o cualquier duda.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-md mx-auto">
@@ -603,7 +618,7 @@ export default function FAQPage() {
               href="/planes"
               className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#1A1A1D] text-[#F1E8DB] font-black text-xs uppercase tracking-widest border-2 border-[#CA1421] hover:bg-white/5 transition-transform hover:scale-105 shadow-xl text-center"
             >
-              {THIRD_FOCUS_KEYWORD} - Ver Planes
+              Ver Planes y Precios
             </Link>
           </div>
         </div>
@@ -613,7 +628,7 @@ export default function FAQPage() {
             href="/"
             className="inline-flex items-center gap-2 text-[#CA1421] hover:text-[#F1E8DB] transition-colors font-black text-xs uppercase tracking-widest"
           >
-            ← Volver al {FOCUS_KEYWORD}
+            ← Volver al inicio
           </Link>
         </div>
       </section>
