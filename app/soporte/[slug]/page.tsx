@@ -1,6 +1,6 @@
 // app/soporte/[slug]/page.tsx
 import { blogPosts } from '@/lib/blog';
-import { CONSTANTS, generateSEOMetadata } from '@/lib/seo';
+import { CONSTANTS } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -52,16 +52,31 @@ function getRelatedPosts(post: Post, count: number) {
     .map(({ p }) => p);
 }
 
+/** Visible dates use the same values as the schema, Open Graph and sitemap. */
+function formatPostDate(isoDate: string) {
+  return new Date(isoDate).toLocaleDateString('es-ES', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 export function generateStaticParams() {
   return blogPosts.map((post) => ({
     slug: post.slug,
   }));
 }
 
+// Only the articles listed in lib/blog.ts exist; any other slug is a real 404
+// (retired articles are 301-redirected in next.config.ts before reaching here).
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: Props) {
   const resolvedParams = await params;
   const post = blogPosts.find((p) => p.slug === resolvedParams.slug);
-  if (!post) return generateSEOMetadata('Artículo no encontrado', 'El artículo que buscas no existe o se ha movido.', '/soporte');
+  // Defensive: never give a missing article an indexable page or a canonical.
+  if (!post) return { title: 'Artículo no encontrado', robots: { index: false, follow: true } };
 
   const coverImageUrl = post.image.startsWith('http') 
     ? post.image 
@@ -87,7 +102,7 @@ export async function generateMetadata({ params }: Props) {
       type: 'article',
       locale: 'es_ES',
       publishedTime: post.publishedAt || post.date,
-      modifiedTime: post.updatedAt || post.date,
+      modifiedTime: post.updatedAt || post.publishedAt || post.date,
       authors: [post.author],
       siteName: CONSTANTS.BRAND_NAME,
       images: [
@@ -131,6 +146,8 @@ export default async function BlogPostPage({ params }: Props) {
     : `https://${CONSTANTS.DOMAIN}${post.image}`;
 
   const postUrl = `https://${CONSTANTS.DOMAIN}/soporte/${post.slug}`;
+  const publishedDate = post.publishedAt || post.date;
+  const modifiedDate = post.updatedAt || publishedDate;
   const article = formatArticleHtml(enhanceContentImages(post.content));
   const coverSize = post.image.startsWith('/') ? getLocalImageSize(post.image) : null;
   const logoSize = getLocalImageSize('/img/logo.png');
@@ -160,8 +177,8 @@ export default async function BlogPostPage({ params }: Props) {
       url: coverImageUrl,
       ...(coverSize ? { width: coverSize.width, height: coverSize.height } : {}),
     },
-    datePublished: post.publishedAt || post.date,
-    dateModified: post.updatedAt || post.publishedAt || post.date,
+    datePublished: publishedDate,
+    dateModified: modifiedDate,
     inLanguage: 'es-ES',
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -214,8 +231,9 @@ export default async function BlogPostPage({ params }: Props) {
     ],
   };
 
-const whatsappIboMsg = encodeURIComponent("Hallo, ik wil graag IBO Player activeren.");
-const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aanvragen.");
+  // WhatsApp prefill messages (Spanish); the destination URLs are unchanged.
+  const whatsappIboMsg = encodeURIComponent('Hola, me gustaría activar IBO Player.');
+  const whatsappSubMsg = encodeURIComponent('Hola, me gustaría solicitar información sobre una suscripción.');
   return (
     <article className="flex flex-col min-h-screen bg-[#111113] text-[#F1E8DB]">
       
@@ -268,12 +286,13 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4 text-[#FFC400]" />
               <span>
-                {new Date(post.date).toLocaleDateString('es-ES', {
-                  month: 'short',
-                  day: 'numeric',
-                  year: 'numeric',
-                  timeZone: 'UTC',
-                })}
+                <time dateTime={publishedDate}>{formatPostDate(publishedDate)}</time>
+                {modifiedDate !== publishedDate && (
+                  <>
+                    {' · Actualizado '}
+                    <time dateTime={modifiedDate}>{formatPostDate(modifiedDate)}</time>
+                  </>
+                )}
               </span>
             </div>
             <span className="text-white/20">•</span>
@@ -511,7 +530,7 @@ const whatsappSubMsg = encodeURIComponent("Hallo, ik wil graag een abonnement aa
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-center gap-6 md:gap-10 text-[#F1E8DB]/70 text-xs font-black uppercase tracking-widest">
             <span className="flex items-center gap-2"><Zap className="w-4 h-4 text-[#FFC400]" /> 4K Ultra HD</span>
-            <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[#CA1421]" /> 99.9% de disponibilidad del servidor</span>
+            <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[#CA1421]" /> 99,9&nbsp;% de disponibilidad del servidor</span>
             <span className="flex items-center gap-2"><Headphones className="w-4 h-4 text-[#FFC400]" /> Soporte 24/7 por WhatsApp</span>
           </div>
         </div>

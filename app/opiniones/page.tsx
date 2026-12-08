@@ -339,7 +339,7 @@ export default function ReviewsPage() {
               </div>
               <div className="flex items-center gap-2 text-xs font-black text-[#FFFFFF] whitespace-nowrap">
                 <Zap className="w-4 h-4 text-[#FFC400] shrink-0" />
-                <span>99.9% Uptime Servidores</span>
+                <span>99,9&nbsp;% de disponibilidad</span>
               </div>
               <div className="flex items-center gap-2 text-xs font-black text-[#FFFFFF] whitespace-nowrap">
                 <ShieldCheck className="w-4 h-4 text-[#CA1421] shrink-0" />
@@ -442,7 +442,7 @@ export default function ReviewsPage() {
                   </div>
 
                   <p className="text-base sm:text-lg font-black text-[#FFFFFF] uppercase tracking-tight my-2 leading-snug">
-                    "{review.title}"
+                    «{review.title}»
                   </p>
 
                   <p className="text-[#F1E8DB]/85 text-xs sm:text-sm font-medium leading-relaxed mb-6">

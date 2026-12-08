@@ -83,10 +83,13 @@ export default function Header() {
     };
   }, [isOpen]);
 
-  // Automatically collapse menu upon route change
-  useEffect(() => {
+  // Automatically collapse menu upon route change (adjusted during render,
+  // React's recommended pattern, instead of calling setState in an effect).
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setIsOpen(false);
-  }, [pathname]);
+  }
 
   const navLinks = [
     { name: 'Inicio', href: '/' },

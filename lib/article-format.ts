@@ -2,6 +2,7 @@
 // Render-time readability helpers for article HTML from lib/blog.ts.
 // The stored article text is never modified; these functions only adjust the
 // HTML that is sent to the browser:
+//  - HTML comments (editorial notes) are removed so they never reach the page;
 //  - literal Markdown emphasis left in the HTML (**texto**, *texto*) is shown
 //    as bold / italic instead of raw asterisks;
 //  - every <h2> gets a stable id so it can be linked to;
@@ -63,7 +64,9 @@ export function formatArticleHtml(html: string): { html: string; toc: TocItem[] 
   const toc: TocItem[] = [];
   const used = new Set<string>();
 
-  let out = formatEmphasis(html).replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (match, attrs: string, inner: string) => {
+  const withoutComments = html.replace(/<!--[\s\S]*?-->/g, '');
+
+  let out = formatEmphasis(withoutComments).replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (match, attrs: string, inner: string) => {
     const text = decodeEntities(inner.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
     if (!text) return match;
     let id = /\sid=["']([^"']+)["']/.exec(attrs)?.[1];

@@ -30,7 +30,7 @@ export const metadata = withNoIndex(generateSEOMetadata(
 ));
 
 export default function RefundPolicyPage() {
-  const cleanPhone = (CONSTANTS.CONTACT.phone || '+31612345678').replace(/[^0-9]/g, '');
+  const cleanPhone = CONSTANTS.CONTACT.phone.replace(/[^0-9]/g, '');
 
   return (
     <div className="flex flex-col min-h-screen bg-[#000000] text-[#F1E8DB]">
@@ -94,7 +94,7 @@ export default function RefundPolicyPage() {
             </h2>
             <p className="text-[#F1E8DB]/80 text-base font-medium leading-relaxed mb-4">
               Te reembolsamos si el servicio no funciona por problemas técnicos en nuestros servidores, 
-              que son de alto rendimiento y ofrecen un 99.9 % de disponibilidad. 
+              que son de alto rendimiento y ofrecen un 99,9&nbsp;% de disponibilidad. 
               Estás protegido bajo los siguientes criterios:
             </p>
             <ul className="space-y-3 mb-6">

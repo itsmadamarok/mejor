@@ -131,7 +131,7 @@ const faqList: FAQItem[] = [
     id: 'gen-4',
     category: 'general',
     q: '¿Cómo funciona la garantía de 7 días?',
-    a: 'Nuestros servidores ofrecen un 99.9 % de disponibilidad. Si durante los primeros 7 días tienes un fallo técnico que nuestro equipo no consigue resolver en 24 horas, te devolvemos el importe completo de tu suscripción.'
+    a: 'Nuestros servidores ofrecen un 99,9\u00a0% de disponibilidad. Si durante los primeros 7 días tienes un fallo técnico que nuestro equipo no consigue resolver en 24 horas, te devolvemos el importe completo de tu suscripción.'
   },
   {
     id: 'gen-5',
@@ -566,7 +566,7 @@ export default function FAQPage() {
               <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#CA1421] text-[#F1E8DB] font-black text-xs flex items-center justify-center mb-2">2</span>
               <h3 className="font-black text-xs sm:text-sm uppercase mb-1">Actualiza tu Lista</h3>
               <p className="text-xs font-bold text-[#1A1A1D]/80 leading-relaxed">
-                En la aplicación, selecciona "Actualizar" para refrescar la lista de canales.
+                En la aplicación, selecciona «Actualizar» para refrescar la lista de canales.
               </p>
             </div>
 

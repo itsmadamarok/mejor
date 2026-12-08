@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { CONSTANTS } from '@/lib/seo';
 import { Home, ArrowLeft, Search, Tv, Film } from 'lucide-react';
 
@@ -16,10 +17,12 @@ export default function NotFound() {
       
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
-        <img
+        <Image
           src="/img/error-404.webp"
           alt=""
-          className="w-full h-full object-cover opacity-60 brightness-[0.35]"
+          fill
+          sizes="100vw"
+          className="object-cover opacity-60 brightness-[0.35]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#111113]/10 via-[#111113]/75 to-[#111113]/95" />
       </div>

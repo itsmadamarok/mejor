@@ -160,8 +160,8 @@ const BlogListingSchema = () => (
           headline: post.title,
           description: post.description || post.excerpt,
           url: `https://${CONSTANTS.DOMAIN}/soporte/${post.slug}`,
-          datePublished: post.date,
-          dateModified: post.updatedAt || post.date,
+          datePublished: post.publishedAt || post.date,
+          dateModified: post.updatedAt || post.publishedAt || post.date,
           inLanguage: 'es-ES',
           author: {
             '@type': 'Organization',
@@ -454,14 +454,14 @@ export default function BlogListing() {
                       </div>
                       <span className="text-[#FFFFFF]">{post.author}</span>
                       <span>•</span>
-                      <span>
-                        {new Date(post.date).toLocaleDateString('es-ES', { 
-                          month: 'short', 
-                          day: 'numeric', 
+                      <time dateTime={post.publishedAt || post.date}>
+                        {new Date(post.publishedAt || post.date).toLocaleDateString('es-ES', {
+                          month: 'short',
+                          day: 'numeric',
                           year: 'numeric',
                           timeZone: 'UTC',
                         })}
-                      </span>
+                      </time>
                     </div>
                     
                     <p className="text-lg font-black text-[#FFFFFF] group-hover:text-[#CA1421] transition-colors duration-300 leading-snug line-clamp-2 uppercase tracking-tight mb-3">

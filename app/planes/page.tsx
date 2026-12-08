@@ -218,7 +218,7 @@ export default function PricingPage() {
             { icon: Calendar, title: "Guía EPG 7 Días", desc: `Programación completa e interactiva para no perderte ningún evento.` },
             { icon: Trophy, title: "Eventos PPV Incluidos", desc: "UFC, boxeo, F1 y MotoGP incluidos sin coste adicional." },
             { icon: Globe, title: "Servidores Europeos", desc: `Infraestructura de alta velocidad con baja latencia en toda Europa.` },
-            { icon: Server, title: "99.9% Disponibilidad", desc: "Servicio disponible de forma continuada, con garantía." },
+            { icon: Server, title: "99,9\u00a0% de disponibilidad", desc: "Servicio disponible de forma continuada, con garantía." },
           ].map((feature, idx) => {
             const Icon = feature.icon;
             return (

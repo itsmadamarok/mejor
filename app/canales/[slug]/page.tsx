@@ -1,7 +1,7 @@
 // app/canales/[slug]/page.tsx
 import { useId } from 'react';
 import { channelsData, getChannelCategoryBySlug, getAllCategorySlugs } from '@/lib/canales-data';
-import { CONSTANTS, generateSEOMetadata, NOINDEX_FOLLOW } from '@/lib/seo';
+import { CONSTANTS, NOINDEX_FOLLOW } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -358,13 +358,17 @@ export function generateStaticParams() {
   return getAllCategorySlugs().map((slug) => ({ slug }));
 }
 
+// Only the categories in lib/canales-data.ts exist; any other slug is a real 404.
+export const dynamicParams = false;
+
 // ============ METADATA ============
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolvedParams = await params;
   const category = getChannelCategoryBySlug(resolvedParams.slug);
 
   if (!category) {
-    return generateSEOMetadata('Paquete de Canales No Encontrado');
+    // Defensive: a missing category never gets an indexable page or a canonical.
+    return { title: 'Paquete de canales no encontrado', robots: { index: false, follow: true } };
   }
 
   // Title/description text unchanged (Phase 1). Open Graph/Twitter added so the
@@ -405,7 +409,7 @@ export default async function ChannelCategoryPage({ params }: Props) {
 
   if (!category) notFound();
 
-  const cleanPhone = (CONSTANTS.CONTACT.phone || '+31612345678').replace(/[^0-9]/g, '');
+  const cleanPhone = CONSTANTS.CONTACT.phone.replace(/[^0-9]/g, '');
   
   // Determinista en renderizado de servidor para evitar discrepancias de rehidratación
   const discoverPhrase = `Descubre todos los ${category.totalChannels} ${channelsPhrase(category.name)}`;
@@ -489,7 +493,7 @@ export default async function ChannelCategoryPage({ params }: Props) {
               <ShieldCheck className="w-4 h-4 text-[#CA1421]" /> Anti-Freeze 60FPS
             </span>
             <span className="flex items-center gap-2 bg-black/60 border border-[#CA1421]/40 px-4 py-2 rounded-full text-white hover:border-[#CA1421] transition-all whitespace-nowrap">
-              <Activity className="w-4 h-4 text-[#FFCC00]" /> 99.9% Disponibilidad
+              <Activity className="w-4 h-4 text-[#FFCC00]" /> 99,9&nbsp;% de disponibilidad
             </span>
           </div>
 

@@ -178,7 +178,7 @@ export default function Home() {
           
           <div className="mt-10 flex flex-wrap justify-center gap-6 text-xs md:text-sm text-white/95 font-bold uppercase tracking-widest bg-gradient-to-r from-[#CA1421]/30 via-black/50 to-[#FFC400]/20 backdrop-blur-md px-8 py-4 rounded-3xl border border-white/10 shadow-xl">
             <span className="flex items-center gap-2"><Zap className="w-4 h-4 text-[#FFC400]" /> Calidad 4K Ultra HD</span>
-            <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[#CA1421]" /> 99.9% de Disponibilidad</span>
+            <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[#CA1421]" /> 99,9&nbsp;% de disponibilidad</span>
             <span className="flex items-center gap-2"><Activity className="w-4 h-4 text-[#FFC400]" /> Estabilidad Máxima</span>
           </div>
         </FadeIn>
@@ -419,7 +419,7 @@ export default function Home() {
 
             <FadeInItem className="bg-[#111113] p-6 rounded-2xl border border-white/5 shadow-lg">
               <span className="text-4xl md:text-5xl font-black text-[#FFC400] mb-2 block">
-                <AnimatedCounter value={99.9} decimals={1} suffix="%" />
+                <AnimatedCounter value={99.9} decimals={1} suffix={'\u00a0%'} />
               </span>
               <span className="text-xs text-white/70 font-bold uppercase tracking-widest mt-1 block">En línea</span>
             </FadeInItem>
@@ -841,7 +841,7 @@ export default function Home() {
                 <Star key={i} className="w-4 h-4 fill-[#FFC400] text-[#FFC400]" />
               ))}
             </div>
-            <p className="text-white/90 text-sm leading-relaxed mb-8 font-normal">"{testimonial.text}"</p>
+            <p className="text-white/90 text-sm leading-relaxed mb-8 font-normal">«{testimonial.text}»</p>
           </div>
 
           <div className="flex items-center gap-3.5 pt-4 border-t border-white/10">
@@ -1024,7 +1024,7 @@ export default function Home() {
           {[
             ['20K+', 'Canales en Vivo'],
             ['4K Ultra', 'Calidad HD & UHD'],
-            ['99.9%', 'En línea'],
+            ['99,9\u00a0%', 'En línea'],
             ['24/7', 'Soporte Técnico'],
           ].map(([value, label]) => (
             <div key={label} className="rounded-2xl border border-white/10 bg-[#161619] p-4 backdrop-blur-md shadow-lg">

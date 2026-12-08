@@ -205,7 +205,7 @@ export default function ContactPage() {
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
-  const cleanPhone = (CONSTANTS.CONTACT.phone || '+31612345678').replace(/[^0-9]/g, '');
+  const cleanPhone = CONSTANTS.CONTACT.phone.replace(/[^0-9]/g, '');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;

@@ -8,10 +8,14 @@ function LoaderContent() {
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    // Finish loading animation whenever the route or search params change
+  // Finish the loading animation whenever the route or search params change.
+  // Adjusted during render (React's recommended pattern) instead of in an effect.
+  const routeKey = `${pathname}?${searchParams.toString()}`;
+  const [prevRouteKey, setPrevRouteKey] = useState(routeKey);
+  if (routeKey !== prevRouteKey) {
+    setPrevRouteKey(routeKey);
     setLoading(false);
-  }, [pathname, searchParams]);
+  }
 
   useEffect(() => {
     // Intercept internal link clicks to trigger top loading bar

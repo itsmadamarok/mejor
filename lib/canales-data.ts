@@ -251,7 +251,7 @@ export const channelsData: ChannelCategory[] = [
     pageTitle: 'Canales Internacionales en IPTV | UK, USA, Francia, Alemania y más',
     metaDescription: 'Miles de canales internacionales de todo el mundo: Reino Unido, Estados Unidos, Francia, Alemania, Italia, Portugal y Asia en Full HD.',
     description: 'Acceso a canales de televisión en vivo de todo el mundo (Reino Unido, Alemania, Francia, Italia, Estados Unidos, Portugal y Asia).',
-    longDescription: 'Descubre nuestra selección de canales internacionales con más de 19,500 canales de todos los países del mundo. Encuentra las mejores cadenas del Reino Unido (BBC, ITV, Sky), Estados Unidos (CNN, HBO, ESPN), Francia (TF1, France 2), Alemania (ARD, ZDF), Italia (Rai, Canale 5), Portugal (RTP, SIC) y muchos más. Organizado por países con sus respectivas banderas para una navegación intuitiva.',
+    longDescription: 'Descubre nuestra selección de canales internacionales con más de 19.500 canales de todos los países del mundo. Encuentra las mejores cadenas del Reino Unido (BBC, ITV, Sky), Estados Unidos (CNN, HBO, ESPN), Francia (TF1, France 2), Alemania (ARD, ZDF), Italia (Rai, Canale 5), Portugal (RTP, SIC) y muchos más. Organizado por países con sus respectivas banderas para una navegación intuitiva.',
     keywords: [
       'Canales Internacionales IPTV',
       'UK USA TV Channels IPTV',

@@ -230,7 +230,7 @@ export default function AboutPage() {
         <FadeInStagger className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             { icon: Users, value: "20.000+", label: "Familias Conectadas", sub: "Comunidad Activa" },
-            { icon: Server, value: "99.9%", label: "Disponibilidad Garantizada", sub: "Redundancia Triple" },
+            { icon: Server, value: "99,9\u00a0%", label: "Disponibilidad Garantizada", sub: "Redundancia Triple" },
             { icon: Trophy, value: "4.9 / 5", label: "Satisfacción Cliente", sub: "+10.000 Valoraciones" },
             { icon: Headphones, value: "24 / 7", label: "Soporte Técnico", sub: "Atención Inmediata" }
           ].map((stat, idx) => (

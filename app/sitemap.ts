@@ -25,7 +25,8 @@ const corePages: {
 }[] = [
   { path: '', priority: 1.0, changeFrequency: 'weekly', updated: CORE_PAGES_UPDATED },
   { path: '/planes', priority: 0.9, changeFrequency: 'weekly', updated: CORE_PAGES_UPDATED },
-  { path: '/instalacion', priority: 0.8, changeFrequency: 'monthly', updated: CORE_PAGES_UPDATED },
+  // 2026-12-08: every step and tip of every device is now in the server HTML.
+  { path: '/instalacion', priority: 0.8, changeFrequency: 'monthly', updated: '2026-12-08' },
   { path: '/opiniones', priority: 0.7, changeFrequency: 'monthly', updated: CORE_PAGES_UPDATED },
   { path: '/preguntas-frecuentes', priority: 0.7, changeFrequency: 'monthly', updated: CORE_PAGES_UPDATED },
   { path: '/atencion-al-cliente', priority: 0.6, changeFrequency: 'monthly', updated: CORE_PAGES_UPDATED },

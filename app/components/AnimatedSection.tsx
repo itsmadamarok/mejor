@@ -30,7 +30,12 @@ function isInViewport(el: Element) {
   return rect.top < window.innerHeight && rect.bottom > 0;
 }
 
-function useReveal(onReveal?: (el: HTMLDivElement) => number) {
+/**
+ * Low-level reveal hook. Also used by the /instalacion steps, whose CSS
+ * (`[data-reveal] .step-*` in globals.css) animates parts of the block.
+ * `onReveal` may return extra seconds the reveal styles must stay applied.
+ */
+export function useReveal(onReveal?: (el: HTMLDivElement) => number) {
   const ref = useRef<HTMLDivElement>(null);
   const onRevealRef = useRef(onReveal);
 

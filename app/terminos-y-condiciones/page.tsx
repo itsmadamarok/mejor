@@ -232,7 +232,7 @@ export default function TermsPage() {
               Disponibilidad del Servicio
             </h2>
             <p className="text-[#F1E8DB]/80 text-base font-medium leading-relaxed mb-4">
-              Garantizamos un 99.9 % de disponibilidad, 
+              Garantizamos un 99,9&nbsp;% de disponibilidad, 
               aunque el servicio puede tener mantenimientos programados. 
               Al contratar, aceptas que la oferta de canales puede cambiar.
             </p>

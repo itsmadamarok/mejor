@@ -33,7 +33,7 @@ export default function PricingSection() {
     const price = currentPricing[months]?.total || 0;
     const message = `Hola, buenas. Me interesa la suscripción de ${months} meses para ${devices} ${
       devices > 1 ? 'dispositivos' : 'dispositivo'
-    } por €${price}.`;
+    } por ${price} €.`;
 
     const whatsappUrl = `https://live-support.netlify.app/?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');

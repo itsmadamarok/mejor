@@ -1,7 +1,8 @@
 // app/instalacion/page.tsx - Versión Completa con UI Oscura (#161619) y Acentos Red/Gold
 'use client';
 
-import { useEffect, useRef, useState, useId } from 'react';
+import { useRef, useState, useId } from 'react';
+import type { CSSProperties } from 'react';
 import { CONSTANTS } from '@/lib/seo';
 import Image from 'next/image';
 import { 
@@ -9,7 +10,7 @@ import {
   CheckCircle2, PlayCircle, ArrowRight, MessageCircle, Clock, Headphones, 
   Shield, Download, Mail, Cpu, Search, AlertCircle, TrendingUp, X, ChevronDown
 } from 'lucide-react';
-import { FadeIn, FadeInStagger, FadeInItem } from '../components/AnimatedSection';
+import { FadeIn, FadeInStagger, FadeInItem, useReveal } from '../components/AnimatedSection';
 import Link from 'next/link';
 import ShareButtons from '../components/ShareButtons';
 
@@ -350,105 +351,46 @@ const setupFaqs = [
 ];
 
 // ============ STEP ITEM COMPONENT ============
-// Phase 3: framer-motion replaced by an IntersectionObserver + CSS transitions
-// (same reveal order and timing; no animation library in the bundle).
-function useInViewOnce<T extends Element>(threshold = 0.3) {
-  const ref = useRef<T>(null);
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (
-      typeof IntersectionObserver === 'undefined' ||
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    ) {
-      // Reveal on the next frame (no animation is visible with reduced motion).
-      const frame = requestAnimationFrame(() => setInView(true));
-      return () => cancelAnimationFrame(frame);
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [threshold]);
-  return [ref, inView] as const;
-}
+// Every step and its tip are part of the server HTML and visible without
+// JavaScript (same reveal approach as AnimatedSection). After hydration, steps
+// that are still below the fold are hidden and revealed on scroll with the
+// previous timing: see the `[data-reveal] .step-*` rules in globals.css.
+// Users who prefer reduced motion never get hidden content.
+type Step = (typeof stepData)[keyof typeof stepData]['steps'][number];
 
-const SPRING = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
-const EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
-
-function StepItem({ step, index, isLast }: { step: any; index: number; isLast: boolean }) {
-  const [ref, isInView] = useInViewOnce<HTMLDivElement>(0.3);
+function StepItem({ step, index, isLast }: { step: Step; index: number; isLast: boolean }) {
+  // Keep the reveal styles until the connector line (the longest transition,
+  // 0.8 s after a 0.2 s + 0.15 s-per-step delay) has finished.
+  const ref = useReveal(() => 0.3 + index * 0.15);
   const Icon = step.icon;
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative" style={{ '--step-index': index } as CSSProperties}>
       <div className="flex gap-5 md:gap-6">
         
         <div className="flex flex-col items-center">
-          <div 
-            className={`relative w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center z-10 ${
-              isInView 
-                ? 'bg-[#CA1421] text-[#FFFFFF] shadow-[0_0_30px_rgba(202,20,33,0.5)] scale-110' 
-                : 'bg-[#161619] text-[#CA1421] border border-white/10'
-            }`}
-            style={{
-              transform: `scale(${isInView ? 1 : 0})`,
-              transition: `background-color 0.5s ${EASE}, box-shadow 0.5s ${EASE}, color 0.5s ${EASE}, scale 0.5s ${EASE}, transform 0.4s ${SPRING} ${index * 0.1}s`,
-            }}
-          >
+          <div className="step-badge relative w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center z-10 bg-[#CA1421] text-[#FFFFFF] shadow-[0_0_30px_rgba(202,20,33,0.5)] scale-110">
             <span className="text-2xl md:text-3xl font-black">
               {step.number}
             </span>
           </div>
           
           {!isLast && (
-            <div 
-              className="relative w-1 h-28 md:h-36 my-3"
-              style={{ opacity: isInView ? 1 : 0, transition: `opacity 0.3s ${EASE} ${index * 0.15 + 0.3}s` }}
-            >
+            <div className="step-line relative w-1 h-28 md:h-36 my-3">
               <div className="absolute inset-0 bg-[radial-gradient(circle,_#CA1421_1px,_transparent_1px)] bg-[length:4px_8px] bg-repeat-y opacity-30" />
-              <div 
-                className="absolute top-0 left-1/2 -translate-x-1/2 w-0.5 h-full origin-top bg-gradient-to-b from-[#CA1421] to-red-800"
-                style={{
-                  transform: `scaleY(${isInView ? 1 : 0})`,
-                  transition: `transform 0.8s ${EASE} ${index * 0.15 + 0.2}s`,
-                }}
-              />
+              <div className="step-line-fill absolute top-0 left-1/2 -translate-x-1/2 w-0.5 h-full origin-top bg-gradient-to-b from-[#CA1421] to-red-800" />
             </div>
           )}
         </div>
         
-        <div 
-          className="flex-1 pb-16 md:pb-20"
-          style={{
-            opacity: isInView ? 1 : 0,
-            transform: `translate3d(${isInView ? 0 : -40}px, 0, 0)`,
-            transition: `opacity 0.5s ${EASE} ${index * 0.1}s, transform 0.5s ${EASE} ${index * 0.1}s`,
-          }}
-        >
-          <div className={`bg-[#161619] border rounded-2xl p-6 md:p-8 transition-all duration-500 ${
-            isInView 
-              ? 'border-[#CA1421] shadow-[0_0_30px_rgba(202,20,33,0.15)]' 
-              : 'border-white/10'
-          }`}>
+        <div className="step-body flex-1 pb-16 md:pb-20">
+          <div className="bg-[#161619] border rounded-2xl p-6 md:p-8 border-[#CA1421] shadow-[0_0_30px_rgba(202,20,33,0.15)]">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
               <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300 ${
-                  isInView ? 'bg-[#CA1421]/20 text-[#CA1421]' : 'bg-white/5 text-white/40'
-                }`}>
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-[#CA1421]/20 text-[#CA1421]">
                   <Icon className="w-5 h-5 shrink-0" />
                 </div>
-                <h3 className={`text-xl md:text-2xl font-black uppercase tracking-tight transition-colors duration-300 ${
-                  isInView ? 'text-[#FFFFFF]' : 'text-[#F1E8DB]/70'
-                }`}>
+                <h3 className="text-xl md:text-2xl font-black uppercase tracking-tight text-[#FFFFFF]">
                   {step.title}
                 </h3>
               </div>
@@ -462,19 +404,17 @@ function StepItem({ step, index, isLast }: { step: any; index: number; isLast: b
               {step.description}
             </p>
             
-            {isInView && (
-              <div className="mt-6 p-4 rounded-xl bg-black/40 border border-[#FFC400]/30 animate-step-tip">
-                <div className="flex gap-3 items-start">
-                  <div className="w-8 h-8 rounded-lg bg-[#FFC400]/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <AlertCircle className="w-4 h-4 text-[#FFC400]" />
-                  </div>
-                  <div>
-                    <p className="text-[#FFC400] font-black text-xs uppercase tracking-wider">Consejo Pro</p>
-                    <p className="text-[#F1E8DB]/90 text-sm font-medium mt-0.5">{step.tip}</p>
-                  </div>
+            <div className="step-tip mt-6 p-4 rounded-xl bg-black/40 border border-[#FFC400]/30">
+              <div className="flex gap-3 items-start">
+                <div className="w-8 h-8 rounded-lg bg-[#FFC400]/10 flex items-center justify-center shrink-0 mt-0.5">
+                  <AlertCircle className="w-4 h-4 text-[#FFC400]" />
+                </div>
+                <div>
+                  <p className="text-[#FFC400] font-black text-xs uppercase tracking-wider">Consejo Pro</p>
+                  <p className="text-[#F1E8DB]/90 text-sm font-medium mt-0.5">{step.tip}</p>
                 </div>
               </div>
-            )}
+            </div>
           </div>
         </div>
       </div>
@@ -490,7 +430,7 @@ export default function SetupPage() {
   const currentData = stepData[activeDevice as keyof typeof stepData];
   const iframeRef = useRef<HTMLIFrameElement>(null);
   
-  const cleanPhone = (CONSTANTS.CONTACT.phone || '+31612345678').replace(/[^0-9]/g, '');
+  const cleanPhone = CONSTANTS.CONTACT.phone.replace(/[^0-9]/g, '');
 
   const closeVideo = () => {
     setIsVideoOpen(false);
@@ -663,7 +603,10 @@ export default function SetupPage() {
             return (
               <button
                 key={device.id}
+                type="button"
                 onClick={() => setActiveDevice(device.id)}
+                aria-pressed={isActive}
+                aria-controls={`pasos-${device.id}`}
                 className={`relative p-6 rounded-2xl text-center transition-all duration-300 cursor-pointer group border ${
                   isActive 
                     ? 'bg-[#161619] border-[#CA1421] shadow-[0_0_30px_rgba(202,20,33,0.3)] scale-[1.02]' 
@@ -704,15 +647,29 @@ export default function SetupPage() {
           </p>
         </div>
 
+        {/* Every device's steps are in the HTML; only the selected one is shown. */}
         <div className="relative px-2">
-          {currentData.steps.map((step, index) => (
-            <StepItem 
-              key={step.number}
-              step={step}
-              index={index}
-              isLast={index === currentData.steps.length - 1}
-            />
-          ))}
+          {devices.map((device) => {
+            const data = stepData[device.id as keyof typeof stepData];
+            return (
+              <div
+                key={device.id}
+                id={`pasos-${device.id}`}
+                role="group"
+                aria-label={`Pasos de instalación: ${data.title}`}
+                hidden={device.id !== activeDevice}
+              >
+                {data.steps.map((step, index) => (
+                  <StepItem 
+                    key={step.number}
+                    step={step}
+                    index={index}
+                    isLast={index === data.steps.length - 1}
+                  />
+                ))}
+              </div>
+            );
+          })}
         </div>
 
         {/* ====== CARD DE FINALIZACIÓN ====== */}
